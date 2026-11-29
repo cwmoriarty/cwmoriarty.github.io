@@ -1052,10 +1052,6 @@ h2 {
   opacity: 0.65;
 }
 
-.check-row.is-done .broker-rank {
-  color: var(--text-dim-body);
-}
-
 .check-row.is-done .impact-mark {
   opacity: 0.35;
 }
@@ -1430,16 +1426,7 @@ body.hide-completed .check-row.is-done {
 .broker-row {
   align-items: center;
   padding: 2px 16px 2px 4px;
-  gap: 8px;
-}
-
-.broker-rank {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  min-inline-size: 32px;
-  text-align: right;
-  flex-shrink: 0;
+  gap: 4px;
 }
 
 .broker-name-col {

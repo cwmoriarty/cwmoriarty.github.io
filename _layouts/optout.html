@@ -368,7 +368,6 @@
               <input type="checkbox" id="cb-{{ broker.id }}" class="chk" data-item-id="{{ broker.id }}" data-phase="{{ data.phase4.id }}" data-legacy-url="{{ broker.url }}">
               <span class="visually-hidden">Mark {{ broker.name | escape }} completed</span>
             </label>
-            <span class="broker-rank tabular">{{ forloop.index }}</span>
             <div class="broker-name-col">
               <a class="item-link" href="{{ broker.url }}" target="_blank" rel="noopener noreferrer" data-track-open="{{ broker.id }}">
                 <span>{{ broker.name }}</span>
