@@ -33,7 +33,7 @@ phase1:
   id: "phase-1-eliminate-junk-mail--phone-spam"
   num: "01"
   short: "Junk mail & spam"
-  title: "Eliminate junk mail & phone spam"
+  title: "Reduce junk mail and phone spam"
   estimate: "~15 min"
   items:
     - id: "p1-donotcall"
