@@ -844,19 +844,6 @@ h1 {
   scroll-margin-top: 24px;
 }
 
-.phase-deferred {
-  content-visibility: auto;
-  contain-intrinsic-size: auto none auto 900px;
-}
-
-#phase-4-data-brokers--aggregators {
-  contain-intrinsic-size: auto none auto 11800px;
-}
-
-#phase-5-minimize-tracking {
-  contain-intrinsic-size: auto none auto 2200px;
-}
-
 .section-head {
   display: flex;
   align-items: baseline;
@@ -1739,9 +1726,6 @@ dialog.modal::backdrop {
   .content {
     max-inline-size: none;
     padding: 0;
-  }
-  .phase-deferred {
-    content-visibility: visible;
   }
   body,
   .card,

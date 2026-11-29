@@ -547,12 +547,36 @@
       return document.getElementById(l.dataset.navTarget);
     }).filter(Boolean);
     var spyRaf = null;
+    var lockedNavId = null;
+    var lockSettledY = null;
+    var lockSettleTimer = null;
+
+    function setActiveNav(activeId) {
+      navLinks.forEach(function (link) {
+        var match = link.dataset.navTarget === activeId;
+        link.classList.toggle("is-active", match);
+        if (match) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
 
     function updateActiveSection() {
       spyRaf = null;
       if (sections.length === 0) return;
+      if (lockedNavId) {
+        if (lockSettledY !== null && Math.abs(window.scrollY - lockSettledY) > 24) {
+          lockedNavId = null;
+          lockSettledY = null;
+        } else {
+          setActiveNav(lockedNavId);
+          return;
+        }
+      }
       var activeId = sections[0].id;
-      var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+      var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
       if (atBottom) {
         activeId = sections[sections.length - 1].id;
       } else {
@@ -565,24 +589,57 @@
           }
         }
       }
-      navLinks.forEach(function (link) {
-        var match = link.dataset.navTarget === activeId;
-        link.classList.toggle("is-active", match);
-        if (match) {
-          link.setAttribute("aria-current", "location");
-        } else {
-          link.removeAttribute("aria-current");
-        }
-      });
+      setActiveNav(activeId);
     }
 
     function scheduleSpy() {
       if (!spyRaf) spyRaf = requestAnimationFrame(updateActiveSection);
     }
 
+    function unlockNav() {
+      if (lockedNavId) {
+        lockedNavId = null;
+        lockSettledY = null;
+        if (lockSettleTimer) clearTimeout(lockSettleTimer);
+        scheduleSpy();
+      }
+    }
+
+    function lockNav(id) {
+      lockedNavId = id;
+      lockSettledY = null;
+      if (lockSettleTimer) clearTimeout(lockSettleTimer);
+      setActiveNav(id);
+      lockSettleTimer = setTimeout(function () {
+        if (lockedNavId === id) {
+          lockSettledY = window.scrollY;
+        }
+      }, 900);
+    }
+
+    navLinks.forEach(function (link) {
+      link.addEventListener("click", function () {
+        lockNav(link.dataset.navTarget);
+      });
+    });
+
+    window.addEventListener("wheel", unlockNav, { passive: true });
+    window.addEventListener("touchstart", unlockNav, { passive: true });
+    window.addEventListener("keydown", function (e) {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].indexOf(e.key) !== -1) {
+        unlockNav();
+      }
+    });
     window.addEventListener("scroll", scheduleSpy, { passive: true });
     window.addEventListener("resize", scheduleSpy, { passive: true });
-    window.addEventListener("hashchange", scheduleSpy);
+    window.addEventListener("hashchange", function () {
+      var hashId = window.location.hash ? window.location.hash.slice(1) : "";
+      if (hashId && document.getElementById(hashId)) {
+        lockNav(hashId);
+      } else {
+        unlockNav();
+      }
+    });
     updateActiveSection();
   }
 
