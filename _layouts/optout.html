@@ -51,7 +51,7 @@
       <div class="mobile-progress-fill" data-progress-fill></div>
     </div>
     <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile sections" hidden>
-      <a href="#fundamentals" class="mobile-nav-link"><span>Fundamentals</span></a>
+      <a href="#fundamentals" class="mobile-nav-link"><span>Basics</span></a>
       <a href="#{{ data.phase1.id }}" class="mobile-nav-link"><span>01 · {{ data.phase1.short }}</span><span class="tabular muted" data-phase-count="{{ data.phase1.id }}">0/{{ data.phase1.items.size }}</span></a>
       <a href="#{{ data.phase2.id }}" class="mobile-nav-link"><span>02 · {{ data.phase2.short }}</span><span class="tabular muted" data-phase-count="{{ data.phase2.id }}">0/{{ data.phase2.items.size }}</span></a>
       <a href="#{{ data.phase3.id }}" class="mobile-nav-link"><span>03 · {{ data.phase3.short }}</span></a>
@@ -97,7 +97,7 @@
         <div class="nav-group-label">Overview</div>
         <a href="#fundamentals" class="nav-row" data-nav-target="fundamentals">
           <span class="nav-code tabular">00</span>
-          <span class="nav-text">Fundamentals</span>
+          <span class="nav-text">Basics</span>
         </a>
 
         <div class="nav-group-label">Phases</div>
@@ -200,7 +200,7 @@
       <section id="fundamentals" class="guide-section">
         <div class="section-head">
           <span class="section-num tabular">00</span>
-          <h2>Fundamentals</h2>
+          <h2>Basics</h2>
         </div>
         <ol class="fundamentals-grid" role="list">
           {% for rule in data.fundamentals %}
