@@ -258,6 +258,16 @@
               {% if item.note %}
               <p class="row-note">{{ item.note }}{% if item.extra_url %} <a class="inline-link" href="{{ item.extra_url }}" target="_blank" rel="noopener noreferrer">{{ item.extra_label }}</a>{% endif %}</p>
               {% endif %}
+              {% if item.links %}
+              <div class="tool-links">
+                {% for link in item.links %}
+                <a class="tool-link" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
+                  <span>{{ link.label }}</span>
+                  <svg class="ext-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+                {% endfor %}
+              </div>
+              {% endif %}
             </div>
           </div>
           {% endfor %}
