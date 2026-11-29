@@ -8,7 +8,6 @@
   var boxes = Array.prototype.slice.call(document.querySelectorAll("input.chk[data-item-id]"));
   var brokerRows = Array.prototype.slice.call(document.querySelectorAll(".broker-row"));
   var brokerSearch = document.getElementById("broker-search");
-  var filterChips = Array.prototype.slice.call(document.querySelectorAll(".chip[data-filter]"));
   var brokerVisibleCount = document.getElementById("broker-visible-count");
   var brokerEmpty = document.getElementById("broker-empty");
   var clearBrokerBtn = document.getElementById("clear-broker-filters");
@@ -28,7 +27,6 @@
   var mobileDrawer = document.getElementById("mobile-nav-drawer");
 
   var state = {};
-  var activeFilter = "all";
   var hideCompleted = false;
   var announceTimer = null;
 
@@ -179,19 +177,10 @@
       var id = row.dataset.rowId;
       var isDone = Boolean(state[id]);
       var name = row.dataset.brokerName || "";
-      var tags = row.dataset.brokerTags || "";
 
-      var matchesQuery = !query || name.indexOf(query) !== -1 || tags.indexOf(query) !== -1;
-      var matchesChip = true;
-
-      if (activeFilter === "remaining") {
-        matchesChip = !isDone;
-      } else if (activeFilter !== "all") {
-        matchesChip = tags.indexOf(activeFilter) !== -1;
-      }
-
+      var matchesQuery = !query || name.indexOf(query) !== -1;
       var hiddenByGlobal = hideCompleted && isDone;
-      var show = matchesQuery && matchesChip && !hiddenByGlobal;
+      var show = matchesQuery && !hiddenByGlobal;
       row.hidden = !show;
       if (show) visible += 1;
     });
@@ -232,30 +221,16 @@
     });
   });
 
-  // Broker search & filter chips
+  // Broker search
   if (brokerSearch) {
     brokerSearch.addEventListener("input", function () {
       applyBrokerFilter(true);
     });
   }
 
-  filterChips.forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      activeFilter = chip.dataset.filter || "all";
-      filterChips.forEach(function (c) {
-        c.setAttribute("aria-pressed", String(c === chip));
-      });
-      applyBrokerFilter(true);
-    });
-  });
-
   if (clearBrokerBtn) {
     clearBrokerBtn.addEventListener("click", function () {
-      activeFilter = "all";
       if (brokerSearch) brokerSearch.value = "";
-      filterChips.forEach(function (c) {
-        c.setAttribute("aria-pressed", String(c.dataset.filter === "all"));
-      });
       if (hideCompleted && hideDoneBtn) {
         hideCompleted = false;
         hideDoneBtn.setAttribute("aria-pressed", "false");
