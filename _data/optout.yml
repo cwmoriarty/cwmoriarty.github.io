@@ -368,10 +368,10 @@ phase5:
   tools_section:
     id: "privacy-tools"
     title: "Recommended privacy tools"
-    intro_before: "Hardening your daily browser, network, and communication apps prevents new tracking profiles from forming. Several recommendations below are drawn from"
-    source_label: "awesome-privacy"
+    intro_before: "Hardening your daily browser, network, and communication apps prevents new tracking profiles from forming."
+    source_label: "Awesome-privacy"
     source_url: "https://github.com/pluja/awesome-privacy"
-    intro_after: "."
+    intro_after: " has an exhaustive list of privacy-preserving tools, including self-hosted options for the technically inclined."
     groups:
       - title: "Content & tracker blockers"
         wide: true
