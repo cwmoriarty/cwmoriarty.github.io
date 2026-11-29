@@ -101,8 +101,8 @@ phase1:
 phase2:
   id: "phase-2-freeze-your-credit--consumer-reports"
   num: "02"
-  short: "Credit freezes"
-  title: "Freeze your credit & consumer reports"
+  short: "Credit Freeze"
+  title: "Credit Freeze"
   estimate: "~15 min · Free"
   intro: "Freezing your credit and specialty consumer files blocks anyone from opening loans, credit cards, bank accounts, or utility and cell lines in your name, even if your Social Security number leaks in a breach. Freezing is free by federal law, does not affect your credit score or existing accounts, and can be lifted in minutes when you apply for credit."
   items:
