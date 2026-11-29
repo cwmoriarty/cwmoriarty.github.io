@@ -25,6 +25,8 @@
   --danger-hover-light: #991b1b;
   --danger-ink-light: #ffffff;
   --impact-light: #9a4b16;
+  --impact-soft-light: rgba(154, 75, 22, 0.12);
+  --impact-border-light: rgba(154, 75, 22, 0.35);
   --shadow-sm-light: 0 1px 2px rgba(31, 27, 22, 0.05);
   --shadow-lg-light: 0 12px 32px rgba(31, 27, 22, 0.12);
   --scroll-track-light: #efeae0;
@@ -50,7 +52,9 @@
   --danger-dark: #e5484d;
   --danger-hover-dark: #f06065;
   --danger-ink-dark: #ffffff;
-  --impact-dark: #e09f3e;
+  --impact-dark: #f0b44c;
+  --impact-soft-dark: rgba(240, 180, 76, 0.14);
+  --impact-border-dark: rgba(240, 180, 76, 0.38);
   --shadow-sm-dark: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
   --shadow-lg-dark: 0 16px 40px rgba(0, 0, 0, 0.45);
   --scroll-track-dark: #141415;
@@ -77,6 +81,8 @@
   --danger-hover: var(--danger-hover-light);
   --danger-ink: var(--danger-ink-light);
   --impact: var(--impact-light);
+  --impact-soft: var(--impact-soft-light);
+  --impact-border: var(--impact-border-light);
   --shadow-sm: var(--shadow-sm-light);
   --shadow-lg: var(--shadow-lg-light);
   --scroll-track: var(--scroll-track-light);
@@ -119,6 +125,8 @@
     --danger-hover: var(--danger-hover-dark);
     --danger-ink: var(--danger-ink-dark);
     --impact: var(--impact-dark);
+    --impact-soft: var(--impact-soft-dark);
+    --impact-border: var(--impact-border-dark);
     --shadow-sm: var(--shadow-sm-dark);
     --shadow-lg: var(--shadow-lg-dark);
     --scroll-track: var(--scroll-track-dark);
@@ -152,6 +160,8 @@
   --danger-hover: var(--danger-hover-dark);
   --danger-ink: var(--danger-ink-dark);
   --impact: var(--impact-dark);
+  --impact-soft: var(--impact-soft-dark);
+  --impact-border: var(--impact-border-dark);
   --shadow-sm: var(--shadow-sm-dark);
   --shadow-lg: var(--shadow-lg-dark);
   --scroll-track: var(--scroll-track-dark);
@@ -181,6 +191,8 @@
     --danger-hover: light-dark(var(--danger-hover-light), var(--danger-hover-dark));
     --danger-ink: light-dark(var(--danger-ink-light), var(--danger-ink-dark));
     --impact: light-dark(var(--impact-light), var(--impact-dark));
+    --impact-soft: light-dark(var(--impact-soft-light), var(--impact-soft-dark));
+    --impact-border: light-dark(var(--impact-border-light), var(--impact-border-dark));
     --scroll-track: light-dark(var(--scroll-track-light), var(--scroll-track-dark));
     --scroll-thumb: light-dark(var(--scroll-thumb-light), var(--scroll-thumb-dark));
   }
@@ -1187,6 +1199,12 @@ body.hide-completed .check-row.is-done {
 .impact-mark {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  inline-size: 16px;
+  block-size: 16px;
+  border-radius: 5px;
+  background-color: var(--impact-soft);
+  border: 1px solid var(--impact-border);
   color: var(--impact);
   flex-shrink: 0;
 }
@@ -1649,6 +1667,10 @@ dialog.modal::backdrop {
   .service-card.is-dimmed {
     border-style: dashed;
     color: GrayText;
+  }
+  .impact-mark {
+    border-color: CanvasText;
+    color: CanvasText;
   }
 }
 

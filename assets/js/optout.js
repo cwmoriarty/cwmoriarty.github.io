@@ -516,20 +516,17 @@
     });
   }
 
-  // Theme switcher (System / Light / Dark)
+  // Theme switcher (Dark default, plus Light and Auto/System)
   var themeButtons = Array.prototype.slice.call(document.querySelectorAll(".theme-btn[data-theme-value]"));
-  function applyTheme(mode) {
+  function applyTheme(mode, shouldPersist) {
     if (mode === "light" || mode === "dark") {
       document.documentElement.dataset.theme = mode;
-      if (canStore) {
-        try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
-      }
     } else {
       delete document.documentElement.dataset.theme;
-      if (canStore) {
-        try { localStorage.removeItem(THEME_KEY); } catch (e) {}
-      }
       mode = "system";
+    }
+    if (shouldPersist && canStore) {
+      try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
     }
     themeButtons.forEach(function (btn) {
       btn.setAttribute("aria-pressed", String(btn.dataset.themeValue === mode));
@@ -538,12 +535,16 @@
 
   themeButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      applyTheme(btn.dataset.themeValue);
+      applyTheme(btn.dataset.themeValue, true);
     });
   });
 
-  var initialTheme = document.documentElement.dataset.theme || "system";
-  applyTheme(initialTheme);
+  var savedTheme = null;
+  if (canStore) {
+    try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
+  }
+  var initialTheme = (savedTheme === "light" || savedTheme === "dark" || savedTheme === "system") ? savedTheme : "dark";
+  applyTheme(initialTheme, false);
 
   // Mobile nav drawer
   function closeMobileDrawer() {

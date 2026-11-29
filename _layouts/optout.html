@@ -1,10 +1,10 @@
 {% assign data = site.data.optout %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark light">
   <title>{{ data.meta.title }} — cwmoriarty</title>
   <meta name="description" content="{{ data.meta.description | escape }}">
   <link rel="canonical" href="https://cwmoriarty.com/optout-guide">
@@ -17,8 +17,12 @@
     (function () {
       try {
         var t = localStorage.getItem("optout_theme_v1");
-        if (t === "light" || t === "dark") {
-          document.documentElement.dataset.theme = t;
+        if (t === "light") {
+          document.documentElement.dataset.theme = "light";
+        } else if (t === "system") {
+          delete document.documentElement.dataset.theme;
+        } else {
+          document.documentElement.dataset.theme = "dark";
         }
       } catch (e) {}
     })();
@@ -150,7 +154,7 @@
         <div class="header-top-row">
           <h1 id="guide-title" tabindex="-1">{{ data.meta.title }}</h1>
           <div class="theme-group" role="group" aria-label="Color theme">
-            <button type="button" class="theme-btn" data-theme-value="system" aria-pressed="true" aria-label="Auto theme" title="Auto">
+            <button type="button" class="theme-btn" data-theme-value="system" aria-pressed="false" aria-label="Auto theme" title="Auto">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <rect x="2" y="3" width="20" height="14" rx="2"></rect>
                 <line x1="8" y1="21" x2="16" y2="21"></line>
@@ -170,7 +174,7 @@
                 <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
               </svg>
             </button>
-            <button type="button" class="theme-btn" data-theme-value="dark" aria-pressed="false" aria-label="Dark theme" title="Dark">
+            <button type="button" class="theme-btn" data-theme-value="dark" aria-pressed="true" aria-label="Dark theme" title="Dark">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
               </svg>
@@ -239,7 +243,7 @@
                 {% else %}
                 <span class="item-title-plain">{{ item.title }}</span>
                 {% endif %}
-                {% if item.high_impact %}<span class="impact-mark" title="High impact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img"><title>High impact</title><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12.5"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></span>{% endif %}
+                {% if item.high_impact %}<span class="impact-mark" title="High impact"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img"><title>High impact</title><line x1="12" y1="4" x2="12" y2="13.5"></line><line x1="12" y1="20" x2="12.01" y2="20"></line></svg></span>{% endif %}
                 {% if item.meta %}<span class="meta-pill tabular">{{ item.meta }}</span>{% endif %}
                 <span class="opened-tag" data-opened-tag="{{ item.id }}" hidden>Opened</span>
               </div>
@@ -294,7 +298,7 @@
                   <span>{{ item.title }}</span>
                   <svg class="ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
                 </a>
-                {% if item.high_impact %}<span class="impact-mark" title="High impact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img"><title>High impact</title><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12.5"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></span>{% endif %}
+                {% if item.high_impact %}<span class="impact-mark" title="High impact"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img"><title>High impact</title><line x1="12" y1="4" x2="12" y2="13.5"></line><line x1="12" y1="20" x2="12.01" y2="20"></line></svg></span>{% endif %}
                 <span class="opened-tag" data-opened-tag="{{ item.id }}" hidden>Opened</span>
               </div>
               {% if item.note %}
@@ -373,7 +377,7 @@
                 <span>{{ broker.name }}</span>
                 <svg class="ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
               </a>
-              {% if broker.high_impact %}<span class="impact-mark" title="High impact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img"><title>High impact</title><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12.5"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></span>{% endif %}
+              {% if broker.high_impact %}<span class="impact-mark" title="High impact"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img"><title>High impact</title><line x1="12" y1="4" x2="12" y2="13.5"></line><line x1="12" y1="20" x2="12.01" y2="20"></line></svg></span>{% endif %}
               <span class="opened-tag" data-opened-tag="{{ broker.id }}" hidden>Opened</span>
             </div>
           </div>
@@ -413,7 +417,7 @@
                 {% else %}
                 <span class="item-title-plain">{{ item.title }}</span>
                 {% endif %}
-                {% if item.high_impact %}<span class="impact-mark" title="High impact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img"><title>High impact</title><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12.5"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></span>{% endif %}
+                {% if item.high_impact %}<span class="impact-mark" title="High impact"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img"><title>High impact</title><line x1="12" y1="4" x2="12" y2="13.5"></line><line x1="12" y1="20" x2="12.01" y2="20"></line></svg></span>{% endif %}
                 <span class="opened-tag" data-opened-tag="{{ item.id }}" hidden>Opened</span>
               </div>
               <p class="row-note">{{ item.note }}</p>
