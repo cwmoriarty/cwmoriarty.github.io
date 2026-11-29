@@ -12,8 +12,8 @@
   var brokerVisibleCount = document.getElementById("broker-visible-count");
   var brokerEmpty = document.getElementById("broker-empty");
   var clearBrokerBtn = document.getElementById("clear-broker-filters");
-  var hideDoneBtn = document.getElementById("toggle-hide-done");
-  var printBtn = document.getElementById("print-btn");
+  var hideDoneBtns = Array.prototype.slice.call(document.querySelectorAll("[data-toggle-hide-done]"));
+  var printBtns = Array.prototype.slice.call(document.querySelectorAll("[data-print-btn]"));
   var liveStatus = document.getElementById("live-status");
 
   var resetDialog = document.getElementById("reset-dialog");
@@ -173,9 +173,6 @@
     document.querySelectorAll("[data-progress-pct]").forEach(function (el) {
       el.textContent = pctText;
     });
-    document.querySelectorAll("[data-progress-summary]").forEach(function (el) {
-      el.textContent = doneTotal + " of " + total + " steps completed (" + pctText + ")";
-    });
     document.querySelectorAll("[data-progress-bar]").forEach(function (el) {
       el.setAttribute("aria-valuenow", String(ariaPct));
     });
@@ -190,9 +187,6 @@
       document.querySelectorAll('[data-phase-count="' + phase + '"]').forEach(function (el) {
         el.textContent = d + "/" + t;
         el.classList.toggle("is-complete", complete);
-      });
-      document.querySelectorAll('[data-segment="' + phase + '"] .segment-fill').forEach(function (fill) {
-        fill.style.transform = "scaleX(" + (t > 0 ? d / t : 0) + ")";
       });
     });
 
@@ -273,35 +267,40 @@
     });
   }
 
+  function setHideCompleted(nextVal) {
+    hideCompleted = Boolean(nextVal);
+    hideDoneBtns.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(hideCompleted));
+    });
+    document.body.classList.toggle("hide-completed", hideCompleted);
+  }
+
   if (clearBrokerBtn) {
     clearBrokerBtn.addEventListener("click", function () {
       if (brokerSearch) brokerSearch.value = "";
-      if (hideCompleted && hideDoneBtn) {
-        hideCompleted = false;
-        hideDoneBtn.setAttribute("aria-pressed", "false");
-        document.body.classList.remove("hide-completed");
+      if (hideCompleted) {
+        setHideCompleted(false);
       }
       applyBrokerFilter(true);
     });
   }
 
   // Global hide completed toggle
-  if (hideDoneBtn) {
-    hideDoneBtn.addEventListener("click", function () {
-      hideCompleted = !hideCompleted;
-      hideDoneBtn.setAttribute("aria-pressed", String(hideCompleted));
-      document.body.classList.toggle("hide-completed", hideCompleted);
+  hideDoneBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setHideCompleted(!hideCompleted);
       applyBrokerFilter(false);
       announce(hideCompleted ? "Completed steps hidden." : "Showing all steps.");
     });
-  }
+  });
 
-  // Print button
-  if (printBtn) {
-    printBtn.addEventListener("click", function () {
+  // Print buttons
+  printBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (mobileDrawer && !mobileDrawer.hidden) closeMobileDrawer();
       window.print();
     });
-  }
+  });
 
   // Keyboard shortcut `/` to focus broker search
   document.addEventListener("keydown", function (e) {

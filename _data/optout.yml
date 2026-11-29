@@ -39,15 +39,18 @@ phase1:
     - id: "p1-donotcall"
       title: "National Do Not Call Registry"
       url: "https://www.donotcall.gov/"
+      high_impact: true
       note: "Register your mobile and landline numbers to make unsolicited telemarketing calls illegal under federal law."
     - id: "p1-optoutprescreen"
       title: "OptOutPrescreen"
       url: "https://www.optoutprescreen.com/"
+      high_impact: true
       note: "Cuts off pre-approved credit card and insurance mailers from the major credit bureaus (5-year electronic opt-out, or permanent opt-out by mailing the signed confirmation form)."
     - id: "p1-dmachoice"
       title: "DMAchoice"
       meta: "$5 / 10 yr"
       url: "https://www.dmachoice.org/"
+      high_impact: true
       note: "Stops direct marketing mail from companies you have not bought from."
       extra_label: "eMPS Email Opt-Out List"
       extra_url: "https://www.ims-dm.com/cgi/optoutemps.php"
@@ -106,12 +109,15 @@ phase2:
     - id: "p2-experian"
       title: "Experian Security Freeze"
       url: "https://www.experian.com/help/credit-freeze/"
+      high_impact: true
     - id: "p2-equifax"
       title: "Equifax Security Freeze"
       url: "https://www.equifax.com/personal/credit-report-services/credit-freeze/"
+      high_impact: true
     - id: "p2-transunion"
       title: "TransUnion Credit Freeze"
       url: "https://www.transunion.com/credit-freeze"
+      high_impact: true
     - id: "p2-innovis"
       title: "Innovis Security Freeze"
       url: "https://www.innovis.com/personal/securityFreeze"
@@ -119,6 +125,7 @@ phase2:
     - id: "p2-chexsystems"
       title: "ChexSystems Security Freeze"
       url: "https://www.chexsystems.com/security-freeze/place-freeze"
+      high_impact: true
       note: "Blocks fraudulent checking and savings accounts."
     - id: "p2-nctue"
       title: "NCTUE Security Freeze"
@@ -127,6 +134,7 @@ phase2:
     - id: "p2-lexisnexis"
       title: "LexisNexis Security Freeze"
       url: "https://consumer.risk.lexisnexis.com/freeze"
+      high_impact: true
       note: "Restricts specialty risk, insurance, and identity verification files."
     - id: "p2-annualcreditreport"
       title: "AnnualCreditReport.com"
@@ -167,39 +175,51 @@ phase4:
     - id: "b-peopleconnect"
       name: "PeopleConnect (TruthFinder, Intelius, Instant Checkmate, US Search, ZabaSearch)"
       url: "https://suppression.peopleconnect.us/"
+      high_impact: true
     - id: "b-lexisnexis"
       name: "LexisNexis Consumer Portal"
       url: "https://consumer.risk.lexisnexis.com/opt"
+      high_impact: true
     - id: "b-experian-marketing"
       name: "Experian Consumer Privacy (Marketing Opt-Out)"
       url: "https://consumerprivacy.experian.com/"
+      high_impact: true
     - id: "b-acxiom"
       name: "Acxiom Privacy & Opt-Out"
       url: "https://isapps.acxiom.com/optout/optout.aspx"
+      high_impact: true
     - id: "b-data-axle"
       name: "Data Axle (InfoUSA)"
       url: "https://www.data-axle.com/privacy-rights-request/"
+      high_impact: true
     - id: "b-epsilon"
       name: "Epsilon Consumer Privacy Portal"
       url: "https://legal.epsilon.com/us/consumer-information"
+      high_impact: true
     - id: "b-liveramp"
       name: "LiveRamp Opt-Out"
       url: "https://liveramp.com/opt_out/"
+      high_impact: true
     - id: "b-verisk"
       name: "Verisk (Insurance & Marketing Privacy Portal)"
       url: "https://www.verisk.com/privacy-policies/state-data-privacy-notice/"
+      high_impact: true
     - id: "b-cotality"
       name: "Cotality (formerly CoreLogic)"
       url: "https://www.cotality.com/"
+      high_impact: true
     - id: "b-beenverified"
       name: "BeenVerified (BeenVerified, NeighborWho, Ownerly, PeopleSmart)"
       url: "https://www.beenverified.com/app/optout/search"
+      high_impact: true
     - id: "b-zoominfo"
       name: "ZoomInfo Privacy Center"
       url: "https://www.zoominfo.com/trust-center/your-privacy"
+      high_impact: true
     - id: "b-apollo"
       name: "Apollo.io Profile Removal"
       url: "https://www.apollo.io/privacy-policy/remove/"
+      high_impact: true
     - id: "b-lusha"
       name: "Lusha Removal Request"
       url: "https://www.lusha.com/privacy-center/request-removal/"
@@ -209,24 +229,30 @@ phase4:
     - id: "b-pimeyes"
       name: "PimEyes Face Search Opt-Out"
       url: "https://pimeyes.com/en/opt-out"
+      high_impact: true
     - id: "b-clearview"
       name: "Clearview AI Privacy Requests"
       url: "https://www.clearview.ai/privacy-and-requests"
+      high_impact: true
     - id: "b-whitepages"
       name: "Whitepages / 411.com Suppression"
       url: "https://www.whitepages.com/suppression-requests"
+      high_impact: true
     - id: "b-spokeo"
       name: "Spokeo"
       url: "https://www.spokeo.com/optout"
+      high_impact: true
     - id: "b-radaris"
       name: "Radaris"
       url: "https://radaris.com/control/privacy"
     - id: "b-truepeoplesearch"
       name: "TruePeopleSearch"
       url: "https://www.truepeoplesearch.com/removal"
+      high_impact: true
     - id: "b-fastpeoplesearch"
       name: "FastPeopleSearch"
       url: "https://www.fastpeoplesearch.com/optout"
+      high_impact: true
     - id: "b-nuwber"
       name: "Nuwber"
       url: "https://nuwber.com/removal/link"
@@ -905,6 +931,33 @@ phase4:
     - id: "b-definitive-healthcare"
       name: "Definitive Healthcare"
       url: "https://www.definitivehc.com/privacy-center"
+    - id: "b-sovrn"
+      name: "Sovrn"
+      url: "https://www.sovrn.com/privacy-policy/policy-center/"
+    - id: "b-choreograph"
+      name: "Choreograph"
+      url: "https://www.choreograph.com"
+    - id: "b-clay-labs"
+      name: "Clay Labs"
+      url: "https://privacy.clay.com/policies"
+    - id: "b-cision"
+      name: "Cision"
+      url: "https://portals.dporganizer.com/fa778b0e-817f-4c96-b13d-e2b614470033"
+    - id: "b-lead411"
+      name: "Lead411"
+      url: "https://www.lead411.com/your-privacy-choices/"
+    - id: "b-postpilot"
+      name: "PostPilot"
+      url: "https://www.postpilot.com/privacy-policy"
+    - id: "b-round-sky"
+      name: "Round Sky"
+      url: "https://www.roundsky.com/supplemental-privacy-notice/"
+    - id: "b-connected-investors"
+      name: "Connected Investors"
+      url: "https://connectedinvestors.com/privacy-policy"
+    - id: "b-electronic-voice-services"
+      name: "Electronic Voice Services"
+      url: "https://www.telephonelists.biz/privacy-notice-for-residents-of-california"
 
 phase5:
   id: "phase-5-minimize-tracking"
@@ -917,10 +970,12 @@ phase5:
     - id: "p5-google-results"
       title: "Google Results about you"
       url: "https://myactivity.google.com/results-about-you"
+      high_impact: true
       note: "Set up alerts and submit one-click removal requests whenever Google Search indexes your home address, phone number, or personal email. Even before a broker deletes your listing, this hides it from casual searchers."
     - id: "p5-gpc"
       title: "Global Privacy Control (GPC)"
       url: "https://globalprivacycontrol.org/"
+      high_impact: true
       note: "Enable GPC in your browser (built into Firefox, Brave, and DuckDuckGo, or via extension). It sends an automatic Sec-GPC: 1 signal telling websites not to sell or share your data, legally enforceable in California and over a dozen other states."
       links:
         - label: "Firefox"
@@ -933,9 +988,11 @@ phase5:
       note: "Scan your browser and opt out of behavioral tracking across participating ad networks (re-run if you clear cookies; the NAI retired its legacy opt-out tool in favor of GPC and OS controls)."
     - id: "p5-blockers"
       title: "Block trackers at the browser & DNS level"
+      high_impact: true
       note: "Install a content blocker in your browser to strip ad scripts and fingerprinting pixels, and configure encrypted DNS filtering for system-wide blocking across apps and smart devices. See the recommended blockers, browsers, and free DNS blocklists below."
     - id: "p5-mobile-ad-id"
       title: "Reset & disable mobile ad IDs"
+      high_impact: true
       note: "On iOS: Settings → Privacy & Security → Tracking (turn off Allow Apps to Request to Track) and Apple Advertising (turn off Personalized Ads). On Android: Settings → Privacy → Ads → Delete advertising ID. Revoke background location access for apps that do not strictly need it."
       links:
         - label: "DuckDuckGo App Tracking Protection (Android)"

@@ -22,6 +22,7 @@
   --danger-light: #b91c1c;
   --danger-hover-light: #991b1b;
   --danger-ink-light: #ffffff;
+  --impact-light: #9a4b16;
   --shadow-sm-light: 0 1px 2px rgba(31, 27, 22, 0.05);
   --shadow-lg-light: 0 12px 32px rgba(31, 27, 22, 0.12);
   --scroll-track-light: #efeae0;
@@ -45,6 +46,7 @@
   --danger-dark: #e5484d;
   --danger-hover-dark: #f06065;
   --danger-ink-dark: #ffffff;
+  --impact-dark: #e09f3e;
   --shadow-sm-dark: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
   --shadow-lg-dark: 0 16px 40px rgba(0, 0, 0, 0.45);
   --scroll-track-dark: #141415;
@@ -68,6 +70,7 @@
   --danger: var(--danger-light);
   --danger-hover: var(--danger-hover-light);
   --danger-ink: var(--danger-ink-light);
+  --impact: var(--impact-light);
   --shadow-sm: var(--shadow-sm-light);
   --shadow-lg: var(--shadow-lg-light);
   --scroll-track: var(--scroll-track-light);
@@ -107,6 +110,7 @@
     --danger: var(--danger-dark);
     --danger-hover: var(--danger-hover-dark);
     --danger-ink: var(--danger-ink-dark);
+    --impact: var(--impact-dark);
     --shadow-sm: var(--shadow-sm-dark);
     --shadow-lg: var(--shadow-lg-dark);
     --scroll-track: var(--scroll-track-dark);
@@ -137,6 +141,7 @@
   --danger: var(--danger-dark);
   --danger-hover: var(--danger-hover-dark);
   --danger-ink: var(--danger-ink-dark);
+  --impact: var(--impact-dark);
   --shadow-sm: var(--shadow-sm-dark);
   --shadow-lg: var(--shadow-lg-dark);
   --scroll-track: var(--scroll-track-dark);
@@ -163,6 +168,7 @@
     --danger: light-dark(var(--danger-light), var(--danger-dark));
     --danger-hover: light-dark(var(--danger-hover-light), var(--danger-hover-dark));
     --danger-ink: light-dark(var(--danger-ink-light), var(--danger-ink-dark));
+    --impact: light-dark(var(--impact-light), var(--impact-dark));
     --scroll-track: light-dark(var(--scroll-track-light), var(--scroll-track-dark));
     --scroll-thumb: light-dark(var(--scroll-thumb-light), var(--scroll-thumb-dark));
   }
@@ -366,11 +372,6 @@ body {
   .progress-fill {
     transition: transform var(--dur-med) var(--ease);
   }
-}
-
-.posture-meta {
-  font-size: 0.75rem;
-  color: var(--text-muted);
 }
 
 /* Sidebar Navigation */
@@ -598,7 +599,8 @@ body {
 }
 
 .mobile-nav-actions {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
   margin-top: 8px;
   padding-top: 12px;
@@ -671,7 +673,7 @@ h1 {
 }
 
 .page-header .note {
-  margin-bottom: 16px;
+  margin-bottom: 0;
 }
 
 .note-stack {
@@ -683,79 +685,6 @@ h1 {
 
 .guide-section > .note {
   margin-top: 16px;
-}
-
-/* Workbench Summary Card (Moment 1) */
-.workbench-summary {
-  padding: 16px 20px;
-  background-color: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.summary-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.summary-numbers {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.summary-title {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
-.summary-fraction {
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--text);
-}
-
-.summary-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.segment-strip {
-  display: grid;
-  grid-template-columns: 1fr 1fr 3.2fr 1fr;
-  gap: 4px;
-}
-
-.segment {
-  block-size: 8px;
-  background-color: var(--raised);
-  border-radius: 4px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-}
-
-.segment-fill {
-  block-size: 100%;
-  inline-size: 100%;
-  background-color: var(--accent);
-  transform-origin: left center;
-  transform: scaleX(0);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .segment-fill {
-    transition: transform var(--dur-med) var(--ease);
-  }
 }
 
 /* Buttons */
@@ -781,6 +710,13 @@ h1 {
   min-block-size: 32px;
   padding: 6px 12px;
   font-size: 0.8125rem;
+}
+
+.btn-xs {
+  min-block-size: 32px;
+  padding: 6px 8px;
+  font-size: 0.75rem;
+  white-space: nowrap;
 }
 
 .btn-secondary {
@@ -1040,6 +976,10 @@ h2 {
   opacity: 0.55;
 }
 
+.check-row.is-done .impact-mark {
+  opacity: 0.45;
+}
+
 body.hide-completed .check-row.is-done {
   display: none;
 }
@@ -1169,6 +1109,13 @@ body.hide-completed .check-row.is-done {
   .service-link:hover .ext-icon {
     transform: translate(1px, -1px);
   }
+}
+
+.impact-mark {
+  display: inline-flex;
+  align-items: center;
+  color: var(--impact);
+  flex-shrink: 0;
 }
 
 .meta-pill {
@@ -1662,8 +1609,7 @@ dialog.modal::backdrop {
     background-color: HighlightText;
   }
   .progress-fill,
-  .mobile-progress-fill,
-  .segment-fill {
+  .mobile-progress-fill {
     background-color: Highlight;
   }
   .btn-primary {
@@ -1713,9 +1659,7 @@ dialog.modal::backdrop {
 @media print {
   .sidebar,
   .mobile-bar,
-  .workbench-summary,
   .broker-toolbar,
-  .summary-controls,
   .opened-tag,
   dialog {
     display: none !important;

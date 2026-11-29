@@ -61,8 +61,10 @@
       <a href="#{{ data.privacy_by_state.id }}" class="mobile-nav-link"><span>{{ data.privacy_by_state.title }}</span></a>
       <a href="#references" class="mobile-nav-link"><span>References</span></a>
       <div class="mobile-nav-actions">
-        <button type="button" class="btn btn-secondary btn-sm" data-open-backup>Backup</button>
-        <button type="button" class="btn btn-secondary btn-sm" data-open-reset>Reset</button>
+        <button type="button" class="btn btn-secondary btn-xs" data-toggle-hide-done aria-pressed="false">Hide completed</button>
+        <button type="button" class="btn btn-secondary btn-xs" data-print-btn>Print</button>
+        <button type="button" class="btn btn-secondary btn-xs" data-open-backup>Backup</button>
+        <button type="button" class="btn btn-secondary btn-xs" data-open-reset>Reset</button>
       </div>
       <a href="https://cwmoriarty.com" class="libleft-link">cwmoriarty.com</a>
     </nav>
@@ -97,7 +99,6 @@
           <div class="progress-track" role="progressbar" aria-label="Overall checklist completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-bar>
             <div class="progress-fill" data-progress-fill></div>
           </div>
-          <div class="posture-meta" data-storage-note>Saved locally in this browser</div>
         </div>
       </div>
 
@@ -147,21 +148,10 @@
 
       <div class="sidebar-footer">
         <div class="sidebar-tools">
-          <button type="button" class="btn btn-secondary btn-sm" data-open-backup>
-            <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span>Backup</span>
-          </button>
-          <button type="button" class="btn btn-secondary btn-sm" data-open-reset>
-            <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <polyline points="1 4 1 10 7 10"></polyline>
-              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
-            </svg>
-            <span>Reset</span>
-          </button>
+          <button type="button" class="btn btn-secondary btn-xs" data-toggle-hide-done aria-pressed="false">Hide completed</button>
+          <button type="button" class="btn btn-secondary btn-xs" data-print-btn>Print</button>
+          <button type="button" class="btn btn-secondary btn-xs" data-open-backup>Backup</button>
+          <button type="button" class="btn btn-secondary btn-xs" data-open-reset>Reset</button>
         </div>
 
         <a href="https://cwmoriarty.com" class="libleft-link">cwmoriarty.com</a>
@@ -185,25 +175,6 @@
             which is legally binding under California law.
           </span>
         </aside>
-
-        <div class="workbench-summary">
-          <div class="summary-top">
-            <div class="summary-numbers">
-              <span class="summary-title">Phase completion</span>
-              <span class="summary-fraction tabular" data-progress-summary>0 of 0 steps completed</span>
-            </div>
-            <div class="summary-controls">
-              <button type="button" class="btn btn-secondary btn-sm" id="toggle-hide-done" aria-pressed="false">Hide completed</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="print-btn">Print</button>
-            </div>
-          </div>
-          <div class="segment-strip" aria-hidden="true">
-            <div class="segment" data-segment="{{ data.phase1.id }}" title="Phase 1: Junk mail & spam"><div class="segment-fill"></div></div>
-            <div class="segment" data-segment="{{ data.phase2.id }}" title="Phase 2: Credit freezes"><div class="segment-fill"></div></div>
-            <div class="segment" data-segment="{{ data.phase4.id }}" title="Phase 4: Data brokers"><div class="segment-fill"></div></div>
-            <div class="segment" data-segment="{{ data.phase5.id }}" title="Phase 5: Minimize tracking"><div class="segment-fill"></div></div>
-          </div>
-        </div>
       </header>
 
       <section id="fundamentals" class="guide-section">
@@ -252,6 +223,7 @@
                 {% else %}
                 <span class="item-title-plain">{{ item.title }}</span>
                 {% endif %}
+                {% if item.high_impact %}<span class="impact-mark" title="High impact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img"><title>High impact</title><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12.5"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></span>{% endif %}
                 {% if item.meta %}<span class="meta-pill tabular">{{ item.meta }}</span>{% endif %}
                 <span class="opened-tag" data-opened-tag="{{ item.id }}" hidden>Opened</span>
               </div>
@@ -306,6 +278,7 @@
                   <span>{{ item.title }}</span>
                   <svg class="ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
                 </a>
+                {% if item.high_impact %}<span class="impact-mark" title="High impact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img"><title>High impact</title><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12.5"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></span>{% endif %}
                 <span class="opened-tag" data-opened-tag="{{ item.id }}" hidden>Opened</span>
               </div>
               {% if item.note %}
@@ -376,6 +349,7 @@
                 <span>{{ broker.name }}</span>
                 <svg class="ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
               </a>
+              {% if broker.high_impact %}<span class="impact-mark" title="High impact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img"><title>High impact</title><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12.5"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></span>{% endif %}
               <span class="opened-tag" data-opened-tag="{{ broker.id }}" hidden>Opened</span>
             </div>
           </div>
@@ -415,6 +389,7 @@
                 {% else %}
                 <span class="item-title-plain">{{ item.title }}</span>
                 {% endif %}
+                {% if item.high_impact %}<span class="impact-mark" title="High impact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img"><title>High impact</title><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12.5"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></span>{% endif %}
                 <span class="opened-tag" data-opened-tag="{{ item.id }}" hidden>Opened</span>
               </div>
               <p class="row-note">{{ item.note }}</p>
