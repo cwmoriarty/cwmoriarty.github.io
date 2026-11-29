@@ -1,22 +1,22 @@
 /* Opt-Out Guide Design System
  * World: Archival security dossier & field checklist
- * Palette: Warm archival stone (light) / Graphite ink (dark) + milkweed green accent
+ * Palette: Neutral gray (light) / Graphite ink (dark) + milkweed green accent
  */
 
 :root {
-  /* Light ramp (Warm archival) */
-  --bg-light: #f7f4ee;
-  --sidebar-light: #efeae0;
-  --card-light: #fdfbf7;
-  --raised-light: #f2ede3;
-  --surface-dim-light: #f2ede3;
-  --border-light: rgba(31, 27, 22, 0.11);
-  --border-strong-light: #6b6358;
-  --text-light: #1f1b16;
-  --text-secondary-light: #544c42;
-  --text-muted-light: #6b6358;
-  --text-dim-light: #a59c8f;
-  --text-dim-body-light: #b6aea2;
+  /* Light ramp (Neutral gray) */
+  --bg-light: #f2f2f4;
+  --sidebar-light: #e6e6e9;
+  --card-light: #f9f9fa;
+  --raised-light: #eaeaed;
+  --surface-dim-light: #e8e8eb;
+  --border-light: rgba(24, 24, 27, 0.11);
+  --border-strong-light: #6e6e77;
+  --text-light: #18181b;
+  --text-secondary-light: #52525b;
+  --text-muted-light: #63636c;
+  --text-dim-light: #9a9aa3;
+  --text-dim-body-light: #afafb8;
   --accent-light: #2d6a4f;
   --accent-hover-light: #23533d;
   --accent-soft-light: rgba(45, 106, 79, 0.11);
@@ -27,10 +27,10 @@
   --impact-light: #9a4b16;
   --impact-soft-light: rgba(154, 75, 22, 0.12);
   --impact-border-light: rgba(154, 75, 22, 0.35);
-  --shadow-sm-light: 0 1px 2px rgba(31, 27, 22, 0.05);
-  --shadow-lg-light: 0 12px 32px rgba(31, 27, 22, 0.12);
-  --scroll-track-light: #efeae0;
-  --scroll-thumb-light: #7b7266;
+  --shadow-sm-light: 0 1px 2px rgba(24, 24, 27, 0.05);
+  --shadow-lg-light: 0 12px 32px rgba(24, 24, 27, 0.12);
+  --scroll-track-light: #e6e6e9;
+  --scroll-thumb-light: #767680;
 
   /* Dark ramp (Graphite ink) */
   --bg-dark: #141415;
