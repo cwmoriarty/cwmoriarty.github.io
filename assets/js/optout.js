@@ -6,6 +6,7 @@
   var THEME_KEY = "optout_theme_v1";
 
   var boxes = Array.prototype.slice.call(document.querySelectorAll("input.chk[data-item-id]"));
+  var fundamentalCards = Array.prototype.slice.call(document.querySelectorAll(".fundamental-card[data-fundamental-id]"));
   var brokerRows = Array.prototype.slice.call(document.querySelectorAll(".broker-row"));
   var brokerSearch = document.getElementById("broker-search");
   var brokerVisibleCount = document.getElementById("broker-visible-count");
@@ -27,6 +28,7 @@
   var mobileDrawer = document.getElementById("mobile-nav-drawer");
 
   var state = {};
+  var dimmedFundamentals = {};
   var hideCompleted = false;
   var announceTimer = null;
 
@@ -69,9 +71,13 @@
         if (parsed && typeof parsed === "object" && parsed.done && typeof parsed.done === "object") {
           next = parsed.done;
         }
+        if (parsed && typeof parsed === "object" && parsed.fundamentals && typeof parsed.fundamentals === "object") {
+          dimmedFundamentals = parsed.fundamentals;
+        }
       }
     } catch (e) {
       next = {};
+      dimmedFundamentals = {};
     }
 
     // Seamless migration from v1 keys (optout_guide_v1:<section>:<url>)
@@ -99,10 +105,19 @@
       var payload = {
         version: 2,
         updatedAt: new Date().toISOString(),
-        done: nextState
+        done: nextState,
+        fundamentals: dimmedFundamentals
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch (e) {}
+  }
+
+  function syncFundamentals() {
+    fundamentalCards.forEach(function (card) {
+      var id = card.dataset.fundamentalId;
+      var dimmed = Boolean(dimmedFundamentals[id]);
+      card.setAttribute("aria-pressed", String(dimmed));
+    });
   }
 
   function syncUI() {
@@ -167,6 +182,7 @@
     });
 
     applyBrokerFilter(false);
+    syncFundamentals();
   }
 
   function applyBrokerFilter(shouldAnnounce) {
@@ -207,6 +223,20 @@
       }
       saveState(state);
       syncUI();
+    });
+  });
+
+  // Bind fundamentals cards (click to dim / restore)
+  fundamentalCards.forEach(function (card) {
+    card.addEventListener("click", function () {
+      var id = card.dataset.fundamentalId;
+      if (dimmedFundamentals[id]) {
+        delete dimmedFundamentals[id];
+      } else {
+        dimmedFundamentals[id] = true;
+      }
+      saveState(state);
+      syncFundamentals();
     });
   });
 
@@ -306,6 +336,7 @@
       resetDialog.returnValue = "";
       if (choice === "confirm") {
         state = {};
+        dimmedFundamentals = {};
         if (canStore) {
           try {
             localStorage.removeItem(STORAGE_KEY);
@@ -334,7 +365,12 @@
     var ids = Object.keys(state).filter(function (k) {
       return state[k];
     }).sort();
-    return JSON.stringify({ version: 2, completed: ids }, null, 2);
+    var fIds = Object.keys(dimmedFundamentals).filter(function (k) {
+      return dimmedFundamentals[k];
+    }).sort();
+    var data = { version: 2, completed: ids };
+    if (fIds.length > 0) data.fundamentals = fIds;
+    return JSON.stringify(data, null, 2);
   }
 
   document.querySelectorAll("[data-open-backup]").forEach(function (btn) {
@@ -418,6 +454,21 @@
         }
 
         state = restored;
+        var nextFundamentals = {};
+        var validFundIds = {};
+        fundamentalCards.forEach(function (c) {
+          validFundIds[c.dataset.fundamentalId] = true;
+        });
+        if (parsed && Array.isArray(parsed.fundamentals)) {
+          parsed.fundamentals.forEach(function (id) {
+            if (validFundIds[id]) nextFundamentals[id] = true;
+          });
+        } else if (parsed && parsed.fundamentals && typeof parsed.fundamentals === "object") {
+          Object.keys(parsed.fundamentals).forEach(function (id) {
+            if (parsed.fundamentals[id] && validFundIds[id]) nextFundamentals[id] = true;
+          });
+        }
+        dimmedFundamentals = nextFundamentals;
         saveState(state);
         syncUI();
         setBackupMessage("Restored " + count + " completed step" + (count === 1 ? "" : "s") + ".", false);

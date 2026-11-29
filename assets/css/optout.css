@@ -9,6 +9,7 @@
   --sidebar-light: #efeae0;
   --card-light: #fdfbf7;
   --raised-light: #f2ede3;
+  --surface-dim-light: #f2ede3;
   --border-light: rgba(31, 27, 22, 0.11);
   --border-strong-light: #6b6358;
   --text-light: #1f1b16;
@@ -31,6 +32,7 @@
   --sidebar-dark: #0f0f10;
   --card-dark: #19191b;
   --raised-dark: #232325;
+  --surface-dim-dark: #131314;
   --border-dark: rgba(237, 237, 237, 0.1);
   --border-strong-dark: #8c8c93;
   --text-dark: #ededed;
@@ -53,6 +55,7 @@
   --sidebar: var(--sidebar-light);
   --card: var(--card-light);
   --raised: var(--raised-light);
+  --surface-dim: var(--surface-dim-light);
   --border: var(--border-light);
   --border-strong: var(--border-strong-light);
   --text: var(--text-light);
@@ -91,6 +94,7 @@
     --sidebar: var(--sidebar-dark);
     --card: var(--card-dark);
     --raised: var(--raised-dark);
+    --surface-dim: var(--surface-dim-dark);
     --border: var(--border-dark);
     --border-strong: var(--border-strong-dark);
     --text: var(--text-dark);
@@ -120,6 +124,7 @@
   --sidebar: var(--sidebar-dark);
   --card: var(--card-dark);
   --raised: var(--raised-dark);
+  --surface-dim: var(--surface-dim-dark);
   --border: var(--border-dark);
   --border-strong: var(--border-strong-dark);
   --text: var(--text-dark);
@@ -145,6 +150,7 @@
     --sidebar: light-dark(var(--sidebar-light), var(--sidebar-dark));
     --card: light-dark(var(--card-light), var(--card-dark));
     --raised: light-dark(var(--raised-light), var(--raised-dark));
+    --surface-dim: light-dark(var(--surface-dim-light), var(--surface-dim-dark));
     --border: light-dark(var(--border-light), var(--border-dark));
     --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
     --text: light-dark(var(--text-light), var(--text-dark));
@@ -638,12 +644,11 @@ h1 {
   text-wrap: pretty;
 }
 
-.scope-note {
+.note {
   display: flex;
   gap: 12px;
   align-items: baseline;
   padding: 12px 16px;
-  margin-bottom: 16px;
   background-color: var(--card);
   border: 1px solid var(--border);
   border-inline-start: 3px solid var(--accent);
@@ -653,10 +658,29 @@ h1 {
   line-height: 1.5;
 }
 
-.scope-label {
+.note-label {
   color: var(--text);
   font-weight: 500;
   flex-shrink: 0;
+}
+
+.note p {
+  margin: 0;
+}
+
+.page-header .note {
+  margin-bottom: 16px;
+}
+
+.note-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.guide-section > .note {
+  margin-top: 16px;
 }
 
 /* Workbench Summary Card (Moment 1) */
@@ -827,6 +851,10 @@ h1 {
   contain-intrinsic-size: auto none auto 11800px;
 }
 
+#phase-5-minimize-tracking {
+  contain-intrinsic-size: auto none auto 2200px;
+}
+
 .section-head {
   display: flex;
   align-items: baseline;
@@ -877,6 +905,11 @@ h2 {
   text-wrap: pretty;
 }
 
+.section-intro strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
 /* Fundamentals Grid */
 .fundamentals-grid {
   list-style: none;
@@ -889,12 +922,47 @@ h2 {
 
 .fundamental-item {
   display: flex;
+}
+
+.fundamental-card {
+  appearance: none;
+  font: inherit;
+  text-align: left;
+  inline-size: 100%;
+  display: flex;
+  align-items: flex-start;
   gap: 12px;
   padding: 16px 20px;
   background-color: var(--card);
+  color: var(--text);
   border: 1px solid var(--border);
   border-radius: 12px;
   box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.fundamental-card:hover {
+  border-color: var(--border-strong);
+}
+
+.fundamental-card[aria-pressed="true"] {
+  background-color: var(--surface-dim);
+  box-shadow: none;
+}
+
+.fundamental-card[aria-pressed="true"] .fundamental-num {
+  opacity: 0.6;
+}
+
+.fundamental-card[aria-pressed="true"] .fundamental-title {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+.fundamental-card[aria-pressed="true"] .fundamental-desc {
+  color: var(--text-muted);
 }
 
 .fundamental-num {
@@ -905,20 +973,29 @@ h2 {
   flex-shrink: 0;
 }
 
+.fundamental-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-inline-size: 0;
+}
+
 .fundamental-title {
-  margin: 0 0 4px;
+  display: block;
   font-size: 0.9375rem;
   line-height: 1.35;
   font-weight: 500;
   color: var(--text);
+  transition: color var(--dur-fast) var(--ease);
 }
 
-.fundamental-body p {
-  margin: 0;
+.fundamental-desc {
+  display: block;
   font-size: 0.875rem;
   line-height: 1.5;
   color: var(--text-secondary);
   text-wrap: pretty;
+  transition: color var(--dur-fast) var(--ease);
 }
 
 /* Checklist Container & Rows */
@@ -951,7 +1028,11 @@ h2 {
   display: none;
 }
 
-/* Signature completed / redacted state */
+/* Signature completed / dimmed state */
+.check-row.is-done {
+  background-color: var(--surface-dim);
+}
+
 .check-row.is-done .item-link,
 .check-row.is-done .item-title-plain {
   color: var(--text-muted);
@@ -961,6 +1042,10 @@ h2 {
 
 .check-row.is-done .row-note {
   color: var(--text-muted);
+}
+
+.check-row.is-done .tool-link {
+  opacity: 0.75;
 }
 
 .check-row.is-done .broker-rank {
@@ -1164,39 +1249,93 @@ body.hide-completed .check-row.is-done {
   color: var(--accent);
 }
 
-/* Callouts */
-.callout-stack {
+/* Phase 5: Recommended Privacy Tools Subsection */
+.tools-subsection {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.subsection-title {
+  margin: 0 0 8px;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.tool-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tool-group {
+  padding: 16px 20px;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-top: 16px;
 }
 
-.callout {
-  margin-top: 16px;
-  padding: 14px 16px;
-  background-color: var(--raised);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--text-secondary);
-}
-
-.callout-stack .callout {
-  margin-top: 0;
-}
-
-.callout-label {
-  display: block;
-  margin-bottom: 4px;
-  color: var(--text);
-  font-weight: 500;
-}
-
-.callout p {
+.tool-group-title {
   margin: 0;
-  max-inline-size: 66ch;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.tool-group-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tool-group-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tool-group-note {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+/* Privacy by State List */
+.state-list {
+  margin: 0 0 20px;
+  padding: 16px 20px 16px 36px;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  columns: 3 160px;
+  column-gap: 24px;
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.state-list li {
+  break-inside: avoid;
+  padding-block: 2px;
+}
+
+.state-list li::marker {
+  color: var(--accent);
 }
 
 /* Phase 3: Paid Services Grid (no descriptions) */
@@ -1532,6 +1671,10 @@ dialog.modal::backdrop {
   .btn-primary {
     border: 2px solid Highlight;
   }
+  .fundamental-card[aria-pressed="true"] {
+    border-style: dashed;
+    color: GrayText;
+  }
 }
 
 /* Responsive Breakpoints */
@@ -1554,11 +1697,12 @@ dialog.modal::backdrop {
 }
 
 @media (max-width: 680px) {
-  .scope-note {
+  .note {
     flex-direction: column;
     gap: 4px;
   }
-  .fundamentals-grid {
+  .fundamentals-grid,
+  .tool-groups {
     grid-template-columns: 1fr;
   }
   .broker-row {
@@ -1590,7 +1734,10 @@ dialog.modal::backdrop {
   body,
   .card,
   .checklist,
-  .fundamental-item {
+  .fundamental-card,
+  .tool-group,
+  .state-list,
+  .note {
     background: #ffffff !important;
     color: #000000 !important;
     box-shadow: none !important;

@@ -58,7 +58,7 @@
       <a href="#{{ data.phase3.id }}" class="mobile-nav-link"><span>03 · {{ data.phase3.short }}</span></a>
       <a href="#{{ data.phase4.id }}" class="mobile-nav-link"><span>04 · {{ data.phase4.short }}</span><span class="tabular muted" data-phase-count="{{ data.phase4.id }}">0/{{ data.phase4.brokers.size }}</span></a>
       <a href="#{{ data.phase5.id }}" class="mobile-nav-link"><span>05 · {{ data.phase5.short }}</span><span class="tabular muted" data-phase-count="{{ data.phase5.id }}">0/{{ data.phase5.items.size }}</span></a>
-      <a href="#{{ data.other_states.id }}" class="mobile-nav-link"><span>Other states</span></a>
+      <a href="#{{ data.privacy_by_state.id }}" class="mobile-nav-link"><span>{{ data.privacy_by_state.title }}</span></a>
       <a href="#references" class="mobile-nav-link"><span>References</span></a>
       <div class="mobile-nav-actions">
         <button type="button" class="btn btn-secondary btn-sm" data-open-backup>Backup</button>
@@ -135,9 +135,9 @@
         </a>
 
         <div class="nav-group-label">Jurisdictions &amp; links</div>
-        <a href="#{{ data.other_states.id }}" class="nav-row" data-nav-target="{{ data.other_states.id }}">
+        <a href="#{{ data.privacy_by_state.id }}" class="nav-row" data-nav-target="{{ data.privacy_by_state.id }}">
           <span class="nav-code tabular">US</span>
-          <span class="nav-text">Other states</span>
+          <span class="nav-text">{{ data.privacy_by_state.title }}</span>
         </a>
         <a href="#references" class="nav-row" data-nav-target="references">
           <span class="nav-code tabular">Ref</span>
@@ -173,8 +173,8 @@
         <h1 id="guide-title" tabindex="-1">{{ data.meta.title }}</h1>
         <p class="lead">{{ data.meta.lead }}</p>
 
-        <aside id="california-residents" class="scope-note">
-          <strong class="scope-label">{{ data.california_note.label }}</strong>
+        <aside id="california-residents" class="note">
+          <strong class="note-label">{{ data.california_note.label }}</strong>
           <span>
             {{ data.california_note.text }}
             <a class="inline-link" href="{{ data.california_note.drop_url }}" target="_blank" rel="noopener noreferrer">{{ data.california_note.drop_label }}</a>.
@@ -215,11 +215,13 @@
         <ol class="fundamentals-grid" role="list">
           {% for rule in data.fundamentals %}
           <li class="fundamental-item">
-            <span class="fundamental-num tabular">0{{ forloop.index }}</span>
-            <div class="fundamental-body">
-              <h3 class="fundamental-title">{{ rule.title }}</h3>
-              <p>{{ rule.body }}</p>
-            </div>
+            <button type="button" class="fundamental-card" data-fundamental-id="f-{{ forloop.index }}" aria-pressed="false">
+              <span class="fundamental-num tabular">0{{ forloop.index }}</span>
+              <span class="fundamental-body">
+                <span class="fundamental-title">{{ rule.title }}</span>
+                <span class="fundamental-desc">{{ rule.body }}</span>
+              </span>
+            </button>
           </li>
           {% endfor %}
         </ol>
@@ -262,11 +264,11 @@
           {% endfor %}
         </div>
 
-        <div class="callout-stack">
-          {% for c in data.phase1.callouts %}
-          <aside class="callout">
-            <strong class="callout-label">{{ c.label }}</strong>
-            <p>{{ c.text }}</p>
+        <div class="note-stack">
+          {% for n in data.phase1.notes %}
+          <aside class="note">
+            <strong class="note-label">{{ n.label }}</strong>
+            <p>{{ n.text }}</p>
           </aside>
           {% endfor %}
         </div>
@@ -305,9 +307,9 @@
           {% endfor %}
         </div>
 
-        <aside class="callout">
-          <strong class="callout-label">{{ data.phase2.callout.label }}</strong>
-          <p>{{ data.phase2.callout.text }}</p>
+        <aside class="note">
+          <strong class="note-label">{{ data.phase2.note.label }}</strong>
+          <p>{{ data.phase2.note.text }}</p>
         </aside>
       </section>
 
@@ -421,14 +423,55 @@
           </div>
           {% endfor %}
         </div>
+
+        <aside class="note">
+          <strong class="note-label">{{ data.phase5.cookie_note.label }}</strong>
+          <p>
+            {{ data.phase5.cookie_note.text_before }}
+            <a class="inline-link" href="{{ data.phase5.cookie_note.link_url }}" target="_blank" rel="noopener noreferrer">{{ data.phase5.cookie_note.link_label }}</a>
+            {{ data.phase5.cookie_note.text_after }}
+          </p>
+        </aside>
+
+        <div id="{{ data.phase5.tools_section.id }}" class="tools-subsection">
+          <h3 class="subsection-title">{{ data.phase5.tools_section.title }}</h3>
+          <p class="section-intro">
+            {{ data.phase5.tools_section.intro_before }}
+            <a class="inline-link" href="{{ data.phase5.tools_section.source_url }}" target="_blank" rel="noopener noreferrer">{{ data.phase5.tools_section.source_label }}</a>{{ data.phase5.tools_section.intro_after }}
+          </p>
+          <div class="tool-groups">
+            {% for group in data.phase5.tools_section.groups %}
+            <div class="tool-group">
+              <h4 class="tool-group-title">{{ group.title }}</h4>
+              <ul class="tool-group-list" role="list">
+                {% for tool in group.items %}
+                <li class="tool-group-item">
+                  <a class="item-link" href="{{ tool.url }}" target="_blank" rel="noopener noreferrer">
+                    <span>{{ tool.name }}</span>
+                    <svg class="ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                  </a>
+                  <p class="tool-group-note">{{ tool.note }}</p>
+                </li>
+                {% endfor %}
+              </ul>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
       </section>
 
-      <section id="{{ data.other_states.id }}" class="guide-section phase-deferred">
+      <section id="{{ data.privacy_by_state.id }}" class="guide-section phase-deferred">
         <div class="section-head">
           <span class="section-num tabular">US</span>
-          <h2>{{ data.other_states.title }}</h2>
+          <h2>{{ data.privacy_by_state.title }}</h2>
         </div>
-        <p class="section-intro">{{ data.other_states.body }}</p>
+        <p class="section-intro">{{ data.privacy_by_state.intro }}</p>
+        <ul class="state-list">
+          {% for st in data.privacy_by_state.gpc_states %}
+          <li>{{ st }}</li>
+          {% endfor %}
+        </ul>
+        <p class="section-intro">{{ data.privacy_by_state.other_rights_lead }} {{ data.privacy_by_state.footer_tip_before }}<strong>{{ data.privacy_by_state.footer_tip_bold }}</strong>{{ data.privacy_by_state.footer_tip_after }}</p>
       </section>
 
       <section id="references" class="guide-section phase-deferred">
