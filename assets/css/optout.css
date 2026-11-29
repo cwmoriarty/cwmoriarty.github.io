@@ -15,6 +15,8 @@
   --text-light: #1f1b16;
   --text-secondary-light: #544c42;
   --text-muted-light: #6b6358;
+  --text-dim-light: #a59c8f;
+  --text-dim-body-light: #b6aea2;
   --accent-light: #146c5c;
   --accent-hover-light: #0f574a;
   --accent-soft-light: rgba(20, 108, 92, 0.1);
@@ -39,6 +41,8 @@
   --text-dark: #ededed;
   --text-secondary-dark: #a8a8ad;
   --text-muted-dark: #8c8c93;
+  --text-dim-dark: #4e4e54;
+  --text-dim-body-dark: #3b3b40;
   --accent-dark: #4cc38a;
   --accent-hover-dark: #5fd19a;
   --accent-soft-dark: rgba(76, 195, 138, 0.14);
@@ -63,6 +67,8 @@
   --text: var(--text-light);
   --text-secondary: var(--text-secondary-light);
   --text-muted: var(--text-muted-light);
+  --text-dim: var(--text-dim-light);
+  --text-dim-body: var(--text-dim-body-light);
   --accent: var(--accent-light);
   --accent-hover: var(--accent-hover-light);
   --accent-soft: var(--accent-soft-light);
@@ -103,6 +109,8 @@
     --text: var(--text-dark);
     --text-secondary: var(--text-secondary-dark);
     --text-muted: var(--text-muted-dark);
+    --text-dim: var(--text-dim-dark);
+    --text-dim-body: var(--text-dim-body-dark);
     --accent: var(--accent-dark);
     --accent-hover: var(--accent-hover-dark);
     --accent-soft: var(--accent-soft-dark);
@@ -134,6 +142,8 @@
   --text: var(--text-dark);
   --text-secondary: var(--text-secondary-dark);
   --text-muted: var(--text-muted-dark);
+  --text-dim: var(--text-dim-dark);
+  --text-dim-body: var(--text-dim-body-dark);
   --accent: var(--accent-dark);
   --accent-hover: var(--accent-hover-dark);
   --accent-soft: var(--accent-soft-dark);
@@ -161,6 +171,8 @@
     --text: light-dark(var(--text-light), var(--text-dark));
     --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
     --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --text-dim: light-dark(var(--text-dim-light), var(--text-dim-dark));
+    --text-dim-body: light-dark(var(--text-dim-body-light), var(--text-dim-body-dark));
     --accent: light-dark(var(--accent-light), var(--accent-dark));
     --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
     --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
@@ -871,27 +883,36 @@ h2 {
   transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
 
-.fundamental-card:hover {
+.fundamental-card:hover,
+.service-card:hover {
   border-color: var(--border-strong);
 }
 
-.fundamental-card[aria-pressed="true"] {
+.fundamental-card[aria-pressed="true"],
+.service-card.is-dimmed {
   background-color: var(--surface-dim);
   box-shadow: none;
 }
 
-.fundamental-card[aria-pressed="true"] .fundamental-num {
-  opacity: 0.6;
+.fundamental-card[aria-pressed="true"] .fundamental-num,
+.service-card.is-dimmed .fundamental-num {
+  color: var(--text-dim-body);
 }
 
-.fundamental-card[aria-pressed="true"] .fundamental-title {
-  color: var(--text-muted);
+.fundamental-card[aria-pressed="true"] .fundamental-title,
+.service-card.is-dimmed .service-card-link {
+  color: var(--text-dim);
   text-decoration: line-through;
   text-decoration-thickness: 1.5px;
 }
 
-.fundamental-card[aria-pressed="true"] .fundamental-desc {
-  color: var(--text-muted);
+.service-card.is-dimmed .service-card-link .ext-icon {
+  color: var(--text-dim-body);
+}
+
+.fundamental-card[aria-pressed="true"] .fundamental-desc,
+.service-card.is-dimmed .fundamental-desc {
+  color: var(--text-dim-body);
 }
 
 .fundamental-num {
@@ -900,6 +921,7 @@ h2 {
   color: var(--text-muted);
   padding-top: 3px;
   flex-shrink: 0;
+  transition: color var(--dur-fast) var(--ease);
 }
 
 .fundamental-body {
@@ -920,11 +942,48 @@ h2 {
 
 .fundamental-desc {
   display: block;
+  margin: 0;
   font-size: 0.875rem;
   line-height: 1.5;
   color: var(--text-secondary);
   text-wrap: pretty;
   transition: color var(--dur-fast) var(--ease);
+}
+
+/* Phase 3: Paid Services Cards (matching Fundamentals card blocks) */
+.service-card {
+  position: relative;
+  inline-size: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  background-color: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.card-toggle-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.service-card-link {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  font-size: 0.9375rem;
 }
 
 /* Checklist Container & Rows */
@@ -964,25 +1023,34 @@ h2 {
 
 .check-row.is-done .item-link,
 .check-row.is-done .item-title-plain {
-  color: var(--text-muted);
+  color: var(--text-dim);
   text-decoration: line-through;
   text-decoration-thickness: 1.5px;
 }
 
+.check-row.is-done .item-link .ext-icon {
+  color: var(--text-dim-body);
+}
+
 .check-row.is-done .row-note {
-  color: var(--text-muted);
+  color: var(--text-dim-body);
 }
 
 .check-row.is-done .tool-link {
-  opacity: 0.75;
+  opacity: 0.45;
+}
+
+.check-row.is-done .meta-pill {
+  color: var(--text-dim-body);
+  opacity: 0.65;
 }
 
 .check-row.is-done .broker-rank {
-  opacity: 0.55;
+  color: var(--text-dim-body);
 }
 
 .check-row.is-done .impact-mark {
-  opacity: 0.45;
+  opacity: 0.35;
 }
 
 body.hide-completed .check-row.is-done {
@@ -1095,7 +1163,6 @@ body.hide-completed .check-row.is-done {
   transition: color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
 
-.service-link .ext-icon,
 .ref-link .ext-icon,
 .tool-link .ext-icon {
   margin-inline-start: 0;
@@ -1103,15 +1170,13 @@ body.hide-completed .check-row.is-done {
 }
 
 .item-link:hover .ext-icon,
-.service-link:hover .ext-icon,
 .tool-link:hover .ext-icon,
 .ref-link:hover .ext-icon {
   color: var(--accent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .item-link:hover .ext-icon,
-  .service-link:hover .ext-icon {
+  .item-link:hover .ext-icon {
     transform: translate(1px, -1px);
   }
 }
@@ -1284,40 +1349,6 @@ body.hide-completed .check-row.is-done {
 }
 
 .state-list li::marker {
-  color: var(--accent);
-}
-
-/* Phase 3: Paid Services Grid (no descriptions) */
-.service-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 8px;
-}
-
-.service-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-block-size: 44px;
-  padding: 10px 14px;
-  background-color: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  color: var(--text);
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 0.9375rem;
-  box-shadow: var(--shadow-sm);
-  transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-}
-
-.service-link:hover {
-  border-color: var(--accent);
-  background-color: var(--raised);
   color: var(--accent);
 }
 
@@ -1620,7 +1651,8 @@ dialog.modal::backdrop {
   .btn-primary {
     border: 2px solid Highlight;
   }
-  .fundamental-card[aria-pressed="true"] {
+  .fundamental-card[aria-pressed="true"],
+  .service-card.is-dimmed {
     border-style: dashed;
     color: GrayText;
   }
@@ -1684,6 +1716,7 @@ dialog.modal::backdrop {
   .card,
   .checklist,
   .fundamental-card,
+  .service-card,
   .tool-group,
   .state-list,
   .note {

@@ -7,6 +7,7 @@
 
   var boxes = Array.prototype.slice.call(document.querySelectorAll("input.chk[data-item-id]"));
   var fundamentalCards = Array.prototype.slice.call(document.querySelectorAll(".fundamental-card[data-fundamental-id]"));
+  var serviceToggleBtns = Array.prototype.slice.call(document.querySelectorAll(".card-toggle-hit[data-toggle-card]"));
   var brokerRows = Array.prototype.slice.call(document.querySelectorAll(".broker-row"));
   var brokerSearch = document.getElementById("broker-search");
   var brokerVisibleCount = document.getElementById("broker-visible-count");
@@ -117,6 +118,13 @@
       var id = card.dataset.fundamentalId;
       var dimmed = Boolean(dimmedFundamentals[id]);
       card.setAttribute("aria-pressed", String(dimmed));
+    });
+    serviceToggleBtns.forEach(function (btn) {
+      var id = btn.dataset.toggleCard;
+      var dimmed = Boolean(dimmedFundamentals[id]);
+      btn.setAttribute("aria-pressed", String(dimmed));
+      var card = btn.closest(".service-card");
+      if (card) card.classList.toggle("is-dimmed", dimmed);
     });
   }
 
@@ -235,10 +243,23 @@
     });
   });
 
-  // Bind fundamentals cards (click to dim / restore)
+  // Bind fundamentals & paid service cards (click to dim / restore)
   fundamentalCards.forEach(function (card) {
     card.addEventListener("click", function () {
       var id = card.dataset.fundamentalId;
+      if (dimmedFundamentals[id]) {
+        delete dimmedFundamentals[id];
+      } else {
+        dimmedFundamentals[id] = true;
+      }
+      saveState(state);
+      syncFundamentals();
+    });
+  });
+
+  serviceToggleBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.dataset.toggleCard;
       if (dimmedFundamentals[id]) {
         delete dimmedFundamentals[id];
       } else {
@@ -472,6 +493,9 @@
         var validFundIds = {};
         fundamentalCards.forEach(function (c) {
           validFundIds[c.dataset.fundamentalId] = true;
+        });
+        serviceToggleBtns.forEach(function (b) {
+          validFundIds[b.dataset.toggleCard] = true;
         });
         if (parsed && Array.isArray(parsed.fundamentals)) {
           parsed.fundamentals.forEach(function (id) {
