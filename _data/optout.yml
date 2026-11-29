@@ -898,6 +898,7 @@ phase5:
   num: "05"
   short: "Minimize tracking"
   title: "Minimize tracking"
+  estimate: "~20 min"
   intro: "Removing your name from brokers does not stop apps, browsers, TVs, cars, and cell carriers from harvesting fresh behavioral profiles every day."
   items:
     - id: "p5-google-results"
@@ -967,6 +968,7 @@ phase5:
     intro_after: "."
     groups:
       - title: "Content & tracker blockers"
+        wide: true
         items:
           - name: "uBlock Origin"
             url: "https://ublockorigin.com/"
@@ -975,6 +977,7 @@ phase5:
             url: "https://privacybadger.org/"
             note: "EFF browser extension that learns to block invisible trackers that follow you across websites."
       - title: "DNS blocklists & encrypted DNS"
+        wide: true
         items:
           - name: "Mullvad DNS"
             url: "https://mullvad.net/en/help/dns-over-https-and-dns-over-tls"
@@ -998,6 +1001,7 @@ phase5:
             url: "https://oisd.nl/"
             note: "Free, low-breakage DNS blocklist targeting ads, trackers, telemetry, and malware."
       - title: "Privacy browsers"
+        wide: true
         items:
           - name: "Firefox"
             url: "https://www.firefox.com/"
@@ -1034,6 +1038,7 @@ phase5:
             url: "https://docs.searxng.org/"
             note: "Open-source metasearch engine that queries other search engines for you without profiling."
       - title: "Communication, media & encryption"
+        wide: true
         items:
           - name: "Signal"
             url: "https://signal.org/"

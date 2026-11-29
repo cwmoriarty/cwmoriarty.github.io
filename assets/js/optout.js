@@ -146,8 +146,23 @@
       }
     });
 
-    var pct = total > 0 ? Math.round((doneTotal / total) * 100) : 0;
+    var pctRaw = total > 0 ? (doneTotal / total) * 100 : 0;
+    var pct = Math.round(pctRaw);
+    var pctText;
+    if (doneTotal === 0) {
+      pctText = "0%";
+    } else if (doneTotal === total) {
+      pctText = "100%";
+    } else if (pctRaw < 0.5) {
+      pctText = "<1%";
+    } else if (pct >= 100) {
+      pctText = "99%";
+    } else {
+      pctText = pct + "%";
+    }
+    var ariaPct = doneTotal > 0 && pct === 0 ? 1 : (doneTotal < total && pct === 100 ? 99 : pct);
     var ratio = total > 0 ? doneTotal / total : 0;
+    var visualRatio = doneTotal > 0 ? Math.max(ratio, 0.015) : 0;
 
     document.querySelectorAll("[data-progress-count]").forEach(function (el) {
       el.textContent = doneTotal + " / " + total;
@@ -156,16 +171,16 @@
       el.textContent = doneTotal + " / " + total;
     });
     document.querySelectorAll("[data-progress-pct]").forEach(function (el) {
-      el.textContent = pct + "%";
+      el.textContent = pctText;
     });
     document.querySelectorAll("[data-progress-summary]").forEach(function (el) {
-      el.textContent = doneTotal + " of " + total + " steps completed (" + pct + "%)";
+      el.textContent = doneTotal + " of " + total + " steps completed (" + pctText + ")";
     });
     document.querySelectorAll("[data-progress-bar]").forEach(function (el) {
-      el.setAttribute("aria-valuenow", String(pct));
+      el.setAttribute("aria-valuenow", String(ariaPct));
     });
     document.querySelectorAll("[data-progress-fill]").forEach(function (el) {
-      el.style.transform = "scaleX(" + ratio + ")";
+      el.style.transform = "scaleX(" + visualRatio + ")";
     });
 
     Object.keys(phaseTotals).forEach(function (phase) {
@@ -525,27 +540,50 @@
     });
   }
 
-  // Active sidebar section indicator via IntersectionObserver
+  // Active sidebar section indicator via rAF-throttled scroll-spy
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-row[data-nav-target]"));
-  if ("IntersectionObserver" in window && navLinks.length > 0) {
+  if (navLinks.length > 0) {
     var sections = navLinks.map(function (l) {
       return document.getElementById(l.dataset.navTarget);
     }).filter(Boolean);
+    var spyRaf = null;
 
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          var id = entry.target.id;
-          navLinks.forEach(function (link) {
-            link.classList.toggle("is-active", link.dataset.navTarget === id);
-          });
+    function updateActiveSection() {
+      spyRaf = null;
+      if (sections.length === 0) return;
+      var activeId = sections[0].id;
+      var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+      if (atBottom) {
+        activeId = sections[sections.length - 1].id;
+      } else {
+        var threshold = 140;
+        for (var i = 0; i < sections.length; i++) {
+          if (sections[i].getBoundingClientRect().top <= threshold) {
+            activeId = sections[i].id;
+          } else {
+            break;
+          }
+        }
+      }
+      navLinks.forEach(function (link) {
+        var match = link.dataset.navTarget === activeId;
+        link.classList.toggle("is-active", match);
+        if (match) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
         }
       });
-    }, { rootMargin: "-12% 0px -75% 0px", threshold: 0 });
+    }
 
-    sections.forEach(function (s) {
-      observer.observe(s);
-    });
+    function scheduleSpy() {
+      if (!spyRaf) spyRaf = requestAnimationFrame(updateActiveSection);
+    }
+
+    window.addEventListener("scroll", scheduleSpy, { passive: true });
+    window.addEventListener("resize", scheduleSpy, { passive: true });
+    window.addEventListener("hashchange", scheduleSpy);
+    updateActiveSection();
   }
 
   // Initialize state and render

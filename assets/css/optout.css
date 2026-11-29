@@ -636,36 +636,38 @@ h1 {
 }
 
 .lead {
-  margin: 0 0 20px;
-  max-inline-size: 62ch;
+  margin: 0 0 24px;
   font-size: 1.0625rem;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--text-secondary);
   text-wrap: pretty;
 }
 
 .note {
-  display: flex;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: 11.25rem minmax(0, 1fr);
+  gap: 4px 16px;
   align-items: baseline;
-  padding: 12px 16px;
+  padding: 14px 18px;
   background-color: var(--card);
   border: 1px solid var(--border);
   border-inline-start: 3px solid var(--accent);
-  border-radius: 10px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
   font-size: 0.875rem;
   color: var(--text-secondary);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .note-label {
   color: var(--text);
   font-weight: 500;
-  flex-shrink: 0;
+  text-wrap: balance;
 }
 
 .note p {
   margin: 0;
+  text-wrap: pretty;
 }
 
 .page-header .note {
@@ -899,7 +901,6 @@ h2 {
 
 .section-intro {
   margin: 0 0 20px;
-  max-inline-size: 66ch;
   color: var(--text-secondary);
   line-height: 1.6;
   text-wrap: pretty;
@@ -1208,9 +1209,8 @@ body.hide-completed .check-row.is-done {
 
 .row-note {
   margin: 0;
-  max-inline-size: 64ch;
   font-size: 0.875rem;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--text-secondary);
   text-wrap: pretty;
 }
@@ -1281,6 +1281,10 @@ body.hide-completed .check-row.is-done {
   gap: 12px;
 }
 
+.tool-group-wide {
+  grid-column: 1 / -1;
+}
+
 .tool-group-title {
   margin: 0;
   padding-bottom: 8px;
@@ -1298,6 +1302,12 @@ body.hide-completed .check-row.is-done {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.tool-group-wide .tool-group-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
 }
 
 .tool-group-item {
@@ -1357,7 +1367,7 @@ body.hide-completed .check-row.is-done {
   padding: 10px 14px;
   background-color: var(--card);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
   color: var(--text);
   text-decoration: none;
   font-weight: 500;
@@ -1492,6 +1502,7 @@ body.hide-completed .check-row.is-done {
   background-color: var(--card);
   border: 1px solid var(--border);
   border-radius: 12px;
+  box-shadow: var(--shadow-sm);
   overflow: hidden;
 }
 
@@ -1698,11 +1709,12 @@ dialog.modal::backdrop {
 
 @media (max-width: 680px) {
   .note {
-    flex-direction: column;
+    grid-template-columns: 1fr;
     gap: 4px;
   }
   .fundamentals-grid,
-  .tool-groups {
+  .tool-groups,
+  .tool-group-wide .tool-group-list {
     grid-template-columns: 1fr;
   }
   .broker-row {
