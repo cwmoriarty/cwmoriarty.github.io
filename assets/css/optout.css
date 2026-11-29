@@ -647,7 +647,7 @@ h1 {
 
 .note {
   display: grid;
-  grid-template-columns: 11.25rem minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 4px 16px;
   align-items: baseline;
   padding: 14px 18px;
@@ -664,6 +664,7 @@ h1 {
 .note-label {
   color: var(--text);
   font-weight: 500;
+  max-inline-size: 9.5rem;
   text-wrap: balance;
 }
 
@@ -681,6 +682,10 @@ h1 {
   flex-direction: column;
   gap: 12px;
   margin-top: 16px;
+}
+
+.note-stack .note {
+  grid-template-columns: 8.75rem minmax(0, 1fr);
 }
 
 .guide-section > .note {
@@ -1641,9 +1646,13 @@ dialog.modal::backdrop {
 }
 
 @media (max-width: 680px) {
-  .note {
+  .note,
+  .note-stack .note {
     grid-template-columns: 1fr;
     gap: 4px;
+  }
+  .note-label {
+    max-inline-size: none;
   }
   .fundamentals-grid,
   .tool-groups,

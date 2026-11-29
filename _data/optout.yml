@@ -6,8 +6,8 @@ meta:
   contact_email: "cwm - at - cwmoriarty.com"
 
 california_note:
-  label: "California residents"
-  text: "Under the CCPA and the California DELETE Act (SB 362), you can submit a single free deletion request to all registered data brokers at once using"
+  label: "Note"
+  text: "Under the CCPA and the California DELETE Act (SB 362), California residents can submit a single free deletion request to all registered data brokers at once using"
   drop_label: "California DROP"
   drop_url: "https://privacy.ca.gov/drop/"
   registry_label: "California Data Broker Registry"
