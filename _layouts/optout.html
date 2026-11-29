@@ -40,7 +40,7 @@
           <line x1="8" y1="11" x2="16" y2="11"></line>
           <line x1="9" y1="15" x2="15" y2="15"></line>
         </svg>
-        <span>optout-guide</span>
+        <span>cwmoriarty/optout-guide</span>
       </a>
       <div class="mobile-bar-meta">
         <span class="tabular mobile-count" data-progress-compact>0 / 0</span>
@@ -57,6 +57,7 @@
       <a href="#{{ data.phase3.id }}" class="mobile-nav-link"><span>03 · {{ data.phase3.short }}</span></a>
       <a href="#{{ data.phase4.id }}" class="mobile-nav-link"><span>04 · {{ data.phase4.short }}</span><span class="tabular muted" data-phase-count="{{ data.phase4.id }}">0/{{ data.phase4.brokers.size }}</span></a>
       <a href="#{{ data.phase5.id }}" class="mobile-nav-link"><span>05 · {{ data.phase5.short }}</span><span class="tabular muted" data-phase-count="{{ data.phase5.id }}">0/{{ data.phase5.items.size }}</span></a>
+      <a href="#{{ data.phase6.id }}" class="mobile-nav-link"><span>06 · {{ data.phase6.short }}</span></a>
       <a href="#{{ data.privacy_by_state.id }}" class="mobile-nav-link"><span>{{ data.privacy_by_state.title }}</span></a>
       <a href="#references" class="mobile-nav-link"><span>References</span></a>
       <div class="mobile-nav-actions">
@@ -78,7 +79,7 @@
             <line x1="8" y1="11" x2="16" y2="11"></line>
             <line x1="9" y1="15" x2="15" y2="15"></line>
           </svg>
-          <span class="brand-name">optout-guide</span>
+          <span class="brand-name">cwmoriarty/optout-guide</span>
         </a>
 
         <div class="posture-card">
@@ -124,6 +125,10 @@
           <span class="nav-code tabular">{{ data.phase5.num }}</span>
           <span class="nav-text">{{ data.phase5.short }}</span>
           <span class="nav-count tabular" data-phase-count="{{ data.phase5.id }}">0/{{ data.phase5.items.size }}</span>
+        </a>
+        <a href="#{{ data.phase6.id }}" class="nav-row" data-nav-target="{{ data.phase6.id }}">
+          <span class="nav-code tabular">{{ data.phase6.num }}</span>
+          <span class="nav-text">{{ data.phase6.short }}</span>
         </a>
 
         <div class="nav-group-label">Further reading</div>
@@ -444,34 +449,39 @@
             {{ data.phase5.cookie_note.text_after }}
           </p>
         </aside>
+      </section>
 
-        <div id="{{ data.phase5.tools_section.id }}" class="tools-subsection">
-          <h3 class="subsection-title">{{ data.phase5.tools_section.title }}</h3>
-          <p class="section-intro">
-            {{ data.phase5.tools_section.intro_before }}
-            <a class="inline-link" href="{{ data.phase5.tools_section.source_url }}" target="_blank" rel="noopener noreferrer">{{ data.phase5.tools_section.source_label }}</a>{{ data.phase5.tools_section.intro_after }}
-          </p>
-          <div class="tool-groups">
-            {% for group in data.phase5.tools_section.groups %}
-            <div class="tool-group{% if group.wide %} tool-group-wide{% endif %}">
-              <h4 class="tool-group-title">{{ group.title }}</h4>
-              <ul class="tool-group-list" role="list">
-                {% for tool in group.items %}
-                <li class="tool-group-item">
-                  <div class="row-title-line">
-                    <a class="item-link" href="{{ tool.url }}" target="_blank" rel="noopener noreferrer">
-                      <span>{{ tool.name }}</span>
-                      <svg class="ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                    </a>
-                    {% if tool.high_impact %}<span class="impact-mark" title="High impact"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img"><title>High impact</title><line x1="12" y1="4" x2="12" y2="13.5"></line><line x1="12" y1="20" x2="12.01" y2="20"></line></svg></span>{% endif %}
-                  </div>
-                  <p class="tool-group-note">{{ tool.note }}</p>
-                </li>
-                {% endfor %}
-              </ul>
-            </div>
-            {% endfor %}
+      <section id="{{ data.phase6.id }}" class="guide-section">
+        <div class="section-head">
+          <span class="section-num tabular">{{ data.phase6.num }}</span>
+          <div class="section-head-text">
+            <h2>{{ data.phase6.title }}</h2>
           </div>
+        </div>
+        <p class="section-intro">
+          {{ data.phase6.intro_before }}
+          <a class="inline-link" href="{{ data.phase6.source_url }}" target="_blank" rel="noopener noreferrer">{{ data.phase6.source_label }}</a>{{ data.phase6.intro_after }}
+        </p>
+        <div class="tool-groups">
+          {% for group in data.phase6.groups %}
+          <div class="tool-group{% if group.wide %} tool-group-wide{% endif %}">
+            <h3 class="tool-group-title">{{ group.title }}</h3>
+            <ul class="tool-group-list" role="list">
+              {% for tool in group.items %}
+              <li class="tool-group-item">
+                <div class="row-title-line">
+                  <a class="item-link" href="{{ tool.url }}" target="_blank" rel="noopener noreferrer">
+                    <span>{{ tool.name }}</span>
+                    <svg class="ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                  </a>
+                  {% if tool.high_impact %}<span class="impact-mark" title="High impact"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img"><title>High impact</title><line x1="12" y1="4" x2="12" y2="13.5"></line><line x1="12" y1="20" x2="12.01" y2="20"></line></svg></span>{% endif %}
+                </div>
+                <p class="tool-group-note">{{ tool.note }}</p>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
         </div>
       </section>
 
