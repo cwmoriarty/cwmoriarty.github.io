@@ -296,12 +296,6 @@ body {
   gap: 16px;
 }
 
-.brand-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
 .brand {
   display: inline-flex;
   align-items: center;
@@ -491,25 +485,29 @@ body {
 }
 
 .theme-group {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
   background-color: var(--card);
   border: 1px solid var(--border);
   border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
 }
 
 .theme-btn {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 28px;
+  min-block-size: 28px;
+  padding: 0;
   border: 0;
   background: transparent;
   color: var(--text-muted);
-  font-family: inherit;
-  font-size: 0.75rem;
-  font-weight: 500;
-  padding: 6px 4px;
-  border-radius: 4px;
+  border-radius: 5px;
   cursor: pointer;
   transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
@@ -639,8 +637,17 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
+.header-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
 h1 {
-  margin: 0 0 12px;
+  margin: 0;
   font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.375rem);
   line-height: 1.12;
   letter-spacing: -0.02em;
@@ -1700,6 +1707,7 @@ dialog.modal::backdrop {
 @media print {
   .sidebar,
   .mobile-bar,
+  .theme-group,
   .broker-toolbar,
   .opened-tag,
   dialog {

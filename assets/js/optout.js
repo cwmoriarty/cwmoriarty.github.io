@@ -311,7 +311,7 @@
     btn.addEventListener("click", function () {
       setHideCompleted(!hideCompleted);
       applyBrokerFilter(false);
-      announce(hideCompleted ? "Completed steps hidden." : "Showing all steps.");
+      announce(hideCompleted ? "Checked items hidden." : "Showing all items.");
     });
   });
 
@@ -384,7 +384,7 @@
           t.hidden = true;
         });
         syncUI();
-        announce("Checklist progress reset.");
+        announce("Checks reset.");
       }
     });
   }
