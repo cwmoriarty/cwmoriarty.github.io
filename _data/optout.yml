@@ -457,7 +457,7 @@ phase6:
           note: "Swiss email with end-to-end encryption between Proton/PGP users and encrypted mailbox storage."
         - name: "Invidious"
           url: "https://invidious.io/"
-          note: "Open-source YouTube frontend with no ads, Google tracking scripts, or account required."
+          note: "YouTube frontend without tracking or ads."
         - name: "Cryptomator"
           url: "https://cryptomator.org/"
           note: "Open-source tool that encrypts files on your device before they reach any cloud storage provider."
