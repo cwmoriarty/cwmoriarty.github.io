@@ -458,10 +458,13 @@
               <ul class="tool-group-list" role="list">
                 {% for tool in group.items %}
                 <li class="tool-group-item">
-                  <a class="item-link" href="{{ tool.url }}" target="_blank" rel="noopener noreferrer">
-                    <span>{{ tool.name }}</span>
-                    <svg class="ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                  </a>
+                  <div class="row-title-line">
+                    <a class="item-link" href="{{ tool.url }}" target="_blank" rel="noopener noreferrer">
+                      <span>{{ tool.name }}</span>
+                      <svg class="ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                    </a>
+                    {% if tool.high_impact %}<span class="impact-mark" title="High impact"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img"><title>High impact</title><line x1="12" y1="4" x2="12" y2="13.5"></line><line x1="12" y1="20" x2="12.01" y2="20"></line></svg></span>{% endif %}
+                  </div>
                   <p class="tool-group-note">{{ tool.note }}</p>
                 </li>
                 {% endfor %}

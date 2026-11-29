@@ -448,6 +448,7 @@ phase5:
         items:
           - name: "Signal"
             url: "https://signal.org/"
+            high_impact: true
             note: "Nonprofit messenger with end-to-end encryption for all messages and calls by default and minimal metadata."
           - name: "Proton Mail"
             url: "https://proton.me/mail"
