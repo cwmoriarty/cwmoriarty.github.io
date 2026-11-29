@@ -1,6 +1,6 @@
 /* Opt-Out Guide Design System
  * World: Archival security dossier & field checklist
- * Palette: Warm archival stone (light) / Graphite ink (dark) + verdigris accent
+ * Palette: Warm archival stone (light) / Graphite ink (dark) + milkweed green accent
  */
 
 :root {
@@ -17,9 +17,9 @@
   --text-muted-light: #6b6358;
   --text-dim-light: #a59c8f;
   --text-dim-body-light: #b6aea2;
-  --accent-light: #146c5c;
-  --accent-hover-light: #0f574a;
-  --accent-soft-light: rgba(20, 108, 92, 0.1);
+  --accent-light: #2d6a4f;
+  --accent-hover-light: #23533d;
+  --accent-soft-light: rgba(45, 106, 79, 0.11);
   --accent-ink-light: #ffffff;
   --danger-light: #b91c1c;
   --danger-hover-light: #991b1b;
@@ -43,10 +43,10 @@
   --text-muted-dark: #8c8c93;
   --text-dim-dark: #4e4e54;
   --text-dim-body-dark: #3b3b40;
-  --accent-dark: #4cc38a;
-  --accent-hover-dark: #5fd19a;
-  --accent-soft-dark: rgba(76, 195, 138, 0.14);
-  --accent-ink-dark: #0d1f17;
+  --accent-dark: #74c69d;
+  --accent-hover-dark: #8fd4b2;
+  --accent-soft-dark: rgba(116, 198, 157, 0.14);
+  --accent-ink-dark: #0c1f17;
   --danger-dark: #e5484d;
   --danger-hover-dark: #f06065;
   --danger-ink-dark: #ffffff;
