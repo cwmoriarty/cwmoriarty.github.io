@@ -309,7 +309,7 @@ body {
   flex-direction: column;
   justify-content: space-between;
   gap: 20px;
-  padding: 24px 16px 64px;
+  padding: 24px 16px 76px;
   background-color: var(--sidebar);
   border-inline-end: 1px solid var(--border);
 }
@@ -502,34 +502,48 @@ body {
   bottom: 10px;
   z-index: 50;
   display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  font-size: large;
-  line-height: 1.25;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 2px 4px;
+  line-height: 1.2;
   color: var(--text);
   isolation: isolate;
-  text-shadow:
-    0 0 8px var(--libleft-fade-solid),
-    0 0 16px var(--libleft-fade-solid);
 }
 
-.libleft::before {
+.libleft-brand,
+.libleft-updated {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-shadow:
+    0 0 2px var(--libleft-fade-solid),
+    0 0 5px var(--libleft-fade-solid),
+    0 0 8px var(--libleft-fade-mid);
+}
+
+.libleft-brand::before,
+.libleft-updated::before {
   content: "";
   position: absolute;
-  inset: -10px -18px;
+  inset: -2px -5px;
   z-index: -1;
   pointer-events: none;
-  border-radius: 999px;
+  border-radius: 6px;
   background: radial-gradient(
     ellipse at center,
-    var(--libleft-fade-solid) 40%,
-    var(--libleft-fade-mid) 68%,
+    var(--libleft-fade-solid) 35%,
+    var(--libleft-fade-mid) 72%,
     transparent 100%
   );
 }
 
-.libleft a {
+.libleft-brand {
+  font-size: large;
+}
+
+.libleft-brand a {
   color: var(--text);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -537,9 +551,23 @@ body {
   transition: color var(--dur-fast) var(--ease), text-decoration-color var(--dur-fast) var(--ease);
 }
 
-.libleft a:hover {
+.libleft-brand a:hover {
   color: var(--accent);
   text-decoration-color: var(--accent);
+}
+
+.libleft-updated {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.libleft-updated:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .theme-group {
