@@ -147,9 +147,13 @@ phase2:
 phase3:
   id: "phase-3-paid-opt-out-services"
   num: "03"
-  short: "Paid services"
-  title: "Paid opt-out services"
+  short: "Tools and services"
+  title: "Opt-out tools and services"
   services:
+    - id: "s-fuck-data-brokers"
+      name: "f*ck Data Brokers"
+      url: "https://databrokers.dev/"
+      desc: "Free, MIT-licensed local Python workflow that prepares and optionally sends registry-based requests through your own mailbox. It does not search broker sites or prove deletion; an optional paid managed service is separate."
     - id: "s-deleteme"
       name: "DeleteMe"
       url: "https://joindeleteme.com/"
