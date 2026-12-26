@@ -16,6 +16,7 @@
       --text-light: #18181b;
       --muted-light: #63636c;
       --accent-light: #2d6a4f;
+      --accent-hover-light: #23533d;
       --accent-ink-light: #ffffff;
 
       --bg-dark: #141415;
@@ -25,6 +26,7 @@
       --text-dark: #ededed;
       --muted-dark: #8c8c93;
       --accent-dark: #74c69d;
+      --accent-hover-dark: #8fd4b2;
       --accent-ink-dark: #0c1f17;
 
       --bg: var(--bg-light);
@@ -34,6 +36,7 @@
       --text: var(--text-light);
       --muted: var(--muted-light);
       --accent: var(--accent-light);
+      --accent-hover: var(--accent-hover-light);
       --accent-ink: var(--accent-ink-light);
 
       color-scheme: light dark;
@@ -48,6 +51,7 @@
         --text: var(--text-dark);
         --muted: var(--muted-dark);
         --accent: var(--accent-dark);
+        --accent-hover: var(--accent-hover-dark);
         --accent-ink: var(--accent-ink-dark);
       }
     }
@@ -61,6 +65,7 @@
         --text: light-dark(var(--text-light), var(--text-dark));
         --muted: light-dark(var(--muted-light), var(--muted-dark));
         --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
         --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
       }
     }
@@ -208,7 +213,8 @@
     }
 
     button.primary:hover:not(:disabled) {
-      opacity: 0.9;
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
     }
 
     :where(button, input):focus-visible {
@@ -221,7 +227,7 @@
   <main>
     <header>
       <h1 id="title">HourGlass</h1>
-      <p class="subtitle">Divide remaining session time evenly across remaining tasks.</p>
+      <p class="subtitle">Divide session time evenly across remaining tasks.</p>
     </header>
 
     <div class="readout" aria-live="off">

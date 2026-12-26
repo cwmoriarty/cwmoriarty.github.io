@@ -16,6 +16,7 @@
       --text-light: #18181b;
       --muted-light: #63636c;
       --accent-light: #2d6a4f;
+      --accent-hover-light: #23533d;
       --accent-ink-light: #ffffff;
       --danger-light: #b91c1c;
 
@@ -26,6 +27,7 @@
       --text-dark: #ededed;
       --muted-dark: #8c8c93;
       --accent-dark: #74c69d;
+      --accent-hover-dark: #8fd4b2;
       --accent-ink-dark: #0c1f17;
       --danger-dark: #f06569;
 
@@ -36,6 +38,7 @@
       --text: var(--text-light);
       --muted: var(--muted-light);
       --accent: var(--accent-light);
+      --accent-hover: var(--accent-hover-light);
       --accent-ink: var(--accent-ink-light);
       --danger: var(--danger-light);
 
@@ -51,6 +54,7 @@
         --text: var(--text-dark);
         --muted: var(--muted-dark);
         --accent: var(--accent-dark);
+        --accent-hover: var(--accent-hover-dark);
         --accent-ink: var(--accent-ink-dark);
         --danger: var(--danger-dark);
       }
@@ -65,6 +69,7 @@
         --text: light-dark(var(--text-light), var(--text-dark));
         --muted: light-dark(var(--muted-light), var(--muted-dark));
         --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
         --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
         --danger: light-dark(var(--danger-light), var(--danger-dark));
       }
@@ -144,11 +149,12 @@
       font-size: 0.875rem;
       font-weight: 500;
       cursor: pointer;
-      transition: opacity 140ms ease;
+      transition: background-color 140ms ease, border-color 140ms ease;
     }
 
     button:hover {
-      opacity: 0.9;
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
     }
 
     .output {
@@ -347,7 +353,7 @@
         return { issuer: issuer, subject: subject, validFrom: validFrom, validTo: validTo };
       }
 
-      inspectBtn.addEventListener("click", function () {
+      function runInspect() {
         try {
           var blocks = extractPemBlocks(pemInput.value);
           var sections = blocks.map(function (b64, i) {
@@ -364,6 +370,14 @@
         } catch (err) {
           outputEl.classList.add("is-error");
           outputEl.textContent = "Error: " + (err && err.message ? err.message : "Invalid certificate.");
+        }
+      }
+
+      inspectBtn.addEventListener("click", runInspect);
+      pemInput.addEventListener("keydown", function (e) {
+        if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+          e.preventDefault();
+          runInspect();
         }
       });
     })();
