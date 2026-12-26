@@ -1,10 +1,12 @@
 {% assign data = site.data.optout %}
+{% assign total_items = data.phase1.items.size | plus: data.phase2.items.size | plus: data.phase4.brokers.size | plus: data.phase5.items.size %}
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark light">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="dark">
   <title>{{ data.meta.title }} — cwmoriarty</title>
   <meta name="description" content="{{ data.meta.description | escape }}">
   <link rel="canonical" href="https://cwmoriarty.com/optout-guide">
@@ -17,12 +19,16 @@
     (function () {
       try {
         var t = localStorage.getItem("optout_theme_v1");
+        var meta = document.querySelector('meta[name="color-scheme"]');
         if (t === "light") {
           document.documentElement.dataset.theme = "light";
+          if (meta) meta.content = "light";
         } else if (t === "system") {
           delete document.documentElement.dataset.theme;
+          if (meta) meta.content = "light dark";
         } else {
           document.documentElement.dataset.theme = "dark";
+          if (meta) meta.content = "dark";
         }
       } catch (e) {}
     })();
@@ -43,7 +49,7 @@
         <span>cwmoriarty/optout-guide</span>
       </a>
       <div class="mobile-bar-meta">
-        <span class="tabular mobile-count" data-progress-compact>0 / 0</span>
+        <span class="tabular mobile-count" data-progress-compact>0 / {{ total_items }}</span>
         <button type="button" class="btn-ghost btn-sm" id="mobile-nav-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">Sections</button>
       </div>
     </div>
@@ -84,7 +90,7 @@
         <div class="posture-card">
           <div class="posture-label">Checklist progress</div>
           <div class="posture-figure-row">
-            <span class="posture-figure tabular" data-progress-count>0 / 0</span>
+            <span class="posture-figure tabular" data-progress-count>0 / {{ total_items }}</span>
             <span class="posture-pct tabular" data-progress-pct>0%</span>
           </div>
           <div class="progress-track" role="progressbar" aria-label="Overall checklist completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-bar>
@@ -199,7 +205,7 @@
         </aside>
       </header>
 
-      <section id="fundamentals" class="guide-section">
+      <section id="fundamentals" class="guide-section" tabindex="-1">
         <div class="section-head">
           <span class="section-num tabular">00</span>
           <h2>Basics</h2>
@@ -208,7 +214,7 @@
           {% for rule in data.fundamentals %}
           <li class="fundamental-item">
             <button type="button" class="fundamental-card" data-fundamental-id="f-{{ forloop.index }}" aria-pressed="false">
-              <span class="fundamental-num tabular">0{{ forloop.index }}</span>
+              <span class="fundamental-num tabular">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
               <span class="fundamental-body">
                 <span class="fundamental-title">{{ rule.title }}</span>
                 <span class="fundamental-desc">{{ rule.body }}</span>
@@ -219,7 +225,7 @@
         </ol>
       </section>
 
-      <section id="{{ data.phase1.id }}" class="guide-section">
+      <section id="{{ data.phase1.id }}" class="guide-section" tabindex="-1">
         <div class="section-head">
           <span class="section-num tabular">{{ data.phase1.num }}</span>
           <div class="section-head-text">
@@ -277,7 +283,7 @@
         </div>
       </section>
 
-      <section id="{{ data.phase2.id }}" class="guide-section">
+      <section id="{{ data.phase2.id }}" class="guide-section" tabindex="-1">
         <div class="section-head">
           <span class="section-num tabular">{{ data.phase2.num }}</span>
           <div class="section-head-text">
@@ -317,7 +323,7 @@
         </aside>
       </section>
 
-      <section id="{{ data.phase3.id }}" class="guide-section">
+      <section id="{{ data.phase3.id }}" class="guide-section" tabindex="-1">
         <div class="section-head">
           <span class="section-num tabular">{{ data.phase3.num }}</span>
           <div class="section-head-text">
@@ -331,7 +337,7 @@
               <button type="button" class="card-toggle-hit" data-toggle-card="{{ svc.id }}" aria-pressed="false">
                 <span class="visually-hidden">Dim {{ svc.name | escape }}</span>
               </button>
-              <span class="fundamental-num tabular">0{{ forloop.index }}</span>
+              <span class="fundamental-num tabular">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
               <div class="fundamental-body">
                 <a class="item-link service-card-link" href="{{ svc.url }}" target="_blank" rel="noopener noreferrer">
                   <span>{{ svc.name }}</span>
@@ -345,7 +351,7 @@
         </ol>
       </section>
 
-      <section id="{{ data.phase4.id }}" class="guide-section">
+      <section id="{{ data.phase4.id }}" class="guide-section" tabindex="-1">
         <div class="section-head">
           <span class="section-num tabular">{{ data.phase4.num }}</span>
           <div class="section-head-text">
@@ -387,12 +393,12 @@
         </div>
 
         <div id="broker-empty" class="empty-state" hidden>
-          <p>No brokers match the current search.</p>
+          <p id="broker-empty-text">No brokers match the current search.</p>
           <button type="button" class="btn btn-secondary btn-sm" id="clear-broker-filters">Clear search</button>
         </div>
       </section>
 
-      <section id="{{ data.phase5.id }}" class="guide-section">
+      <section id="{{ data.phase5.id }}" class="guide-section" tabindex="-1">
         <div class="section-head">
           <span class="section-num tabular">{{ data.phase5.num }}</span>
           <div class="section-head-text">
@@ -448,7 +454,7 @@
         </aside>
       </section>
 
-      <section id="{{ data.phase6.id }}" class="guide-section">
+      <section id="{{ data.phase6.id }}" class="guide-section" tabindex="-1">
         <div class="section-head">
           <span class="section-num tabular">{{ data.phase6.num }}</span>
           <div class="section-head-text">
@@ -482,7 +488,7 @@
         </div>
       </section>
 
-      <section id="{{ data.privacy_by_state.id }}" class="guide-section">
+      <section id="{{ data.privacy_by_state.id }}" class="guide-section" tabindex="-1">
         <div class="section-head">
           <span class="section-num tabular">US</span>
           <h2>{{ data.privacy_by_state.title }}</h2>
@@ -496,7 +502,7 @@
         <p class="section-intro">{{ data.privacy_by_state.other_rights_lead }} {{ data.privacy_by_state.footer_tip_before }}<strong>{{ data.privacy_by_state.footer_tip_bold }}</strong>{{ data.privacy_by_state.footer_tip_after }}</p>
       </section>
 
-      <section id="references" class="guide-section">
+      <section id="references" class="guide-section" tabindex="-1">
         <div class="section-head">
           <span class="section-num tabular">Ref</span>
           <h2>References</h2>
@@ -514,7 +520,7 @@
       </section>
 
       <footer class="page-footer">
-        <p>Contributions and corrections are welcome via <a href="{{ data.meta.repo_url }}" target="_blank" rel="noopener noreferrer">GitHub</a> or email at <code class="email-code">{{ data.meta.contact_email }}</code>.</p>
+        <p>Corrections welcome via <a href="{{ data.meta.repo_url }}" target="_blank" rel="noopener noreferrer">GitHub</a> or email at <code class="email-code">{{ data.meta.contact_email }}</code>.</p>
         <p class="footer-meta"><a href="https://cwmoriarty.com">cwmoriarty.com</a></p>
       </footer>
     </main>
@@ -522,7 +528,7 @@
 
   <dialog id="reset-dialog" class="modal" closedby="any" aria-labelledby="reset-dialog-title">
     <h1 id="reset-dialog-title" class="modal-title">Reset checks</h1>
-    <p class="modal-body">This clears all saved checkmarks from this browser. Export your progress JSON first if you want to keep a copy.</p>
+    <p class="modal-body">Clears all saved checkmarks in this browser. Export first if you want a backup.</p>
     <form method="dialog" class="modal-actions">
       <button value="cancel" class="btn btn-secondary" autofocus>Cancel</button>
       <button value="confirm" class="btn btn-danger">Reset checks</button>
@@ -531,10 +537,10 @@
 
   <dialog id="backup-dialog" class="modal" closedby="any" aria-labelledby="backup-dialog-title">
     <h1 id="backup-dialog-title" class="modal-title">Export &amp; restore progress</h1>
-    <p class="modal-body">Your progress is stored strictly in this browser. Copy or download this JSON to move your checklist across devices or recover after clearing site data.</p>
+    <p class="modal-body">Progress stays in this browser. Copy or download this JSON to back up or move your checklist.</p>
     <label for="backup-json" class="field-label">Progress data (JSON)</label>
     <textarea id="backup-json" class="backup-textarea" rows="5" spellcheck="false"></textarea>
-    <p id="backup-status" class="backup-status" aria-live="polite">&nbsp;</p>
+    <p id="backup-status" class="backup-status" aria-live="polite"></p>
     <div class="modal-actions modal-actions-spread">
       <div class="modal-actions-group">
         <button type="button" class="btn btn-secondary btn-sm" id="copy-backup">Copy</button>
@@ -551,7 +557,7 @@
 
   <div class="libleft">
     <div class="libleft-brand">👨‍💻 <a href="https://cwmoriarty.com">cwmoriarty.com</a></div>
-    <a class="libleft-updated" href="{{ site.github.repository_url | default: data.meta.repo_url }}/commit/{{ site.github.build_revision | default: 'main' }}" target="_blank" rel="noopener noreferrer"><span>Updated</span><span class="tabular">{{ site.time | date: "%Y-%m-%d %H:%M" }}</span></a>
+    <a class="libleft-updated" href="{{ site.github.repository_url | default: data.meta.repo_url }}/commit/{{ site.github.build_revision | default: 'main' }}" target="_blank" rel="noopener noreferrer"><span>Updated</span> <span class="tabular">{{ site.time | date: "%Y-%m-%d %H:%M" }}</span></a>
   </div>
 
   <script src="/assets/js/optout.js?v={{ site.github.build_revision | default: '20261129' }}" defer></script>

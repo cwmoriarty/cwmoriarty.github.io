@@ -31,8 +31,8 @@
   --shadow-lg-light: 0 12px 32px rgba(24, 24, 27, 0.12);
   --scroll-track-light: #e6e6e9;
   --scroll-thumb-light: #767680;
-  --libleft-fade-solid-light: rgba(242, 242, 244, 0.96);
-  --libleft-fade-mid-light: rgba(242, 242, 244, 0.72);
+  --libleft-fade-solid-light: rgba(230, 230, 233, 0.96);
+  --libleft-fade-mid-light: rgba(230, 230, 233, 0.72);
 
   /* Dark ramp (Graphite ink) */
   --bg-dark: #141415;
@@ -51,9 +51,9 @@
   --accent-hover-dark: #8fd4b2;
   --accent-soft-dark: rgba(116, 198, 157, 0.14);
   --accent-ink-dark: #0c1f17;
-  --danger-dark: #e5484d;
-  --danger-hover-dark: #f06065;
-  --danger-ink-dark: #ffffff;
+  --danger-dark: #f06569;
+  --danger-hover-dark: #f58285;
+  --danger-ink-dark: #1a0608;
   --impact-dark: #f0b44c;
   --impact-soft-dark: rgba(240, 180, 76, 0.14);
   --impact-border-dark: rgba(240, 180, 76, 0.38);
@@ -894,6 +894,10 @@ h1 {
   scroll-margin-top: 24px;
 }
 
+.guide-section:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .section-head {
   display: flex;
   align-items: baseline;
@@ -1080,6 +1084,10 @@ h2 {
   position: relative;
   z-index: 2;
   align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 28px;
+  margin-block: -4px;
   font-size: 0.9375rem;
 }
 
@@ -1740,6 +1748,12 @@ dialog.modal::backdrop {
 
 /* Responsive Breakpoints */
 @media (max-width: 960px) {
+  :root {
+    --libleft-fade-solid-light: rgba(242, 242, 244, 0.96);
+    --libleft-fade-mid-light: rgba(242, 242, 244, 0.72);
+    --libleft-fade-solid-dark: rgba(20, 20, 21, 0.96);
+    --libleft-fade-mid-dark: rgba(20, 20, 21, 0.72);
+  }
   .app-shell {
     grid-template-columns: 1fr;
   }
@@ -1750,10 +1764,29 @@ dialog.modal::backdrop {
     display: block;
   }
   .content {
-    padding: 24px 20px 64px;
+    padding: 24px 20px 88px;
   }
   .guide-section {
     scroll-margin-top: 64px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mobile-bar-inner {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .brand-compact {
+    min-inline-size: 0;
+    font-size: 0.8125rem;
+  }
+  .brand-compact span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mobile-bar-meta {
+    gap: 8px;
+    flex-shrink: 0;
   }
 }
 
@@ -1795,7 +1828,6 @@ dialog.modal::backdrop {
     padding: 0;
   }
   body,
-  .card,
   .checklist,
   .fundamental-card,
   .service-card,

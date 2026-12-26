@@ -12,6 +12,7 @@
   var brokerSearch = document.getElementById("broker-search");
   var brokerVisibleCount = document.getElementById("broker-visible-count");
   var brokerEmpty = document.getElementById("broker-empty");
+  var brokerEmptyText = document.getElementById("broker-empty-text");
   var clearBrokerBtn = document.getElementById("clear-broker-filters");
   var hideDoneBtns = Array.prototype.slice.call(document.querySelectorAll("[data-toggle-hide-done]"));
   var printBtns = Array.prototype.slice.call(document.querySelectorAll("[data-print-btn]"));
@@ -60,8 +61,6 @@
   function loadState() {
     var next = {};
     if (!canStore) {
-      var note = document.querySelector("[data-storage-note]");
-      if (note) note.textContent = "Browser storage disabled";
       return next;
     }
 
@@ -223,6 +222,15 @@
     }
     if (brokerEmpty) {
       brokerEmpty.hidden = visible !== 0;
+      if (visible === 0 && brokerEmptyText && clearBrokerBtn) {
+        if (!query && hideCompleted) {
+          brokerEmptyText.textContent = "All brokers are checked and hidden.";
+          clearBrokerBtn.textContent = "Show checked";
+        } else {
+          brokerEmptyText.textContent = "No brokers match the current search.";
+          clearBrokerBtn.textContent = "Clear search";
+        }
+      }
     }
     if (shouldAnnounce) {
       announce("Showing " + visible + " of " + brokerRows.length + " brokers.");
@@ -412,7 +420,7 @@
     btn.addEventListener("click", function () {
       if (mobileDrawer && !mobileDrawer.hidden) closeMobileDrawer();
       if (backupTextarea) backupTextarea.value = buildExportJSON();
-      setBackupMessage("\u00a0", false);
+      setBackupMessage("", false);
       if (backupDialog && typeof backupDialog.showModal === "function") {
         backupDialog.showModal();
       }
@@ -463,7 +471,7 @@
       if (!backupTextarea) return;
       try {
         var parsed = JSON.parse(backupTextarea.value);
-        var validIds = {};
+        var validIds = Object.create(null);
         boxes.forEach(function (b) {
           validIds[b.dataset.itemId] = true;
         });
@@ -472,7 +480,7 @@
         var count = 0;
         if (parsed && Array.isArray(parsed.completed)) {
           parsed.completed.forEach(function (id) {
-            if (validIds[id]) {
+            if (typeof id === "string" && validIds[id]) {
               restored[id] = true;
               count += 1;
             }
@@ -490,7 +498,7 @@
 
         state = restored;
         var nextFundamentals = {};
-        var validFundIds = {};
+        var validFundIds = Object.create(null);
         fundamentalCards.forEach(function (c) {
           validFundIds[c.dataset.fundamentalId] = true;
         });
@@ -499,7 +507,7 @@
         });
         if (parsed && Array.isArray(parsed.fundamentals)) {
           parsed.fundamentals.forEach(function (id) {
-            if (validFundIds[id]) nextFundamentals[id] = true;
+            if (typeof id === "string" && validFundIds[id]) nextFundamentals[id] = true;
           });
         } else if (parsed && parsed.fundamentals && typeof parsed.fundamentals === "object") {
           Object.keys(parsed.fundamentals).forEach(function (id) {
@@ -518,11 +526,14 @@
 
   // Theme switcher (Dark default, plus Light and Auto/System)
   var themeButtons = Array.prototype.slice.call(document.querySelectorAll(".theme-btn[data-theme-value]"));
+  var metaColorScheme = document.querySelector('meta[name="color-scheme"]');
   function applyTheme(mode, shouldPersist) {
     if (mode === "light" || mode === "dark") {
       document.documentElement.dataset.theme = mode;
+      if (metaColorScheme) metaColorScheme.content = mode;
     } else {
       delete document.documentElement.dataset.theme;
+      if (metaColorScheme) metaColorScheme.content = "light dark";
       mode = "system";
     }
     if (shouldPersist && canStore) {
@@ -546,11 +557,23 @@
   var initialTheme = (savedTheme === "light" || savedTheme === "dark" || savedTheme === "system") ? savedTheme : "dark";
   applyTheme(initialTheme, false);
 
+  // Sync theme and checklist progress across open tabs
+  window.addEventListener("storage", function (e) {
+    if (e.key === THEME_KEY) {
+      var nextTheme = (e.newValue === "light" || e.newValue === "dark" || e.newValue === "system") ? e.newValue : "dark";
+      applyTheme(nextTheme, false);
+    } else if (e.key === STORAGE_KEY) {
+      state = loadState();
+      syncUI();
+    }
+  });
+
   // Mobile nav drawer
-  function closeMobileDrawer() {
+  function closeMobileDrawer(restoreFocus) {
     if (!mobileDrawer || !mobileToggle) return;
     mobileDrawer.hidden = true;
     mobileToggle.setAttribute("aria-expanded", "false");
+    if (restoreFocus) mobileToggle.focus();
   }
 
   if (mobileToggle && mobileDrawer) {
@@ -560,7 +583,12 @@
       mobileToggle.setAttribute("aria-expanded", String(open));
     });
     mobileDrawer.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", closeMobileDrawer);
+      link.addEventListener("click", function () { closeMobileDrawer(false); });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !mobileDrawer.hidden) {
+        closeMobileDrawer(true);
+      }
     });
   }
 

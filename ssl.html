@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
   <meta name="color-scheme" content="light dark">
   <title>X.509 Certificate Inspector</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232d6a4f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cline x1='8' y1='11' x2='16' y2='11'/%3E%3Cline x1='9' y1='15' x2='15' y2='15'/%3E%3C/svg%3E">
   <style>
     :root {
       --bg-light: #f2f2f4;
@@ -142,6 +144,11 @@
       font-size: 0.875rem;
       font-weight: 500;
       cursor: pointer;
+      transition: opacity 140ms ease;
+    }
+
+    button:hover {
+      opacity: 0.9;
     }
 
     .output {
@@ -198,13 +205,33 @@
       var inspectBtn = document.getElementById("inspectBtn");
       var outputEl = document.getElementById("sslCertInfo");
 
-      function decodeBase64(pem) {
-        var clean = pem
-          .replace(/-----BEGIN CERTIFICATE-----/g, "")
-          .replace(/-----END CERTIFICATE-----/g, "")
-          .replace(/\s+/g, "");
-        if (!clean) throw new Error("No PEM data provided.");
-        var binary = atob(clean);
+      var OID_LABELS = {
+        "2.5.4.3": "CN",
+        "2.5.4.6": "C",
+        "2.5.4.7": "L",
+        "2.5.4.8": "ST",
+        "2.5.4.10": "O",
+        "2.5.4.11": "OU"
+      };
+
+      function extractPemBlocks(input) {
+        var blocks = [];
+        var re = /-----BEGIN CERTIFICATE-----([\s\S]*?)-----END CERTIFICATE-----/g;
+        var match;
+        while ((match = re.exec(input)) !== null) {
+          var b64 = match[1].replace(/\s+/g, "");
+          if (b64) blocks.push(b64);
+        }
+        if (blocks.length === 0) {
+          var fallback = input.replace(/\s+/g, "");
+          if (fallback) blocks.push(fallback);
+        }
+        if (blocks.length === 0) throw new Error("No PEM data provided.");
+        return blocks;
+      }
+
+      function decodeBase64(b64) {
+        var binary = atob(b64);
         var bytes = new Uint8Array(binary.length);
         for (var i = 0; i < binary.length; i++) {
           bytes[i] = binary.charCodeAt(i);
@@ -220,10 +247,12 @@
           var len = bytes[offset++];
           if (len & 0x80) {
             var count = len & 0x7f;
-            if (count === 0 || count > 4) throw new Error("Unsupported ASN.1 length.");
+            if (count === 0 || count > 4 || offset + count > bytes.length) {
+              throw new Error("Unsupported or truncated ASN.1 length.");
+            }
             len = 0;
             for (var i = 0; i < count; i++) {
-              len = (len << 8) | bytes[offset++];
+              len = len * 256 + bytes[offset++];
             }
           }
           return len;
@@ -236,7 +265,7 @@
           var len = readLength();
           var start = offset;
           var end = start + len;
-          if (end > bytes.length) throw new Error("ASN.1 length exceeds buffer.");
+          if (len < 0 || end > bytes.length) throw new Error("ASN.1 length exceeds buffer.");
 
           var sub = [];
           if (constructed) {
@@ -256,13 +285,48 @@
         return new TextDecoder("utf-8", { fatal: false }).decode(bytes);
       }
 
+      function decodeOid(bytes) {
+        if (!bytes || bytes.length === 0) return "";
+        var out = [Math.floor(bytes[0] / 40), bytes[0] % 40];
+        var val = 0;
+        for (var i = 1; i < bytes.length; i++) {
+          val = val * 128 + (bytes[i] & 0x7f);
+          if (!(bytes[i] & 0x80)) {
+            out.push(val);
+            val = 0;
+          }
+        }
+        return out.join(".");
+      }
+
+      function formatAsn1Time(node) {
+        if (!node) return "Unknown";
+        var raw = decodeText(node.bytes);
+        var m;
+        if (node.tag === 0x17 && (m = /^(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})?Z$/.exec(raw))) {
+          var yr = parseInt(m[1], 10);
+          yr = yr >= 50 ? 1900 + yr : 2000 + yr;
+          return yr + "-" + m[2] + "-" + m[3] + " " + m[4] + ":" + m[5] + ":" + (m[6] || "00") + " UTC";
+        }
+        if (node.tag === 0x18 && (m = /^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})?Z$/.exec(raw))) {
+          return m[1] + "-" + m[2] + "-" + m[3] + " " + m[4] + ":" + m[5] + ":" + (m[6] || "00") + " UTC";
+        }
+        return raw || "Unknown";
+      }
+
       function formatName(rdnSeq) {
         if (!rdnSeq || !rdnSeq.sub) return "Unknown";
         var parts = [];
         rdnSeq.sub.forEach(function (setNode) {
-          if (setNode.sub && setNode.sub[0] && setNode.sub[0].sub && setNode.sub[0].sub[1]) {
-            parts.push(decodeText(setNode.sub[0].sub[1].bytes));
-          }
+          if (!setNode.sub) return;
+          setNode.sub.forEach(function (attr) {
+            if (attr.sub && attr.sub[0] && attr.sub[1]) {
+              var oid = decodeOid(attr.sub[0].bytes);
+              var label = OID_LABELS[oid];
+              var val = decodeText(attr.sub[1].bytes);
+              parts.push(label ? label + "=" + val : val);
+            }
+          });
         });
         return parts.join(", ") || "Unknown";
       }
@@ -278,21 +342,25 @@
         var issuer = formatName(tbs.sub[idx + 2]);
         var validity = tbs.sub[idx + 3];
         var subject = formatName(tbs.sub[idx + 4]);
-        var validFrom = validity && validity.sub[0] ? decodeText(validity.sub[0].bytes) : "Unknown";
-        var validTo = validity && validity.sub[1] ? decodeText(validity.sub[1].bytes) : "Unknown";
+        var validFrom = formatAsn1Time(validity && validity.sub[0]);
+        var validTo = formatAsn1Time(validity && validity.sub[1]);
         return { issuer: issuer, subject: subject, validFrom: validFrom, validTo: validTo };
       }
 
       inspectBtn.addEventListener("click", function () {
         try {
-          var bytes = decodeBase64(pemInput.value);
-          var info = parseCertificate(bytes);
+          var blocks = extractPemBlocks(pemInput.value);
+          var sections = blocks.map(function (b64, i) {
+            var info = parseCertificate(decodeBase64(b64));
+            var header = blocks.length > 1 ? "Certificate " + (i + 1) + "\n" : "";
+            return header +
+              "Subject:    " + info.subject + "\n" +
+              "Issuer:     " + info.issuer + "\n" +
+              "Valid From: " + info.validFrom + "\n" +
+              "Valid To:   " + info.validTo;
+          });
           outputEl.classList.remove("is-error");
-          outputEl.textContent =
-            "Subject:    " + info.subject + "\n" +
-            "Issuer:     " + info.issuer + "\n" +
-            "Valid From: " + info.validFrom + "\n" +
-            "Valid To:   " + info.validTo;
+          outputEl.textContent = sections.join("\n\n");
         } catch (err) {
           outputEl.classList.add("is-error");
           outputEl.textContent = "Error: " + (err && err.message ? err.message : "Invalid certificate.");

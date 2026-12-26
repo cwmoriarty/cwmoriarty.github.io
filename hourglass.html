@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
   <meta name="color-scheme" content="light dark">
   <title>HourGlass — Task Pacing Timer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232d6a4f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cline x1='8' y1='11' x2='16' y2='11'/%3E%3Cline x1='9' y1='15' x2='15' y2='15'/%3E%3C/svg%3E">
   <style>
     :root {
       --bg-light: #f2f2f4;
@@ -187,12 +189,26 @@
       font-size: 0.875rem;
       font-weight: 500;
       cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, opacity 140ms ease;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     button.primary {
       background-color: var(--accent);
       border-color: var(--accent);
       color: var(--accent-ink);
+    }
+
+    button.primary:hover:not(:disabled) {
+      opacity: 0.9;
     }
 
     :where(button, input):focus-visible {
@@ -256,9 +272,16 @@
       var completeTaskBtn = document.getElementById("completeTaskBtn");
 
       var timerInterval = null;
-      var timeRemaining = 30 * 60;
+      var remainingMs = 30 * 60 * 1000;
+      var endTime = null;
       var hasStarted = false;
       var countTasks = 3;
+
+      function clampMinutes(val) {
+        var mins = parseInt(val, 10);
+        if (!Number.isFinite(mins) || mins < 1) return 1;
+        return Math.min(1440, mins);
+      }
 
       function formatClock(totalSeconds) {
         var safe = Math.max(0, Math.floor(totalSeconds));
@@ -267,17 +290,35 @@
         return mins + ":" + String(secs).padStart(2, "0");
       }
 
-      function render() {
-        timerEl.textContent = formatClock(timeRemaining);
-        if (countTasks <= 0) {
-          taskTimerEl.textContent = "Done";
-        } else {
-          taskTimerEl.textContent = formatClock(timeRemaining / countTasks);
+      function currentRemainingSeconds() {
+        var ms = endTime !== null ? Math.max(0, endTime - Date.now()) : remainingMs;
+        return Math.ceil(ms / 1000);
+      }
+
+      function render(syncTaskInput) {
+        var secs = currentRemainingSeconds();
+        var totalStr = formatClock(secs);
+        var taskStr = countTasks <= 0 ? "Done" : formatClock(secs / countTasks);
+        timerEl.textContent = totalStr;
+        taskTimerEl.textContent = taskStr;
+        completeTaskBtn.disabled = countTasks <= 0;
+        if (syncTaskInput !== false && document.activeElement !== tasksEl) {
+          tasksEl.value = String(countTasks);
         }
-        tasksEl.value = String(countTasks);
+        if (endTime !== null) {
+          document.title = taskStr + " · HourGlass";
+        } else if (hasStarted && secs === 0) {
+          document.title = "Time up · HourGlass";
+        } else {
+          document.title = "HourGlass — Task Pacing Timer";
+        }
       }
 
       function stopTimer() {
+        if (endTime !== null) {
+          remainingMs = Math.max(0, endTime - Date.now());
+          endTime = null;
+        }
         if (timerInterval) {
           clearInterval(timerInterval);
           timerInterval = null;
@@ -286,28 +327,31 @@
       }
 
       function tick() {
-        if (timeRemaining <= 0) {
+        if (currentRemainingSeconds() <= 0) {
           stopTimer();
+          remainingMs = 0;
           titleEl.textContent = "HourGlass — Time up";
           render();
           return;
         }
-        timeRemaining -= 1;
         render();
       }
 
       startBtn.addEventListener("click", function () {
         if (timerInterval) {
           stopTimer();
+          render();
           return;
         }
-        if (!hasStarted || timeRemaining <= 0) {
-          var mins = parseInt(minutesEl.value, 10);
-          timeRemaining = (Number.isFinite(mins) && mins > 0 ? mins : 1) * 60;
+        if (!hasStarted || remainingMs <= 0) {
+          var mins = clampMinutes(minutesEl.value);
+          minutesEl.value = String(mins);
+          remainingMs = mins * 60 * 1000;
           hasStarted = true;
         }
         titleEl.textContent = "HourGlass";
-        timerInterval = setInterval(tick, 1000);
+        endTime = Date.now() + remainingMs;
+        timerInterval = setInterval(tick, 250);
         startBtn.textContent = "Pause";
         render();
       });
@@ -315,37 +359,47 @@
       resetBtn.addEventListener("click", function () {
         stopTimer();
         hasStarted = false;
-        var mins = parseInt(minutesEl.value, 10);
-        timeRemaining = (Number.isFinite(mins) && mins > 0 ? mins : 30) * 60;
+        var mins = clampMinutes(minutesEl.value || "30");
+        minutesEl.value = String(mins);
+        remainingMs = mins * 60 * 1000;
         titleEl.textContent = "HourGlass";
-        render();
+        render(true);
       });
 
       addTaskBtn.addEventListener("click", function () {
-        countTasks += 1;
-        render();
+        countTasks = Math.min(999, countTasks + 1);
+        render(true);
       });
 
       completeTaskBtn.addEventListener("click", function () {
         countTasks = Math.max(0, countTasks - 1);
-        render();
+        render(true);
       });
 
       tasksEl.addEventListener("input", function () {
         var val = parseInt(tasksEl.value, 10);
-        countTasks = Number.isFinite(val) && val >= 0 ? val : 0;
-        render();
+        countTasks = Number.isFinite(val) && val >= 0 ? Math.min(999, val) : 0;
+        render(false);
+      });
+
+      tasksEl.addEventListener("blur", function () {
+        tasksEl.value = String(countTasks);
       });
 
       minutesEl.addEventListener("change", function () {
+        var mins = clampMinutes(minutesEl.value);
+        minutesEl.value = String(mins);
         if (!hasStarted) {
-          var mins = parseInt(minutesEl.value, 10);
-          timeRemaining = (Number.isFinite(mins) && mins > 0 ? mins : 1) * 60;
+          remainingMs = mins * 60 * 1000;
           render();
         }
       });
 
-      render();
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden && timerInterval) tick();
+      });
+
+      render(true);
     })();
   </script>
 </body>
