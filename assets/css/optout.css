@@ -1288,11 +1288,14 @@ dialog.modal::backdrop {
   .sidebar {
     display: none;
     position: fixed;
-    inset: 56px 0 0;
+    inset: 56px 0 auto;
+    max-block-size: calc(100dvh - 56px);
     z-index: 39;
     block-size: auto;
-    padding: 12px 16px 88px;
+    padding: 12px 16px 16px;
     border-inline-end: 0;
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
     background-color: var(--card);
     justify-content: flex-start;
   }
