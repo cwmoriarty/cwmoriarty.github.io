@@ -183,7 +183,7 @@ export class DescentMine {
       { id: 4, role: 'energyBay', min: [30, -6, -68], max: [48, 6, -44], wall: TEX.mineEnergyBay, floor: TEX.mineGrateFloor, ceil: TEX.mineEnergyBay },
       { id: 5, role: 'corridor', min: [-30, -4, -60], max: [-14, 4, -52], wall: TEX.mineWallRust, floor: TEX.mineGrateFloor, ceil: TEX.mineGrateFloor },
       { id: 6, role: 'cargo', min: [-50, -7, -68], max: [-30, 7, -44], wall: TEX.mineWallRust, floor: TEX.mineGrateFloor, ceil: TEX.mineHazardTrim },
-      { id: 7, role: 'shaft', min: [-7, -30, -63], max: [7, -7, -49], wall: TEX.mineHazardTrim, floor: TEX.mineGrateFloor, ceil: TEX.mineGrateFloor },
+      { id: 7, role: 'shaft', min: [-7, -20, -63], max: [7, -7, -49], wall: TEX.mineHazardTrim, floor: TEX.mineGrateFloor, ceil: TEX.mineGrateFloor },
       { id: 8, role: 'lavaCavern', min: [-16, -34, -84], max: [16, -20, -46], wall: TEX.mineRockBasalt, floor: TEX.mineLava, ceil: TEX.mineRockBasalt },
       { id: 9, role: 'corridor', min: [-6, -31, -104], max: [6, -22, -84], wall: TEX.mineWallRust, floor: TEX.mineHazardTrim, ceil: TEX.mineGrateFloor },
       { id: 10, role: 'reactorChamber', min: [-18, -36, -138], max: [18, -16, -104], wall: TEX.mineRockBasalt, floor: TEX.mineGrateFloor, ceil: TEX.mineWallRust },
