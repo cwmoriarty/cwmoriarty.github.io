@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Support — DECENT 6-DOF</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      color-scheme: light dark;
+      --bg-light: #f2f2f4;
+      --bg-dark: #141415;
+      --card-light: #f9f9fa;
+      --card-dark: #19191b;
+      --text-light: #18181b;
+      --text-dark: #ededed;
+      --secondary-light: #52525b;
+      --secondary-dark: #a8a8ad;
+      --muted-light: #63636c;
+      --muted-dark: #8c8c93;
+      --border-light: rgba(24, 24, 27, 0.12);
+      --border-dark: rgba(237, 237, 237, 0.12);
+      --accent-light: #2d6a4f;
+      --accent-dark: #74c69d;
+
+      --bg: var(--bg-light);
+      --card: var(--card-light);
+      --text: var(--text-light);
+      --secondary: var(--secondary-light);
+      --muted: var(--muted-light);
+      --border: var(--border-light);
+      --accent: var(--accent-light);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --card: var(--card-dark);
+        --text: var(--text-dark);
+        --secondary: var(--secondary-dark);
+        --muted: var(--muted-dark);
+        --border: var(--border-dark);
+        --accent: var(--accent-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --card: light-dark(var(--card-light), var(--card-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --secondary: light-dark(var(--secondary-light), var(--secondary-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+      }
+    }
+
+    body {
+      margin: 0;
+      min-block-size: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 40px 24px;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main { inline-size: min(640px, 100%); }
+
+    nav {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 0.8125rem;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      margin: 24px 0 8px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    p, li { color: var(--secondary); }
+    p { margin: 0 0 12px; }
+    ul { margin: 0 0 14px; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+
+    details {
+      margin-bottom: 10px;
+      padding: 12px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    details p {
+      margin: 10px 0 0;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 2px;
+    }
+
+    a:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Site navigation">
+      <a href="./">← Play DECENT Web Preview</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="https://cwmoriarty.com/">cwmoriarty.com</a>
+    </nav>
+
+    <h1>DECENT 6-DOF Support</h1>
+    <p>Help, controls, and bug reports for DECENT 6-DOF on iPhone and iPad (iOS 17+).</p>
+
+    <h2>Controls</h2>
+    <ul>
+      <li><strong>Tilt + Touch</strong>: Hold your device comfortably and tap <code>ZERO</code> to set center. Drag the viewport to adjust aim.</li>
+      <li><strong>Touch Stick</strong>: Open <code>SYS → Controls → Steering → Touch Stick</code> to use the on-screen flight yoke without tilting.</li>
+      <li><strong>Bluetooth Gamepads</strong>: Xbox, PlayStation, and MFi controllers connect automatically (left stick thrust/strafe, right stick pitch/yaw, triggers fire/boost, bumpers roll, A missile, B flare).</li>
+      <li><strong>Graphics Modes</strong>: Tap the era button at top-left anytime to switch live between <code>1990 EGA 16</code>, <code>1995 DOS VGA</code>, and <code>HD REMASTER</code>.</li>
+    </ul>
+
+    <h2>FAQ</h2>
+    <section aria-label="Frequently asked questions">
+      <details name="faq">
+        <summary>How do I open locked colored doors?</summary>
+        <p>Follow the on-screen waypoint diamond to collect the matching Blue, Gold, or Red security key. Unlocked doors open automatically as you approach or when shot with lasers. Escape airlock doors open automatically after the reactor is destroyed.</p>
+      </details>
+      <details name="faq">
+        <summary>My ship drifts when lying down or on an iPad.</summary>
+        <p>Tap <code>ZERO</code> on the top bar to recalibrate tilt to your current posture, or switch to <code>Touch Stick</code> in <code>SYS → Controls</code> to disable tilt steering completely.</p>
+      </details>
+      <details name="faq">
+        <summary>Can I reduce flashing lights or camera shake?</summary>
+        <p>Yes. Enable <code>Reduce Flash &amp; Shake</code> in <code>SYS → Graphics</code>. If iOS Reduce Motion is already enabled, this turns on automatically.</p>
+      </details>
+      <details name="faq">
+        <summary>How do I get a turbo launch at the start of the Canyon Run?</summary>
+        <p>Hold <code>THRUST</code> or <code>TURBO</code> as the 3-2-1 starting gantry switches to <code>GO!</code> for an immediate launch boost.</p>
+      </details>
+    </section>
+
+    <h2>Contact &amp; Bug Reports</h2>
+    <p>Email <a href="mailto:cwm@cwmoriarty.com?subject=DECENT%206-DOF%20Support">cwm@cwmoriarty.com</a> or open an issue on <a href="https://github.com/cwmoriarty/decent/issues" target="_blank" rel="noopener noreferrer">GitHub</a>. Include your device model and iOS version.</p>
+
+    <footer>
+      Christopher W. Moriarty · <a href="https://testflight.apple.com/join/AUnHAxyM" target="_blank" rel="noopener noreferrer">Join TestFlight Beta</a>
+    </footer>
+  </main>
+</body>
+</html>

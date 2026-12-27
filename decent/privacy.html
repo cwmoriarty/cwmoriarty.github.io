@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Privacy Policy — DECENT 6-DOF</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      color-scheme: light dark;
+      --bg-light: #f2f2f4;
+      --bg-dark: #141415;
+      --text-light: #18181b;
+      --text-dark: #ededed;
+      --secondary-light: #52525b;
+      --secondary-dark: #a8a8ad;
+      --muted-light: #63636c;
+      --muted-dark: #8c8c93;
+      --border-light: rgba(24, 24, 27, 0.12);
+      --border-dark: rgba(237, 237, 237, 0.12);
+      --accent-light: #2d6a4f;
+      --accent-dark: #74c69d;
+
+      --bg: var(--bg-light);
+      --text: var(--text-light);
+      --secondary: var(--secondary-light);
+      --muted: var(--muted-light);
+      --border: var(--border-light);
+      --accent: var(--accent-light);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --text: var(--text-dark);
+        --secondary: var(--secondary-dark);
+        --muted: var(--muted-dark);
+        --border: var(--border-dark);
+        --accent: var(--accent-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --secondary: light-dark(var(--secondary-light), var(--secondary-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+      }
+    }
+
+    body {
+      margin: 0;
+      min-block-size: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 40px 24px;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main { inline-size: min(620px, 100%); }
+
+    nav {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 0.8125rem;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .updated {
+      margin: 0 0 24px;
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+
+    h2 {
+      margin: 22px 0 6px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--secondary);
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 2px;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Site navigation">
+      <a href="./">← Play DECENT Web Preview</a>
+      <a href="./support.html">Support</a>
+      <a href="https://cwmoriarty.com/">cwmoriarty.com</a>
+    </nav>
+
+    <h1>Privacy Policy — DECENT 6-DOF</h1>
+    <p class="updated">Effective date: December 26, 2026</p>
+
+    <p>DECENT 6-DOF is a standalone offline iOS and iPadOS game published by Christopher W. Moriarty. It collects no personal data.</p>
+
+    <h2>Data Collection</h2>
+    <p>The app does not collect, transmit, sell, or share any personal information, usage analytics, crash telemetry, location data, or advertising identifiers. There are no user accounts, third-party SDKs, or network requests inside the iOS app.</p>
+
+    <h2>Local Device Storage</h2>
+    <p>Preferences (graphics mode, control scheme, audio toggle, sensitivity, 3-letter arcade callsign, and local Top-5 high scores) are stored only on your device using Apple <code>UserDefaults</code>. Deleting the app removes this data.</p>
+
+    <h2>Motion Sensors</h2>
+    <p>Accelerometer and gyroscope data from Apple CoreMotion are processed strictly in memory in real time to steer your spacecraft. Sensor readings are never recorded, stored, or transmitted.</p>
+
+    <h2>Sharing</h2>
+    <p>If you tap Share Card on the debrief screen, iOS opens the standard system share sheet so you can choose where to send the rendered image. Nothing is sent automatically.</p>
+
+    <h2>Contact</h2>
+    <p>Privacy questions can be sent to <a href="mailto:privacy@cwmoriarty.com">privacy@cwmoriarty.com</a>.</p>
+
+    <footer>
+      Christopher W. Moriarty · <a href="https://cwmoriarty.com/privacy/">Global Privacy Policy</a>
+    </footer>
+  </main>
+</body>
+</html>
