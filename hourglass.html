@@ -7,69 +7,8 @@
   <meta name="color-scheme" content="light dark">
   <title>HourGlass — Task Pacing Timer</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232d6a4f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cline x1='8' y1='11' x2='16' y2='11'/%3E%3Cline x1='9' y1='15' x2='15' y2='15'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/theme.css">
   <style>
-    :root {
-      --bg-light: #f2f2f4;
-      --card-light: #f9f9fa;
-      --raised-light: #eaeaed;
-      --border-light: rgba(24, 24, 27, 0.12);
-      --text-light: #18181b;
-      --muted-light: #63636c;
-      --accent-light: #2d6a4f;
-      --accent-hover-light: #23533d;
-      --accent-ink-light: #ffffff;
-
-      --bg-dark: #141415;
-      --card-dark: #19191b;
-      --raised-dark: #232325;
-      --border-dark: rgba(237, 237, 237, 0.12);
-      --text-dark: #ededed;
-      --muted-dark: #8c8c93;
-      --accent-dark: #74c69d;
-      --accent-hover-dark: #8fd4b2;
-      --accent-ink-dark: #0c1f17;
-
-      --bg: var(--bg-light);
-      --card: var(--card-light);
-      --raised: var(--raised-light);
-      --border: var(--border-light);
-      --text: var(--text-light);
-      --muted: var(--muted-light);
-      --accent: var(--accent-light);
-      --accent-hover: var(--accent-hover-light);
-      --accent-ink: var(--accent-ink-light);
-
-      color-scheme: light dark;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: var(--bg-dark);
-        --card: var(--card-dark);
-        --raised: var(--raised-dark);
-        --border: var(--border-dark);
-        --text: var(--text-dark);
-        --muted: var(--muted-dark);
-        --accent: var(--accent-dark);
-        --accent-hover: var(--accent-hover-dark);
-        --accent-ink: var(--accent-ink-dark);
-      }
-    }
-
-    @supports (color: light-dark(white, black)) {
-      :root {
-        --bg: light-dark(var(--bg-light), var(--bg-dark));
-        --card: light-dark(var(--card-light), var(--card-dark));
-        --raised: light-dark(var(--raised-light), var(--raised-dark));
-        --border: light-dark(var(--border-light), var(--border-dark));
-        --text: light-dark(var(--text-light), var(--text-dark));
-        --muted: light-dark(var(--muted-light), var(--muted-dark));
-        --accent: light-dark(var(--accent-light), var(--accent-dark));
-        --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
-        --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
-      }
-    }
-
     *, *::before, *::after { box-sizing: border-box; }
 
     body {

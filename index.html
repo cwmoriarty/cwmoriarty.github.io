@@ -7,59 +7,8 @@
   <meta name="color-scheme" content="light dark">
   <title>Christopher W Moriarty</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232d6a4f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cline x1='8' y1='11' x2='16' y2='11'/%3E%3Cline x1='9' y1='15' x2='15' y2='15'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/theme.css">
   <style>
-    :root {
-      --bg-light: #f2f2f4;
-      --surface-light: #f9f9fa;
-      --border-light: rgba(24, 24, 27, 0.11);
-      --text-light: #18181b;
-      --secondary-light: #52525b;
-      --muted-light: #63636c;
-      --accent-light: #2d6a4f;
-
-      --bg-dark: #141415;
-      --surface-dark: #19191b;
-      --border-dark: rgba(237, 237, 237, 0.1);
-      --text-dark: #ededed;
-      --secondary-dark: #a8a8ad;
-      --muted-dark: #8c8c93;
-      --accent-dark: #74c69d;
-
-      --bg: var(--bg-light);
-      --surface: var(--surface-light);
-      --border: var(--border-light);
-      --text: var(--text-light);
-      --secondary: var(--secondary-light);
-      --muted: var(--muted-light);
-      --accent: var(--accent-light);
-
-      color-scheme: light dark;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: var(--bg-dark);
-        --surface: var(--surface-dark);
-        --border: var(--border-dark);
-        --text: var(--text-dark);
-        --secondary: var(--secondary-dark);
-        --muted: var(--muted-dark);
-        --accent: var(--accent-dark);
-      }
-    }
-
-    @supports (color: light-dark(white, black)) {
-      :root {
-        --bg: light-dark(var(--bg-light), var(--bg-dark));
-        --surface: light-dark(var(--surface-light), var(--surface-dark));
-        --border: light-dark(var(--border-light), var(--border-dark));
-        --text: light-dark(var(--text-light), var(--text-dark));
-        --secondary: light-dark(var(--secondary-light), var(--secondary-dark));
-        --muted: light-dark(var(--muted-light), var(--muted-dark));
-        --accent: light-dark(var(--accent-light), var(--accent-dark));
-      }
-    }
-
     *, *::before, *::after { box-sizing: border-box; }
 
     body {

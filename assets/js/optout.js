@@ -2,39 +2,31 @@
   "use strict";
 
   var STORAGE_KEY = "optout_guide_v2";
-  var LEGACY_PREFIX = "optout_guide_v1:";
   var THEME_KEY = "optout_theme_v1";
+  var STALE_MS = 365 * 86400000;
 
   var boxes = Array.prototype.slice.call(document.querySelectorAll("input.chk[data-item-id]"));
-  var fundamentalCards = Array.prototype.slice.call(document.querySelectorAll(".fundamental-card[data-fundamental-id]"));
-  var serviceToggleBtns = Array.prototype.slice.call(document.querySelectorAll(".card-toggle-hit[data-toggle-card]"));
-  var brokerRows = Array.prototype.slice.call(document.querySelectorAll(".broker-row"));
-  var brokerSearch = document.getElementById("broker-search");
-  var brokerVisibleCount = document.getElementById("broker-visible-count");
-  var brokerEmpty = document.getElementById("broker-empty");
-  var brokerEmptyText = document.getElementById("broker-empty-text");
-  var clearBrokerBtn = document.getElementById("clear-broker-filters");
-  var hideDoneBtns = Array.prototype.slice.call(document.querySelectorAll("[data-toggle-hide-done]"));
-  var printBtns = Array.prototype.slice.call(document.querySelectorAll("[data-print-btn]"));
+  var checklists = Array.prototype.slice.call(document.querySelectorAll(".checklist"));
+  var brokerGroups = Array.prototype.slice.call(document.querySelectorAll(".broker-group"));
+  var highImpactBtn = document.querySelector("[data-toggle-high-impact]");
+  var hideDoneBtn = document.querySelector("[data-toggle-hide-done]");
+  var exportBtn = document.querySelector("[data-export-btn]");
+  var reminderBtn = document.querySelector("[data-reminder-btn]");
+  var printBtn = document.querySelector("[data-print-btn]");
+  var resetBtn = document.querySelector("[data-open-reset]");
+  var resetDialog = document.getElementById("reset-dialog");
   var liveStatus = document.getElementById("live-status");
 
-  var resetDialog = document.getElementById("reset-dialog");
-  var backupDialog = document.getElementById("backup-dialog");
-  var backupTextarea = document.getElementById("backup-json");
-  var backupStatus = document.getElementById("backup-status");
-  var copyBackupBtn = document.getElementById("copy-backup");
-  var downloadBackupBtn = document.getElementById("download-backup");
-  var restoreBackupBtn = document.getElementById("restore-backup");
-
+  var mobileBar = document.querySelector(".mobile-bar");
   var mobileToggle = document.getElementById("mobile-nav-toggle");
-  var mobileDrawer = document.getElementById("mobile-nav-drawer");
+  var sidebar = document.getElementById("site-sidebar");
 
   var state = {};
-  var dimmedFundamentals = {};
   var hideCompleted = false;
+  var highImpactOnly = false;
   var announceTimer = null;
 
-  function storageAvailable() {
+  var canStore = (function () {
     try {
       var k = "__optout_probe__";
       localStorage.setItem(k, "1");
@@ -43,9 +35,20 @@
     } catch (e) {
       return false;
     }
+  })();
+
+  function todayIso() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    return d.getFullYear() + "-" + m + "-" + day;
   }
 
-  var canStore = storageAvailable();
+  function isStaleDate(val) {
+    if (typeof val !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(val)) return false;
+    var t = new Date(val + "T00:00:00").getTime();
+    return Number.isFinite(t) && Date.now() - t > STALE_MS;
+  }
 
   function announce(msg) {
     if (!liveStatus) return;
@@ -55,80 +58,45 @@
       requestAnimationFrame(function () {
         liveStatus.textContent = msg;
       });
-    }, 180);
+    }, 140);
   }
 
   function loadState() {
-    var next = {};
-    if (!canStore) {
-      return next;
-    }
-
+    if (!canStore) return {};
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === "object" && parsed.done && typeof parsed.done === "object") {
-          next = parsed.done;
-        }
-        if (parsed && typeof parsed === "object" && parsed.fundamentals && typeof parsed.fundamentals === "object") {
-          dimmedFundamentals = parsed.fundamentals;
-        }
+      var parsed = raw ? JSON.parse(raw) : null;
+      if (parsed && typeof parsed === "object" && parsed.done && typeof parsed.done === "object") {
+        return parsed.done;
       }
-    } catch (e) {
-      next = {};
-      dimmedFundamentals = {};
-    }
-
-    // Seamless migration from v1 keys (optout_guide_v1:<section>:<url>)
-    var migrated = false;
-    boxes.forEach(function (box) {
-      var id = box.dataset.itemId;
-      if (next[id]) return;
-      var phase = box.dataset.phase || "";
-      var legacyUrl = box.dataset.legacyUrl || "";
-      if (legacyUrl && localStorage.getItem(LEGACY_PREFIX + phase + ":" + legacyUrl) === "1") {
-        next[id] = true;
-        migrated = true;
-      }
-    });
-
-    if (migrated) {
-      saveState(next);
-    }
-    return next;
+    } catch (e) {}
+    return {};
   }
 
   function saveState(nextState) {
     if (!canStore) return;
     try {
-      var payload = {
-        version: 2,
-        updatedAt: new Date().toISOString(),
-        done: nextState,
-        fundamentals: dimmedFundamentals
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ version: 2, updatedAt: new Date().toISOString(), done: nextState })
+      );
     } catch (e) {}
   }
 
-  function syncFundamentals() {
-    fundamentalCards.forEach(function (card) {
-      var id = card.dataset.fundamentalId;
-      var dimmed = Boolean(dimmedFundamentals[id]);
-      card.setAttribute("aria-pressed", String(dimmed));
-    });
-    serviceToggleBtns.forEach(function (btn) {
-      var id = btn.dataset.toggleCard;
-      var dimmed = Boolean(dimmedFundamentals[id]);
-      btn.setAttribute("aria-pressed", String(dimmed));
-      var card = btn.closest(".service-card");
-      if (card) card.classList.toggle("is-dimmed", dimmed);
-    });
+  function downloadFile(filename, content, mime) {
+    var blob = new Blob([content], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
   }
 
   function syncUI() {
-    var total = boxes.length;
+    var total = 0;
     var doneTotal = 0;
     var phaseTotals = {};
     var phaseDone = {};
@@ -136,45 +104,68 @@
     boxes.forEach(function (box) {
       var id = box.dataset.itemId;
       var phase = box.dataset.phase;
-      var isDone = Boolean(state[id]);
+      var isHigh = box.dataset.highImpact === "true";
+      var val = state[id];
+      var isDone = Boolean(val);
+      var stale = isDone && isStaleDate(val);
 
       box.checked = isDone;
       var row = box.closest(".check-row");
       if (row) {
         row.classList.toggle("is-done", isDone);
-        var openTag = row.querySelector("[data-opened-tag]");
-        if (openTag && isDone) openTag.hidden = true;
+        row.hidden = (hideCompleted && isDone) || (highImpactOnly && !isHigh);
+
+        var openTag = row.querySelector(".opened-tag");
+        if (openTag && isDone) openTag.remove();
+
+        var titleHost = row.querySelector(".row-title-line, .broker-name-col");
+        var recheckTag = row.querySelector(".recheck-tag");
+        if (stale && titleHost) {
+          if (!recheckTag) {
+            recheckTag = document.createElement("span");
+            recheckTag.className = "recheck-tag";
+            recheckTag.textContent = "Re-check";
+            titleHost.appendChild(recheckTag);
+          }
+          recheckTag.title = "Checked " + val;
+        } else if (recheckTag) {
+          recheckTag.remove();
+        }
       }
 
-      phaseTotals[phase] = (phaseTotals[phase] || 0) + 1;
-      if (isDone) {
-        doneTotal += 1;
-        phaseDone[phase] = (phaseDone[phase] || 0) + 1;
+      if (!highImpactOnly || isHigh) {
+        total += 1;
+        phaseTotals[phase] = (phaseTotals[phase] || 0) + 1;
+        if (isDone) {
+          doneTotal += 1;
+          phaseDone[phase] = (phaseDone[phase] || 0) + 1;
+        }
       }
     });
+
+    checklists.forEach(function (list) {
+      list.hidden = !list.querySelector(".check-row:not([hidden])");
+    });
+    brokerGroups.forEach(function (group) {
+      var list = group.querySelector(".checklist");
+      group.hidden = Boolean(list && list.hidden);
+    });
+    document.body.classList.toggle("high-impact-only", highImpactOnly);
 
     var pctRaw = total > 0 ? (doneTotal / total) * 100 : 0;
     var pct = Math.round(pctRaw);
-    var pctText;
-    if (doneTotal === 0) {
-      pctText = "0%";
-    } else if (doneTotal === total) {
-      pctText = "100%";
-    } else if (pctRaw < 0.5) {
-      pctText = "<1%";
-    } else if (pct >= 100) {
-      pctText = "99%";
-    } else {
-      pctText = pct + "%";
-    }
+    var pctText =
+      doneTotal === 0 ? "0%" :
+      doneTotal === total ? "100%" :
+      pctRaw < 0.5 ? "<1%" :
+      pct >= 100 ? "99%" : pct + "%";
     var ariaPct = doneTotal > 0 && pct === 0 ? 1 : (doneTotal < total && pct === 100 ? 99 : pct);
-    var ratio = total > 0 ? doneTotal / total : 0;
-    var visualRatio = doneTotal > 0 ? Math.max(ratio, 0.015) : 0;
+    var visualRatio = doneTotal > 0 ? Math.max(doneTotal / total, 0.015) : 0;
 
-    document.querySelectorAll("[data-progress-count]").forEach(function (el) {
-      el.textContent = doneTotal + " / " + total;
+    document.querySelectorAll("[data-progress-label]").forEach(function (el) {
+      el.textContent = highImpactOnly ? "High-impact progress" : "Checklist progress";
     });
-    document.querySelectorAll("[data-progress-compact]").forEach(function (el) {
+    document.querySelectorAll("[data-progress-count]").forEach(function (el) {
       el.textContent = doneTotal + " / " + total;
     });
     document.querySelectorAll("[data-progress-pct]").forEach(function (el) {
@@ -196,53 +187,14 @@
         el.classList.toggle("is-complete", complete);
       });
     });
-
-    applyBrokerFilter(false);
-    syncFundamentals();
   }
 
-  function applyBrokerFilter(shouldAnnounce) {
-    var query = brokerSearch ? brokerSearch.value.trim().toLowerCase() : "";
-    var visible = 0;
-
-    brokerRows.forEach(function (row) {
-      var id = row.dataset.rowId;
-      var isDone = Boolean(state[id]);
-      var name = row.dataset.brokerName || "";
-
-      var matchesQuery = !query || name.indexOf(query) !== -1;
-      var hiddenByGlobal = hideCompleted && isDone;
-      var show = matchesQuery && !hiddenByGlobal;
-      row.hidden = !show;
-      if (show) visible += 1;
-    });
-
-    if (brokerVisibleCount) {
-      brokerVisibleCount.textContent = "Showing " + visible + " of " + brokerRows.length;
-    }
-    if (brokerEmpty) {
-      brokerEmpty.hidden = visible !== 0;
-      if (visible === 0 && brokerEmptyText && clearBrokerBtn) {
-        if (!query && hideCompleted) {
-          brokerEmptyText.textContent = "All brokers are checked and hidden.";
-          clearBrokerBtn.textContent = "Show checked";
-        } else {
-          brokerEmptyText.textContent = "No brokers match the current search.";
-          clearBrokerBtn.textContent = "Clear search";
-        }
-      }
-    }
-    if (shouldAnnounce) {
-      announce("Showing " + visible + " of " + brokerRows.length + " brokers.");
-    }
-  }
-
-  // Bind checkboxes
+  // Checkbox toggling (stores ISO date for annual re-check awareness)
   boxes.forEach(function (box) {
     box.addEventListener("change", function () {
       var id = box.dataset.itemId;
       if (box.checked) {
-        state[id] = true;
+        state[id] = todayIso();
       } else {
         delete state[id];
       }
@@ -251,100 +203,130 @@
     });
   });
 
-  // Bind fundamentals & paid service cards (click to dim / restore)
-  fundamentalCards.forEach(function (card) {
-    card.addEventListener("click", function () {
-      var id = card.dataset.fundamentalId;
-      if (dimmedFundamentals[id]) {
-        delete dimmedFundamentals[id];
-      } else {
-        dimmedFundamentals[id] = true;
-      }
-      saveState(state);
-      syncFundamentals();
-    });
-  });
-
-  serviceToggleBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var id = btn.dataset.toggleCard;
-      if (dimmedFundamentals[id]) {
-        delete dimmedFundamentals[id];
-      } else {
-        dimmedFundamentals[id] = true;
-      }
-      saveState(state);
-      syncFundamentals();
-    });
-  });
-
-  // Track opened external links in-session so returning users know which row they just visited
+  // Mark external link opened in current session until checked
   document.querySelectorAll("[data-track-open]").forEach(function (link) {
     link.addEventListener("click", function () {
       var id = link.dataset.trackOpen;
-      var tag = document.querySelector('[data-opened-tag="' + id + '"]');
-      if (tag && !state[id]) {
-        tag.hidden = false;
+      if (state[id]) return;
+      var host = link.closest(".row-title-line, .broker-name-col");
+      if (host && !host.querySelector(".opened-tag")) {
+        var tag = document.createElement("span");
+        tag.className = "opened-tag";
+        tag.textContent = "Opened";
+        host.appendChild(tag);
       }
     });
   });
 
-  // Broker search
-  if (brokerSearch) {
-    brokerSearch.addEventListener("input", function () {
-      applyBrokerFilter(true);
-    });
+  // Responsive mobile sidebar menu
+  function closeMobileMenu(restoreFocus) {
+    if (!sidebar || !mobileToggle || !sidebar.classList.contains("is-open")) return;
+    sidebar.classList.remove("is-open");
+    sidebar.style.top = "";
+    mobileToggle.setAttribute("aria-expanded", "false");
+    if (restoreFocus) mobileToggle.focus();
   }
 
-  function setHideCompleted(nextVal) {
-    hideCompleted = Boolean(nextVal);
-    hideDoneBtns.forEach(function (btn) {
-      btn.setAttribute("aria-pressed", String(hideCompleted));
-    });
-    document.body.classList.toggle("hide-completed", hideCompleted);
-  }
-
-  if (clearBrokerBtn) {
-    clearBrokerBtn.addEventListener("click", function () {
-      if (brokerSearch) brokerSearch.value = "";
-      if (hideCompleted) {
-        setHideCompleted(false);
+  if (mobileToggle && sidebar) {
+    mobileToggle.addEventListener("click", function () {
+      var open = !sidebar.classList.contains("is-open");
+      if (open && mobileBar) {
+        sidebar.style.top = mobileBar.offsetHeight + "px";
+      } else {
+        sidebar.style.top = "";
       }
-      applyBrokerFilter(true);
+      sidebar.classList.toggle("is-open", open);
+      mobileToggle.setAttribute("aria-expanded", String(open));
+    });
+    sidebar.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        closeMobileMenu(false);
+      });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeMobileMenu(true);
+    });
+    var desktopMq = window.matchMedia("(min-width: 961px)");
+    var onDesktop = function (e) {
+      if (e.matches) closeMobileMenu(false);
+    };
+    if (desktopMq.addEventListener) desktopMq.addEventListener("change", onDesktop);
+  }
+
+  // Filters & utility actions
+  if (highImpactBtn) {
+    highImpactBtn.addEventListener("click", function () {
+      highImpactOnly = !highImpactOnly;
+      highImpactBtn.setAttribute("aria-pressed", String(highImpactOnly));
+      syncUI();
+      announce(highImpactOnly ? "Showing high-impact items only." : "Showing all items.");
     });
   }
 
-  // Global hide completed toggle
-  hideDoneBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      setHideCompleted(!hideCompleted);
-      applyBrokerFilter(false);
+  if (hideDoneBtn) {
+    hideDoneBtn.addEventListener("click", function () {
+      hideCompleted = !hideCompleted;
+      hideDoneBtn.setAttribute("aria-pressed", String(hideCompleted));
+      syncUI();
       announce(hideCompleted ? "Checked items hidden." : "Showing all items.");
     });
-  });
+  }
 
-  // Print buttons
-  printBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      if (mobileDrawer && !mobileDrawer.hidden) closeMobileDrawer();
+  if (exportBtn) {
+    exportBtn.addEventListener("click", function () {
+      closeMobileMenu(false);
+      var completed = {};
+      Object.keys(state).sort().forEach(function (k) {
+        if (state[k]) completed[k] = state[k];
+      });
+      var payload = JSON.stringify({ version: 2, exportedAt: new Date().toISOString(), completed: completed }, null, 2);
+      downloadFile("optout-guide-" + todayIso() + ".json", payload, "application/json");
+      announce("Exported progress JSON.");
+    });
+  }
+
+  if (reminderBtn) {
+    reminderBtn.addEventListener("click", function () {
+      closeMobileMenu(false);
+      var start = new Date();
+      start.setFullYear(start.getFullYear() + 1);
+      var end = new Date(start.getTime() + 86400000);
+      var fmt = function (d) {
+        return d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+      };
+      var stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+      var ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//cwmoriarty//optout-guide//EN",
+        "BEGIN:VEVENT",
+        "UID:optout-recheck-" + fmt(start) + "@cwmoriarty.com",
+        "DTSTAMP:" + stamp,
+        "DTSTART;VALUE=DATE:" + fmt(start),
+        "DTEND;VALUE=DATE:" + fmt(end),
+        "SUMMARY:Re-check data broker opt-outs",
+        "DESCRIPTION:Review and renew data broker opt-outs: https://cwmoriarty.com/optout-guide",
+        "URL:https://cwmoriarty.com/optout-guide",
+        "BEGIN:VALARM",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:Re-check data broker opt-outs",
+        "TRIGGER:-PT0M",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR",
+        ""
+      ].join("\r\n");
+      downloadFile("optout-recheck-reminder.ics", ics, "text/calendar;charset=utf-8");
+      announce("Downloaded annual calendar reminder.");
+    });
+  }
+
+  if (printBtn) {
+    printBtn.addEventListener("click", function () {
+      closeMobileMenu(false);
       window.print();
     });
-  });
-
-  // Keyboard shortcut `/` to focus broker search
-  document.addEventListener("keydown", function (e) {
-    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
-    var active = document.activeElement;
-    if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.isContentEditable)) {
-      return;
-    }
-    if ((resetDialog && resetDialog.open) || (backupDialog && backupDialog.open)) return;
-    if (brokerSearch) {
-      e.preventDefault();
-      brokerSearch.focus();
-      brokerSearch.select();
-    }
-  });
+  }
 
   // Light-dismiss fallback for browsers without native closedby (Safari)
   if (!("closedBy" in HTMLDialogElement.prototype)) {
@@ -354,193 +336,45 @@
     };
     document.querySelectorAll('dialog[closedby="any"]').forEach(function (dialog) {
       var pressedOutside = false;
-      dialog.addEventListener("pointerdown", function (e) {
-        pressedOutside = isOutside(e, dialog);
-      });
-      dialog.addEventListener("pointerup", function (e) {
-        if (pressedOutside && isOutside(e, dialog)) dialog.close();
-      });
+      dialog.addEventListener("pointerdown", function (e) { pressedOutside = isOutside(e, dialog); });
+      dialog.addEventListener("pointerup", function (e) { if (pressedOutside && isOutside(e, dialog)) dialog.close(); });
     });
   }
 
-  // Reset confirmation dialog
-  document.querySelectorAll("[data-open-reset]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      if (mobileDrawer && !mobileDrawer.hidden) closeMobileDrawer();
-      if (resetDialog && typeof resetDialog.showModal === "function") {
-        resetDialog.showModal();
-      }
+  if (resetBtn && resetDialog) {
+    resetBtn.addEventListener("click", function () {
+      closeMobileMenu(false);
+      if (typeof resetDialog.showModal === "function") resetDialog.showModal();
     });
-  });
-
-  if (resetDialog) {
     resetDialog.addEventListener("close", function () {
       var choice = resetDialog.returnValue;
       resetDialog.returnValue = "";
       if (choice === "confirm") {
         state = {};
-        dimmedFundamentals = {};
         if (canStore) {
-          try {
-            localStorage.removeItem(STORAGE_KEY);
-            Object.keys(localStorage).forEach(function (k) {
-              if (k.indexOf(LEGACY_PREFIX) === 0) localStorage.removeItem(k);
-            });
-          } catch (e) {}
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
         }
-        document.querySelectorAll("[data-opened-tag]").forEach(function (t) {
-          t.hidden = true;
-        });
+        document.querySelectorAll(".opened-tag, .recheck-tag").forEach(function (el) { el.remove(); });
         syncUI();
         announce("Checks reset.");
       }
     });
   }
 
-  // Backup / Restore dialog
-  function setBackupMessage(msg, isError) {
-    if (!backupStatus) return;
-    backupStatus.textContent = msg;
-    backupStatus.classList.toggle("is-error", Boolean(isError));
-  }
-
-  function buildExportJSON() {
-    var ids = Object.keys(state).filter(function (k) {
-      return state[k];
-    }).sort();
-    var fIds = Object.keys(dimmedFundamentals).filter(function (k) {
-      return dimmedFundamentals[k];
-    }).sort();
-    var data = { version: 2, completed: ids };
-    if (fIds.length > 0) data.fundamentals = fIds;
-    return JSON.stringify(data, null, 2);
-  }
-
-  document.querySelectorAll("[data-open-backup]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      if (mobileDrawer && !mobileDrawer.hidden) closeMobileDrawer();
-      if (backupTextarea) backupTextarea.value = buildExportJSON();
-      setBackupMessage("", false);
-      if (backupDialog && typeof backupDialog.showModal === "function") {
-        backupDialog.showModal();
-      }
-    });
-  });
-
-  if (backupDialog) {
-    backupDialog.addEventListener("close", function () {
-      backupDialog.returnValue = "";
-    });
-  }
-
-  if (copyBackupBtn) {
-    copyBackupBtn.addEventListener("click", function () {
-      if (!backupTextarea) return;
-      var text = backupTextarea.value;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          setBackupMessage("Copied JSON to clipboard.", false);
-        }, function () {
-          backupTextarea.select();
-          setBackupMessage("Select and copy the JSON above.", false);
-        });
-      } else {
-        backupTextarea.select();
-        setBackupMessage("Select and copy the JSON above.", false);
-      }
-    });
-  }
-
-  if (downloadBackupBtn) {
-    downloadBackupBtn.addEventListener("click", function () {
-      var blob = new Blob([buildExportJSON()], { type: "application/json" });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement("a");
-      a.href = url;
-      a.download = "optout-guide-progress.json";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      setBackupMessage("Downloaded optout-guide-progress.json.", false);
-    });
-  }
-
-  if (restoreBackupBtn) {
-    restoreBackupBtn.addEventListener("click", function () {
-      if (!backupTextarea) return;
-      try {
-        var parsed = JSON.parse(backupTextarea.value);
-        var validIds = Object.create(null);
-        boxes.forEach(function (b) {
-          validIds[b.dataset.itemId] = true;
-        });
-
-        var restored = {};
-        var count = 0;
-        if (parsed && Array.isArray(parsed.completed)) {
-          parsed.completed.forEach(function (id) {
-            if (typeof id === "string" && validIds[id]) {
-              restored[id] = true;
-              count += 1;
-            }
-          });
-        } else if (parsed && parsed.done && typeof parsed.done === "object") {
-          Object.keys(parsed.done).forEach(function (id) {
-            if (parsed.done[id] && validIds[id]) {
-              restored[id] = true;
-              count += 1;
-            }
-          });
-        } else {
-          throw new Error("Invalid format");
-        }
-
-        state = restored;
-        var nextFundamentals = {};
-        var validFundIds = Object.create(null);
-        fundamentalCards.forEach(function (c) {
-          validFundIds[c.dataset.fundamentalId] = true;
-        });
-        serviceToggleBtns.forEach(function (b) {
-          validFundIds[b.dataset.toggleCard] = true;
-        });
-        if (parsed && Array.isArray(parsed.fundamentals)) {
-          parsed.fundamentals.forEach(function (id) {
-            if (typeof id === "string" && validFundIds[id]) nextFundamentals[id] = true;
-          });
-        } else if (parsed && parsed.fundamentals && typeof parsed.fundamentals === "object") {
-          Object.keys(parsed.fundamentals).forEach(function (id) {
-            if (parsed.fundamentals[id] && validFundIds[id]) nextFundamentals[id] = true;
-          });
-        }
-        dimmedFundamentals = nextFundamentals;
-        saveState(state);
-        syncUI();
-        setBackupMessage("Restored " + count + " completed step" + (count === 1 ? "" : "s") + ".", false);
-      } catch (e) {
-        setBackupMessage("Could not parse backup JSON. Paste a valid exported backup.", true);
-      }
-    });
-  }
-
-  // Theme switcher (Dark default, plus Light and Auto/System)
+  // Theme switcher synced through <meta name="color-scheme">
   var themeButtons = Array.prototype.slice.call(document.querySelectorAll(".theme-btn[data-theme-value]"));
   var metaColorScheme = document.querySelector('meta[name="color-scheme"]');
+
   function applyTheme(mode, shouldPersist) {
-    if (mode === "light" || mode === "dark") {
-      document.documentElement.dataset.theme = mode;
-      if (metaColorScheme) metaColorScheme.content = mode;
-    } else {
-      delete document.documentElement.dataset.theme;
-      if (metaColorScheme) metaColorScheme.content = "light dark";
-      mode = "system";
+    var resolved = mode === "light" || mode === "dark" ? mode : "system";
+    if (metaColorScheme) {
+      metaColorScheme.content = resolved === "system" ? "light dark" : resolved;
     }
     if (shouldPersist && canStore) {
-      try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
+      try { localStorage.setItem(THEME_KEY, resolved); } catch (e) {}
     }
     themeButtons.forEach(function (btn) {
-      btn.setAttribute("aria-pressed", String(btn.dataset.themeValue === mode));
+      btn.setAttribute("aria-pressed", String(btn.dataset.themeValue === resolved));
     });
   }
 
@@ -550,152 +384,56 @@
     });
   });
 
-  var savedTheme = null;
-  if (canStore) {
-    try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
-  }
-  var initialTheme = (savedTheme === "light" || savedTheme === "dark" || savedTheme === "system") ? savedTheme : "dark";
-  applyTheme(initialTheme, false);
+  var savedTheme = canStore ? (function () { try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } })() : null;
+  applyTheme(savedTheme === "light" || savedTheme === "dark" || savedTheme === "system" ? savedTheme : "dark", false);
 
-  // Sync theme and checklist progress across open tabs
   window.addEventListener("storage", function (e) {
     if (e.key === THEME_KEY) {
-      var nextTheme = (e.newValue === "light" || e.newValue === "dark" || e.newValue === "system") ? e.newValue : "dark";
-      applyTheme(nextTheme, false);
+      var next = e.newValue === "light" || e.newValue === "dark" || e.newValue === "system" ? e.newValue : "dark";
+      applyTheme(next, false);
     } else if (e.key === STORAGE_KEY) {
       state = loadState();
       syncUI();
     }
   });
 
-  // Mobile nav drawer
-  function closeMobileDrawer(restoreFocus) {
-    if (!mobileDrawer || !mobileToggle) return;
-    mobileDrawer.hidden = true;
-    mobileToggle.setAttribute("aria-expanded", "false");
-    if (restoreFocus) mobileToggle.focus();
-  }
-
-  if (mobileToggle && mobileDrawer) {
-    mobileToggle.addEventListener("click", function () {
-      var open = mobileDrawer.hidden;
-      mobileDrawer.hidden = !open;
-      mobileToggle.setAttribute("aria-expanded", String(open));
-    });
-    mobileDrawer.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () { closeMobileDrawer(false); });
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !mobileDrawer.hidden) {
-        closeMobileDrawer(true);
-      }
-    });
-  }
-
-  // Active sidebar section indicator via rAF-throttled scroll-spy
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-row[data-nav-target]"));
+  // Scrollspy: native CSS scroll-target-group + IntersectionObserver fallback
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".side-nav .nav-row[data-nav-target]"));
   if (navLinks.length > 0) {
-    var sections = navLinks.map(function (l) {
-      return document.getElementById(l.dataset.navTarget);
-    }).filter(Boolean);
-    var spyRaf = null;
-    var lockedNavId = null;
-    var lockSettledY = null;
-    var lockSettleTimer = null;
-
-    function setActiveNav(activeId) {
-      navLinks.forEach(function (link) {
-        var match = link.dataset.navTarget === activeId;
-        link.classList.toggle("is-active", match);
-        if (match) {
-          link.setAttribute("aria-current", "location");
-        } else {
-          link.removeAttribute("aria-current");
-        }
-      });
-    }
-
-    function updateActiveSection() {
-      spyRaf = null;
-      if (sections.length === 0) return;
-      if (lockedNavId) {
-        if (lockSettledY !== null && Math.abs(window.scrollY - lockSettledY) > 24) {
-          lockedNavId = null;
-          lockSettledY = null;
-        } else {
-          setActiveNav(lockedNavId);
-          return;
-        }
-      }
-      var activeId = sections[0].id;
-      var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      if (atBottom) {
-        activeId = sections[sections.length - 1].id;
-      } else {
-        var threshold = 140;
-        for (var i = 0; i < sections.length; i++) {
-          if (sections[i].getBoundingClientRect().top <= threshold) {
-            activeId = sections[i].id;
+    if (typeof CSS !== "undefined" && CSS.supports && CSS.supports("scroll-target-group: auto")) {
+      var syncAriaCurrent = function () {
+        var current = document.querySelector(".side-nav .nav-row:target-current");
+        navLinks.forEach(function (link) {
+          if (link === current) {
+            link.setAttribute("aria-current", "location");
           } else {
-            break;
+            link.removeAttribute("aria-current");
           }
-        }
-      }
-      setActiveNav(activeId);
+        });
+      };
+      syncAriaCurrent();
+      document.addEventListener("scrollend", syncAriaCurrent);
+      window.addEventListener("hashchange", syncAriaCurrent);
+    } else if ("IntersectionObserver" in window) {
+      var sections = navLinks.map(function (l) { return document.getElementById(l.dataset.navTarget); }).filter(Boolean);
+      var setActive = function (id) {
+        navLinks.forEach(function (link) {
+          var match = link.dataset.navTarget === id;
+          link.classList.toggle("is-active", match);
+          if (match) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      };
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      }, { rootMargin: "-15% 0px -75% 0px", threshold: 0 });
+      sections.forEach(function (sec) { observer.observe(sec); });
+      if (sections[0]) setActive(sections[0].id);
     }
-
-    function scheduleSpy() {
-      if (!spyRaf) spyRaf = requestAnimationFrame(updateActiveSection);
-    }
-
-    function unlockNav() {
-      if (lockedNavId) {
-        lockedNavId = null;
-        lockSettledY = null;
-        if (lockSettleTimer) clearTimeout(lockSettleTimer);
-        scheduleSpy();
-      }
-    }
-
-    function lockNav(id) {
-      lockedNavId = id;
-      lockSettledY = null;
-      if (lockSettleTimer) clearTimeout(lockSettleTimer);
-      setActiveNav(id);
-      lockSettleTimer = setTimeout(function () {
-        if (lockedNavId === id) {
-          lockSettledY = window.scrollY;
-        }
-      }, 900);
-    }
-
-    navLinks.forEach(function (link) {
-      link.addEventListener("click", function () {
-        lockNav(link.dataset.navTarget);
-      });
-    });
-
-    window.addEventListener("wheel", unlockNav, { passive: true });
-    window.addEventListener("touchstart", unlockNav, { passive: true });
-    window.addEventListener("keydown", function (e) {
-      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].indexOf(e.key) !== -1) {
-        unlockNav();
-      }
-    });
-    window.addEventListener("scroll", scheduleSpy, { passive: true });
-    window.addEventListener("resize", scheduleSpy, { passive: true });
-    window.addEventListener("hashchange", function () {
-      var hashId = window.location.hash ? window.location.hash.slice(1) : "";
-      if (hashId && document.getElementById(hashId)) {
-        lockNav(hashId);
-      } else {
-        unlockNav();
-      }
-    });
-    updateActiveSection();
   }
 
-  // Initialize state and render
   state = loadState();
   syncUI();
 })();
