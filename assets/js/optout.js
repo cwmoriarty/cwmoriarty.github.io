@@ -11,11 +11,14 @@
   var highImpactBtn = document.querySelector("[data-toggle-high-impact]");
   var hideDoneBtn = document.querySelector("[data-toggle-hide-done]");
   var exportBtn = document.querySelector("[data-export-btn]");
+  var importBtn = document.querySelector("[data-import-btn]");
+  var importFile = document.getElementById("import-file");
   var reminderBtn = document.querySelector("[data-reminder-btn]");
   var printBtn = document.querySelector("[data-print-btn]");
   var resetBtn = document.querySelector("[data-open-reset]");
   var resetDialog = document.getElementById("reset-dialog");
   var liveStatus = document.getElementById("live-status");
+  var toastEl = document.getElementById("toast");
 
   var mobileBar = document.querySelector(".mobile-bar");
   var mobileToggle = document.getElementById("mobile-nav-toggle");
@@ -25,6 +28,7 @@
   var hideCompleted = false;
   var highImpactOnly = false;
   var announceTimer = null;
+  var toastTimer = null;
 
   var canStore = (function () {
     try {
@@ -59,6 +63,20 @@
         liveStatus.textContent = msg;
       });
     }, 140);
+  }
+
+  function showToast(msg, isError) {
+    if (!toastEl) {
+      announce(msg);
+      return;
+    }
+    if (toastTimer) clearTimeout(toastTimer);
+    toastEl.textContent = msg;
+    toastEl.classList.toggle("is-error", Boolean(isError));
+    toastEl.hidden = false;
+    toastTimer = setTimeout(function () {
+      toastEl.hidden = true;
+    }, 2800);
   }
 
   function loadState() {
@@ -151,6 +169,7 @@
       group.hidden = Boolean(list && list.hidden);
     });
     document.body.classList.toggle("high-impact-only", highImpactOnly);
+    document.body.classList.toggle("hide-completed", hideCompleted);
 
     var pctRaw = total > 0 ? (doneTotal / total) * 100 : 0;
     var pct = Math.round(pctRaw);
@@ -276,12 +295,61 @@
     exportBtn.addEventListener("click", function () {
       closeMobileMenu(false);
       var completed = {};
+      var count = 0;
       Object.keys(state).sort().forEach(function (k) {
-        if (state[k]) completed[k] = state[k];
+        if (state[k]) {
+          completed[k] = state[k];
+          count += 1;
+        }
       });
       var payload = JSON.stringify({ version: 2, exportedAt: new Date().toISOString(), completed: completed }, null, 2);
       downloadFile("optout-guide-" + todayIso() + ".json", payload, "application/json");
-      announce("Exported progress JSON.");
+      showToast("Exported " + count + " check" + (count === 1 ? "" : "s") + ".");
+    });
+  }
+
+  if (importBtn && importFile) {
+    importBtn.addEventListener("click", function () {
+      closeMobileMenu(false);
+      importFile.click();
+    });
+    importFile.addEventListener("change", function () {
+      var file = importFile.files && importFile.files[0];
+      importFile.value = "";
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var parsed = JSON.parse(String(reader.result || ""));
+          var validIds = Object.create(null);
+          boxes.forEach(function (b) { validIds[b.dataset.itemId] = true; });
+          var next = {};
+          var count = 0;
+          if (parsed && Array.isArray(parsed.completed)) {
+            parsed.completed.forEach(function (id) {
+              if (typeof id === "string" && validIds[id]) { next[id] = true; count += 1; }
+            });
+          } else {
+            var map = (parsed && parsed.completed && typeof parsed.completed === "object")
+              ? parsed.completed
+              : (parsed && parsed.done && typeof parsed.done === "object" ? parsed.done : null);
+            if (!map) throw new Error("Invalid format");
+            Object.keys(map).forEach(function (id) {
+              var v = map[id];
+              if (!validIds[id] || !v) return;
+              next[id] = (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v)) ? v : true;
+              count += 1;
+            });
+          }
+          state = next;
+          saveState(state);
+          syncUI();
+          showToast("Imported " + count + " check" + (count === 1 ? "" : "s") + ".");
+        } catch (e) {
+          showToast("Could not read backup JSON.", true);
+        }
+      };
+      reader.readAsText(file);
     });
   }
 
@@ -317,7 +385,7 @@
         ""
       ].join("\r\n");
       downloadFile("optout-recheck-reminder.ics", ics, "text/calendar;charset=utf-8");
-      announce("Downloaded annual calendar reminder.");
+      showToast("Downloaded annual reminder (.ics).");
     });
   }
 
@@ -356,7 +424,7 @@
         }
         document.querySelectorAll(".opened-tag, .recheck-tag").forEach(function (el) { el.remove(); });
         syncUI();
-        announce("Checks reset.");
+        showToast("Checks reset.");
       }
     });
   }

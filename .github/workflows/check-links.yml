@@ -10,6 +10,9 @@ on:
     paths:
       - "_data/optout.yml"
       - "_layouts/optout.html"
+      - "assets/css/theme.css"
+      - "assets/css/optout.css"
+      - "assets/js/optout.js"
       - "optout-guide.md"
       - ".github/scripts/check_links.py"
       - ".github/workflows/check-links.yml"
@@ -17,19 +20,55 @@ on:
     paths:
       - "_data/optout.yml"
       - "_layouts/optout.html"
+      - "assets/css/theme.css"
+      - "assets/css/optout.css"
+      - "assets/js/optout.js"
       - "optout-guide.md"
       - ".github/scripts/check_links.py"
       - ".github/workflows/check-links.yml"
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
-  check-links:
+  validate-and-check-links:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Validate YAML data, Liquid tags, SVG symbols, and JS syntax
+        run: |
+          node --check assets/js/optout.js
+          ruby -ryaml -e '
+            d = YAML.load_file("_data/optout.yml")
+            ids = []
+            %w[phase1 phase2 phase5].each do |p|
+              d[p]["items"].each do |it|
+                raise "Missing id in #{p}" if it["id"].to_s.empty?
+                ids << it["id"]
+              end
+            end
+            d["phase4"]["brokers"].each do |b|
+              raise "Missing id in phase4" if b["id"].to_s.empty?
+              raise "Missing method on #{b["id"]}" if b["method"].to_s.empty?
+              ids << b["id"]
+            end
+            dups = ids.group_by(&:itself).select { |_, v| v.size > 1 }.keys
+            raise "Duplicate item IDs: #{dups}" unless dups.empty?
+
+            html = File.read("_layouts/optout.html")
+            %w[if for unless].each do |tag|
+              o = html.scan(/\{%\s*#{tag}\b/).size
+              c = html.scan(/\{%\s*end#{tag}\b/).size
+              raise "Unbalanced Liquid #{tag}: #{o} vs #{c}" if o != c
+            end
+            syms = html.scan(/<symbol\s+id="([^"]+)"/).flatten
+            uses = html.scan(/<use\s+href="#([^"]+)"/).flatten.uniq
+            raise "Undefined SVG symbol: #{uses - syms}" unless (uses - syms).empty?
+            puts "Validated #{ids.size} unique checklist items and #{syms.size} SVG symbols."
+          '
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -37,4 +76,23 @@ jobs:
           python-version: "3.12"
 
       - name: Run link checker
-        run: python3 .github/scripts/check_links.py
+        id: linkcheck
+        continue-on-error: true
+        run: python3 .github/scripts/check_links.py --report-file link-report.md
+
+      - name: Open or update GitHub issue on scheduled broken links
+        if: steps.linkcheck.outcome == 'failure' && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TITLE="Broken links detected in optout-guide"
+          EXISTING=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body-file link-report.md
+          else
+            gh issue create --title "$TITLE" --body-file link-report.md
+          fi
+
+      - name: Fail job if broken links were found
+        if: steps.linkcheck.outcome == 'failure'
+        run: exit 1

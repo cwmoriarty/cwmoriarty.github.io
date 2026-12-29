@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check external links in _data/optout.yml and optout-guide.md."""
 
+import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import os
 import re
@@ -131,12 +132,8 @@ def extract_urls(files: list[Path]) -> list[str]:
     return urls
 
 
-def write_step_summary(results: list[dict]) -> None:
-    """Append a markdown summary when running inside GitHub Actions."""
-    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
-    if not summary_path:
-        return
-
+def build_markdown_report(results: list[dict]) -> str:
+    """Render a concise markdown summary of link check results."""
     broken = [r for r in results if r["status"] == "BROKEN"]
     redirects = [r for r in results if r["status"] == "REDIRECT"]
     blocked = [r for r in results if r["status"] == "BOT_BLOCKED"]
@@ -174,11 +171,14 @@ def write_step_summary(results: list[dict]) -> None:
             lines.append(f"- `{item['url']}` — {item['detail']}")
         lines.append("\n</details>\n")
 
-    with open(summary_path, "a", encoding="utf-8") as fh:
-        fh.write("\n".join(lines) + "\n")
+    return "\n".join(lines) + "\n"
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Validate optout-guide external links.")
+    parser.add_argument("--report-file", help="Optional path to write markdown report.")
+    args = parser.parse_args()
+
     urls = extract_urls(SOURCE_FILES)
     print(f"Checking {len(urls)} unique external URLs...")
 
@@ -192,7 +192,13 @@ def main() -> int:
     for r in results:
         print(f"[{r['status']}] {r['url']} -> {r['detail']}")
 
-    write_step_summary(results)
+    report = build_markdown_report(results)
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary_path:
+        with open(summary_path, "a", encoding="utf-8") as fh:
+            fh.write(report)
+    if args.report_file:
+        Path(args.report_file).write_text(report, encoding="utf-8")
 
     broken = [r for r in results if r["status"] == "BROKEN"]
     if broken:

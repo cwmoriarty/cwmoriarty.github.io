@@ -7,8 +7,15 @@
   --dur-fast: 140ms;
   --dur-med: 200ms;
   --icon-check: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'></polyline></svg>");
-  --libleft-fade-solid: light-dark(rgba(230, 230, 233, 0.96), rgba(15, 15, 16, 0.96));
-  --libleft-fade-mid: light-dark(rgba(230, 230, 233, 0.72), rgba(15, 15, 16, 0.72));
+  --libleft-fade-solid: rgba(15, 15, 16, 0.96);
+  --libleft-fade-mid: rgba(15, 15, 16, 0.72);
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --libleft-fade-solid: light-dark(rgba(230, 230, 233, 0.96), rgba(15, 15, 16, 0.96));
+    --libleft-fade-mid: light-dark(rgba(230, 230, 233, 0.72), rgba(15, 15, 16, 0.72));
+  }
 }
 
 *,
@@ -288,6 +295,17 @@ body {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
+}
+
+.btn-reset {
+  grid-column: 1 / -1;
+  color: var(--text-muted);
+}
+
+.btn-reset:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+  background-color: transparent;
 }
 
 /* Mobile Bar */
@@ -605,8 +623,17 @@ h1 {
   scroll-margin-top: 24px;
 }
 
+.deferred-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 640px;
+}
+
 .guide-section:focus:not(:focus-visible) {
   outline: none;
+}
+
+body.hide-completed .section-meta .is-complete::after {
+  content: " · Done";
 }
 
 .section-head {
@@ -755,23 +782,29 @@ h2 {
   display: none;
 }
 
-.check-row.is-done {
+.check-row.is-done,
+.no-js .check-row:has(.chk:checked) {
   background-color: var(--surface-dim);
 }
 
-.check-row.is-done:hover {
+.check-row.is-done:hover,
+.no-js .check-row:has(.chk:checked):hover {
   background-color: var(--card);
 }
 
 .check-row.is-done .item-link,
-.check-row.is-done .item-title-plain {
+.check-row.is-done .item-title-plain,
+.no-js .check-row:has(.chk:checked) .item-link,
+.no-js .check-row:has(.chk:checked) .item-title-plain {
   color: var(--text-dim);
   text-decoration: line-through;
   text-decoration-thickness: 1.5px;
 }
 
 .check-row.is-done .item-link .ext-icon,
-.check-row.is-done .row-note {
+.check-row.is-done .row-note,
+.no-js .check-row:has(.chk:checked) .item-link .ext-icon,
+.no-js .check-row:has(.chk:checked) .row-note {
   color: var(--text-dim-body);
 }
 
@@ -1248,6 +1281,41 @@ dialog.modal::backdrop {
   flex-wrap: wrap;
 }
 
+/* Status Toast & No-JS Fallback */
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  max-inline-size: min(320px, calc(100vw - 32px));
+  padding: 10px 14px;
+  background-color: var(--card);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  box-shadow: var(--shadow-lg);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.toast.is-error {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.toast[hidden] {
+  display: none;
+}
+
+.no-js .theme-group,
+.no-js .sidebar-footer,
+.no-js .posture-card,
+.no-js #mobile-nav-toggle,
+.no-js .mobile-count,
+.no-js .mobile-progress-track {
+  display: none;
+}
+
 /* Forced Colors Mode */
 @media (forced-colors: active) {
   .chk {
@@ -1276,8 +1344,14 @@ dialog.modal::backdrop {
 /* Responsive Breakpoints */
 @media (max-width: 960px) {
   :root {
-    --libleft-fade-solid: light-dark(rgba(242, 242, 244, 0.96), rgba(20, 20, 21, 0.96));
-    --libleft-fade-mid: light-dark(rgba(242, 242, 244, 0.72), rgba(20, 20, 21, 0.72));
+    --libleft-fade-solid: rgba(20, 20, 21, 0.96);
+    --libleft-fade-mid: rgba(20, 20, 21, 0.72);
+  }
+  @supports (color: light-dark(white, black)) {
+    :root {
+      --libleft-fade-solid: light-dark(rgba(242, 242, 244, 0.96), rgba(20, 20, 21, 0.96));
+      --libleft-fade-mid: light-dark(rgba(242, 242, 244, 0.72), rgba(20, 20, 21, 0.72));
+    }
   }
   .app-shell {
     grid-template-columns: 1fr;
@@ -1301,6 +1375,12 @@ dialog.modal::backdrop {
   }
   .sidebar.is-open {
     display: flex;
+  }
+  .no-js .sidebar {
+    display: flex;
+    position: static;
+    max-block-size: none;
+    box-shadow: none;
   }
   .sidebar-top {
     display: none;
@@ -1367,8 +1447,13 @@ dialog.modal::backdrop {
   .theme-group,
   .opened-tag,
   .recheck-tag,
+  .toast,
   dialog {
     display: none !important;
+  }
+  .deferred-section {
+    content-visibility: visible !important;
+    contain-intrinsic-size: none !important;
   }
   .app-shell {
     display: block;
@@ -1390,6 +1475,29 @@ dialog.modal::backdrop {
   }
   .check-row + .check-row {
     border-top: 1px solid #d4d4d8;
+  }
+  .check-row,
+  .info-card,
+  .note,
+  .tool-group {
+    break-inside: avoid;
+  }
+  h2,
+  h3,
+  .section-head {
+    break-after: avoid;
+  }
+  .chk {
+    border-color: #000000 !important;
+    background-color: #ffffff !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .chk:checked {
+    background-color: #ffffff !important;
+  }
+  .chk:checked::before {
+    background-color: #000000 !important;
   }
   a {
     color: #000000 !important;

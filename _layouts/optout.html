@@ -2,7 +2,7 @@
 {% assign total_items = data.phase1.items.size | plus: data.phase2.items.size | plus: data.phase4.brokers.size | plus: data.phase5.items.size %}
 {% assign top_brokers = data.phase4.brokers | where: "high_impact", true %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,6 +10,7 @@
   <meta name="color-scheme" content="dark">
   <script>
     (function () {
+      document.documentElement.classList.remove("no-js");
       try {
         var t = localStorage.getItem("optout_theme_v1");
         var m = document.querySelector('meta[name="color-scheme"]');
@@ -24,9 +25,33 @@
   <meta property="og:description" content="{{ data.meta.description | escape }}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://cwmoriarty.com/optout-guide">
+  <meta property="og:image" content="https://cwmoriarty.com/assets/img/optout-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Guide to Opting Out — step-by-step checklist for credit freezes, junk mail, data brokers, and tracking">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ data.meta.title }} — cwmoriarty">
+  <meta name="twitter:description" content="{{ data.meta.description | escape }}">
+  <meta name="twitter:image" content="https://cwmoriarty.com/assets/img/optout-og.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232d6a4f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cline x1='8' y1='11' x2='16' y2='11'/%3E%3Cline x1='9' y1='15' x2='15' y2='15'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/assets/css/theme.css?v={{ site.github.build_revision | default: '20261227' }}">
-  <link rel="stylesheet" href="/assets/css/optout.css?v={{ site.github.build_revision | default: '20261227' }}">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/theme.css?v={{ site.github.build_revision | default: '20261228' }}">
+  <link rel="stylesheet" href="/assets/css/optout.css?v={{ site.github.build_revision | default: '20261228' }}">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "{{ data.meta.title | escape }}",
+      "description": "{{ data.meta.description | escape }}",
+      "url": "https://cwmoriarty.com/optout-guide",
+      "dateModified": "{{ site.time | date_to_xmlschema }}",
+      "author": {
+        "@type": "Person",
+        "name": "Christopher W. Moriarty",
+        "url": "https://cwmoriarty.com"
+      }
+    }
+  </script>
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true" focusable="false">
@@ -155,10 +180,12 @@
           <button type="button" class="btn btn-secondary btn-xs" data-toggle-high-impact aria-pressed="false">High impact</button>
           <button type="button" class="btn btn-secondary btn-xs" data-toggle-hide-done aria-pressed="false">Hide checked</button>
           <button type="button" class="btn btn-secondary btn-xs" data-export-btn>Export</button>
+          <button type="button" class="btn btn-secondary btn-xs" data-import-btn>Import</button>
           <button type="button" class="btn btn-secondary btn-xs" data-reminder-btn>Reminder</button>
           <button type="button" class="btn btn-secondary btn-xs" data-print-btn>Print</button>
-          <button type="button" class="btn btn-secondary btn-xs" data-open-reset>Reset checks</button>
+          <button type="button" class="btn btn-ghost btn-xs btn-reset" data-open-reset>Reset checks</button>
         </div>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
       </div>
     </aside>
 
@@ -271,7 +298,7 @@
         </div>
       </section>
 
-      <section id="{{ data.phase2.id }}" class="guide-section" tabindex="-1">
+      <section id="{{ data.phase2.id }}" class="guide-section deferred-section" tabindex="-1">
         <div class="section-head">
           <span class="section-num tabular">{{ data.phase2.num }}</span>
           <div class="section-head-text">
@@ -310,7 +337,7 @@
         </aside>
       </section>
 
-      <section id="{{ data.phase3.id }}" class="guide-section" tabindex="-1">
+      <section id="{{ data.phase3.id }}" class="guide-section deferred-section" tabindex="-1">
         <div class="section-head">
           <span class="section-num tabular">{{ data.phase3.num }}</span>
           <div class="section-head-text">
@@ -335,7 +362,7 @@
         </ol>
       </section>
 
-      <section id="{{ data.phase4.id }}" class="guide-section" tabindex="-1">
+      <section id="{{ data.phase4.id }}" class="guide-section deferred-section" tabindex="-1">
         <div class="section-head">
           <span class="section-num tabular">{{ data.phase4.num }}</span>
           <div class="section-head-text">
@@ -388,7 +415,7 @@
         </div>
       </section>
 
-      <section id="{{ data.phase5.id }}" class="guide-section" tabindex="-1">
+      <section id="{{ data.phase5.id }}" class="guide-section deferred-section" tabindex="-1">
         <div class="section-head">
           <span class="section-num tabular">{{ data.phase5.num }}</span>
           <div class="section-head-text">
@@ -443,7 +470,7 @@
         </aside>
       </section>
 
-      <section id="{{ data.phase6.id }}" class="guide-section" tabindex="-1">
+      <section id="{{ data.phase6.id }}" class="guide-section deferred-section" tabindex="-1">
         <div class="section-head">
           <span class="section-num tabular">{{ data.phase6.num }}</span>
           <div class="section-head-text">
@@ -477,7 +504,7 @@
         </div>
       </section>
 
-      <section id="{{ data.privacy_by_state.id }}" class="guide-section" tabindex="-1">
+      <section id="{{ data.privacy_by_state.id }}" class="guide-section deferred-section" tabindex="-1">
         <div class="section-head">
           <span class="section-num tabular">US</span>
           <h2>{{ data.privacy_by_state.title }}</h2>
@@ -489,9 +516,15 @@
           {% endfor %}
         </ul>
         <p class="section-intro">{{ data.privacy_by_state.other_rights_lead }} {{ data.privacy_by_state.footer_tip_before }}<strong>{{ data.privacy_by_state.footer_tip_bold }}</strong>{{ data.privacy_by_state.footer_tip_after }}</p>
+        <aside class="note">
+          <strong class="note-label">{{ data.privacy_by_state.international_label }}</strong>
+          <p>
+            {{ data.privacy_by_state.international_before }}<a class="inline-link" href="{{ data.privacy_by_state.international_link_url }}" target="_blank" rel="noopener noreferrer">{{ data.privacy_by_state.international_link_label }}</a>{{ data.privacy_by_state.international_after }}
+          </p>
+        </aside>
       </section>
 
-      <section id="references" class="guide-section" tabindex="-1">
+      <section id="references" class="guide-section deferred-section" tabindex="-1">
         <div class="section-head">
           <span class="section-num tabular">Ref</span>
           <h2>References</h2>
@@ -525,12 +558,13 @@
   </dialog>
 
   <div id="live-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <div class="libleft">
     <div class="libleft-brand">👨‍💻 <a href="https://cwmoriarty.com">cwmoriarty.com</a></div>
     <a class="libleft-updated" href="{{ site.github.repository_url | default: data.meta.repo_url }}/commit/{{ site.github.build_revision | default: 'main' }}" target="_blank" rel="noopener noreferrer"><span>Updated</span> <span class="tabular">{{ site.time | date: "%Y-%m-%d %H:%M" }}</span></a>
   </div>
 
-  <script src="/assets/js/optout.js?v={{ site.github.build_revision | default: '20261227' }}" defer></script>
+  <script src="/assets/js/optout.js?v={{ site.github.build_revision | default: '20261228' }}" defer></script>
 </body>
 </html>

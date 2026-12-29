@@ -1,7 +1,7 @@
 meta:
   title: "Guide to Opting Out"
   lead: "In this guide I outline the most impactful actions you can take toward privacy and reducing physical junk mail. We only get one life, and one planet. After a few weeks of getting zero junk mail or calls, and being at a significantly better posture for identity theft, these steps are worth it. Not a lot of this can be automated, unfortunately. Feel free to use a burner email address, and assume these parties are operating unethically."
-  description: "In this guide I outline the most impactful actions you can take toward privacy and reducing physical junk mail. We only get one life, and one planet."
+  description: "Step-by-step privacy checklist to freeze your credit, stop junk mail and spam calls, opt out of major data brokers, and reduce tracking. Free, local-only, no trackers."
   repo_url: "https://github.com/cwmoriarty/cwmoriarty.github.io"
   contact_email: "cwm - at - cwmoriarty.com"
 
@@ -48,7 +48,7 @@ phase1:
       note: "Stops pre-approved credit card and insurance offers from credit bureaus (5 years online, or permanent by mail)."
     - id: "p1-dmachoice"
       title: "DMAchoice"
-      meta: "$5 / 10 yr"
+      meta: "$8 / 10 yr"
       url: "https://www.dmachoice.org/"
       high_impact: true
       note: "Stops direct marketing mail from companies you have not bought from."
@@ -136,6 +136,11 @@ phase2:
       url: "https://consumer.risk.lexisnexis.com/freeze"
       high_impact: true
       note: "Restricts specialty risk, insurance, and identity verification files."
+    - id: "p2-irs-ip-pin"
+      title: "IRS Identity Protection PIN (IP PIN)"
+      url: "https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin"
+      high_impact: true
+      note: "Free 6-digit annual PIN that stops identity thieves from filing fraudulent federal tax returns with your SSN."
     - id: "p2-annualcreditreport"
       title: "AnnualCreditReport.com"
       url: "https://www.annualcreditreport.com/"
@@ -232,7 +237,7 @@ phase4:
       method: "Form"
     - id: "b-cotality"
       name: "Cotality (formerly CoreLogic)"
-      url: "https://www.cotality.com/"
+      url: "https://www.cotality.com/legal/online-privacy-portal"
       method: "Email"
     - id: "b-beenverified"
       name: "BeenVerified (BeenVerified, NeighborWho, Ownerly, PeopleSmart)"
@@ -272,7 +277,7 @@ phase4:
       method: "Email"
     - id: "b-radaris"
       name: "Radaris"
-      url: "https://radaris.com/control/privacy"
+      url: "https://radaris.com/control-privacy"
       method: "Email"
     - id: "b-truepeoplesearch"
       name: "TruePeopleSearch"
@@ -382,7 +387,10 @@ phase5:
       note: "Smart TVs use Automatic Content Recognition (ACR) to track what you watch, even over HDMI. Disable ACR / Viewing Information in TV privacy settings, or disconnect the TV from Wi-Fi."
     - id: "p5-cars"
       title: "Turn off connected car telemetry"
-      note: "Automakers sell driving telemetry (speed, braking, trips) to risk brokers like LexisNexis and Verisk. Opt out of data sharing in your automaker's app and privacy portal."
+      note: "Automakers sell driving telemetry (speed, braking, trips) to risk brokers like LexisNexis and Verisk. Opt out of data sharing in your automaker's app and privacy portal, and wipe stored data before selling or returning a car."
+      links:
+        - label: "Privacy4Cars"
+          url: "https://privacy4cars.com/"
     - id: "p5-breaches"
       title: "Monitor email breaches"
       note: "Sign up for free breach alerts to catch leaked credentials or records early."
@@ -413,9 +421,15 @@ phase6:
         - name: "uBlock Origin"
           url: "https://ublockorigin.com/"
           note: "Open-source ad and tracker blocker. Full capabilities on Firefox and LibreWolf; enable EasyList – Cookie Notices under Annoyances."
+        - name: "uBlock Origin Lite"
+          url: "https://github.com/uBlockOrigin/uBOL-home"
+          note: "Manifest V3 ad and tracker blocker by the same author for Chrome, Edge, and Safari."
         - name: "Privacy Badger"
           url: "https://privacybadger.org/"
           note: "EFF browser extension that automatically learns to block invisible cross-site trackers."
+        - name: "Consent-O-Matic"
+          url: "https://consentomatic.au.dk/"
+          note: "Open-source browser extension that automatically rejects cookie consent banners."
     - title: "DNS blocklists & encrypted DNS"
       wide: true
       items:
@@ -519,10 +533,15 @@ privacy_by_state:
     - "New Jersey"
     - "Oregon"
     - "Texas"
-  other_rights_lead: "Residents of Virginia, Utah, Iowa, and Indiana also have statutory opt-out and deletion rights through company privacy portals."
+  other_rights_lead: "Residents of Florida, Indiana, Iowa, Kentucky, Rhode Island, Tennessee, Utah, and Virginia also have statutory opt-out and deletion rights through company privacy portals."
   footer_tip_before: "Look for the "
   footer_tip_bold: "Your Privacy Choices"
   footer_tip_after: " link in website footers to exercise state-level deletion rights even outside California."
+  international_label: "Outside the US"
+  international_before: "Phases 01–04 are US-focused; Phases 05–06 apply worldwide. EU, UK, and international readers can generate GDPR and local deletion requests with "
+  international_link_label: "YourDigitalRights.org"
+  international_link_url: "https://yourdigitalrights.org/"
+  international_after: "."
 
 references:
   - "https://simpleoptout.com/"
