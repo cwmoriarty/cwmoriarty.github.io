@@ -212,6 +212,9 @@
             while (offset < end) {
               sub.push(readNode());
             }
+            if (offset !== end) {
+              throw new Error("ASN.1 child node exceeds parent boundary.");
+            }
           } else {
             offset = end;
           }
@@ -227,7 +230,8 @@
 
       function decodeOid(bytes) {
         if (!bytes || bytes.length === 0) return "";
-        var out = [Math.floor(bytes[0] / 40), bytes[0] % 40];
+        var first = bytes[0];
+        var out = first >= 80 ? [2, first - 80] : [Math.floor(first / 40), first % 40];
         var val = 0;
         for (var i = 1; i < bytes.length; i++) {
           val = val * 128 + (bytes[i] & 0x7f);

@@ -110,7 +110,7 @@
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
 
   function syncUI() {
@@ -358,7 +358,7 @@
       closeMobileMenu(false);
       var start = new Date();
       start.setFullYear(start.getFullYear() + 1);
-      var end = new Date(start.getTime() + 86400000);
+      var end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 1);
       var fmt = function (d) {
         return d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
       };
