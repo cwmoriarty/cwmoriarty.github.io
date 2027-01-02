@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <title>Projects — Christopher W Moriarty</title>
+  <meta name="description" content="Public projects, domains, recent changes, and next steps sorted by date.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232d6a4f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cline x1='8' y1='11' x2='16' y2='11'/%3E%3Cline x1='9' y1='15' x2='15' y2='15'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <style>
+    :root {
+      --bg-light: #f2f2f4;
+      --surface-light: #f9f9fa;
+      --raised-light: #eaeaed;
+      --hover-light: #e2e2e6;
+      --border-light: rgba(24, 24, 27, 0.11);
+      --border-strong-light: #6e6e77;
+      --text-light: #18181b;
+      --secondary-light: #52525b;
+      --muted-light: #63636c;
+      --accent-light: #2d6a4f;
+      --accent-subtle-light: rgba(45, 106, 79, 0.11);
+      --change-bg-light: rgba(45, 106, 79, 0.10);
+      --change-ink-light: #23533d;
+      --desc-bg-light: rgba(30, 64, 175, 0.08);
+      --desc-ink-light: #1e40af;
+      --next-bg-light: rgba(154, 75, 22, 0.11);
+      --next-ink-light: #9a4b16;
+
+      --bg-dark: #141415;
+      --surface-dark: #19191b;
+      --raised-dark: #232325;
+      --hover-dark: #2b2b2e;
+      --border-dark: rgba(237, 237, 237, 0.10);
+      --border-strong-dark: #8c8c93;
+      --text-dark: #ededed;
+      --secondary-dark: #a8a8ad;
+      --muted-dark: #8c8c93;
+      --accent-dark: #74c69d;
+      --accent-subtle-dark: rgba(116, 198, 157, 0.14);
+      --change-bg-dark: rgba(116, 198, 157, 0.14);
+      --change-ink-dark: #8fd4b2;
+      --desc-bg-dark: rgba(96, 165, 250, 0.14);
+      --desc-ink-dark: #93c5fd;
+      --next-bg-dark: rgba(240, 180, 76, 0.14);
+      --next-ink-dark: #f0b44c;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --raised: var(--raised-light);
+      --hover: var(--hover-light);
+      --border: var(--border-light);
+      --border-strong: var(--border-strong-light);
+      --text: var(--text-light);
+      --secondary: var(--secondary-light);
+      --muted: var(--muted-light);
+      --accent: var(--accent-light);
+      --accent-subtle: var(--accent-subtle-light);
+      --change-bg: var(--change-bg-light);
+      --change-ink: var(--change-ink-light);
+      --desc-bg: var(--desc-bg-light);
+      --desc-ink: var(--desc-ink-light);
+      --next-bg: var(--next-bg-light);
+      --next-ink: var(--next-ink-light);
+
+      color-scheme: light dark;
+      accent-color: var(--accent);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --raised: var(--raised-dark);
+        --hover: var(--hover-dark);
+        --border: var(--border-dark);
+        --border-strong: var(--border-strong-dark);
+        --text: var(--text-dark);
+        --secondary: var(--secondary-dark);
+        --muted: var(--muted-dark);
+        --accent: var(--accent-dark);
+        --accent-subtle: var(--accent-subtle-dark);
+        --change-bg: var(--change-bg-dark);
+        --change-ink: var(--change-ink-dark);
+        --desc-bg: var(--desc-bg-dark);
+        --desc-ink: var(--desc-ink-dark);
+        --next-bg: var(--next-bg-dark);
+        --next-ink: var(--next-ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --raised: light-dark(var(--raised-light), var(--raised-dark));
+        --hover: light-dark(var(--hover-light), var(--hover-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --secondary: light-dark(var(--secondary-light), var(--secondary-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-subtle: light-dark(var(--accent-subtle-light), var(--accent-subtle-dark));
+        --change-bg: light-dark(var(--change-bg-light), var(--change-bg-dark));
+        --change-ink: light-dark(var(--change-ink-light), var(--change-ink-dark));
+        --desc-bg: light-dark(var(--desc-bg-light), var(--desc-bg-dark));
+        --desc-ink: light-dark(var(--desc-ink-light), var(--desc-ink-dark));
+        --next-bg: light-dark(var(--next-bg-light), var(--next-bg-dark));
+        --next-ink: light-dark(var(--next-ink-light), var(--next-ink-dark));
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: clamp(20px, 4vw, 48px) clamp(16px, 3vw, 28px);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      inline-size: min(1040px, 100%);
+      margin-inline: auto;
+    }
+
+    .breadcrumb {
+      margin-bottom: 16px;
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 0.8125rem;
+    }
+
+    .breadcrumb a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 140ms ease;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--accent);
+    }
+
+    header.page-header {
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    .subtitle {
+      margin: 0 0 16px;
+      color: var(--secondary);
+      font-size: 0.9375rem;
+    }
+
+    .subtitle code {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 0.875em;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background-color: var(--raised);
+      border: 1px solid var(--border);
+    }
+
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      align-items: center;
+      margin-bottom: 18px;
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 0.8125rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-bar strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .search-field {
+      flex: 1 1 280px;
+      position: relative;
+    }
+
+    .search-input {
+      inline-size: 100%;
+      min-block-size: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      transition: border-color 140ms ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--muted);
+    }
+
+    .search-input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+
+    .filter-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-block-size: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 0.875rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .filter-toggle:hover {
+      border-color: var(--border-strong);
+    }
+
+    .filter-toggle input {
+      inline-size: 16px;
+      block-size: 16px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    /* Overview Table (Responsive + Sortable) */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(560px, 70vh);
+      margin-bottom: 36px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background-color: var(--surface);
+      container-type: inline-size;
+    }
+
+    .table-wrapper:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.875rem;
+      --label-1: "Project";
+      --label-2: "Domains";
+      --label-3: "Category";
+      --label-4: "Updated";
+    }
+
+    caption {
+      text-align: start;
+      padding: 12px 16px;
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background-color: var(--raised);
+    }
+
+    thead th {
+      text-align: start;
+      font-weight: 600;
+      color: var(--secondary);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      white-space: nowrap;
+    }
+
+    thead th:has(> button) {
+      padding: 0;
+    }
+
+    thead th > button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      inline-size: 100%;
+      min-block-size: 38px;
+      padding: 8px 14px;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: start;
+      cursor: pointer;
+    }
+
+    thead th > button:hover {
+      color: var(--text);
+      background-color: var(--hover);
+    }
+
+    thead th > button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .sort-icon::after {
+      content: "↕";
+      opacity: 0.35;
+      font-size: 0.75rem;
+    }
+
+    th[aria-sort="ascending"] .sort-icon::after {
+      content: "↑";
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    th[aria-sort="descending"] .sort-icon::after {
+      content: "↓";
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    tbody tr {
+      view-transition-name: match-element;
+    }
+
+    tbody tr:hover th,
+    tbody tr:hover td {
+      background-color: var(--hover);
+    }
+
+    tbody th,
+    tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      background-color: var(--surface);
+      transition: background-color 120ms ease;
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      text-align: start;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .project-jump {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .project-jump:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .domain-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+    }
+
+    .domain-link {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 0.8125rem;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .domain-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .empty-val {
+      color: var(--muted);
+    }
+
+    .col-date {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    @container (width < 640px) {
+      table, thead, tbody, tr, th, td {
+        display: block;
+      }
+
+      caption {
+        border-bottom: 1px solid var(--border);
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody {
+        padding: 10px;
+      }
+
+      tbody tr {
+        margin-block-end: 10px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        background-color: var(--surface);
+      }
+
+      tbody tr:last-child {
+        margin-block-end: 0;
+      }
+
+      tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background-color: var(--raised);
+        border-bottom: 1px solid var(--border);
+        padding: 10px 14px;
+      }
+
+      tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        padding: 8px 14px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      tbody td:last-child {
+        border-bottom: 0;
+      }
+
+      tbody td::before {
+        font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+        font-size: 0.75rem;
+        color: var(--muted);
+        flex-shrink: 0;
+      }
+
+      tbody td:nth-child(2)::before { content: var(--label-2); }
+      tbody td:nth-child(3)::before { content: var(--label-3); }
+      tbody td:nth-child(4)::before { content: var(--label-4); }
+
+      .domain-list {
+        justify-content: flex-end;
+      }
+    }
+
+    /* Detailed Project Sections */
+    .details-heading {
+      margin: 0 0 16px;
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .project-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      scroll-margin-top: 20px;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 240px;
+    }
+
+    .project-card:target {
+      border-color: var(--accent);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px 16px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 12px;
+    }
+
+    .project-card h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .category-tag {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+    }
+
+    .meta-link {
+      padding: 2px 8px;
+      border-radius: 5px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: border-color 140ms ease;
+    }
+
+    .domain-chip {
+      color: var(--accent);
+      background-color: var(--accent-subtle);
+      border-color: transparent;
+    }
+
+    .domain-chip:hover {
+      border-color: var(--accent);
+    }
+
+    .repo-chip {
+      color: var(--secondary);
+      background-color: var(--raised);
+    }
+
+    .repo-chip:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .card-date {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .project-bullets {
+      margin: 0;
+      padding-inline-start: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9375rem;
+    }
+
+    .project-bullets li {
+      color: var(--text);
+    }
+
+    .bullet-label {
+      display: inline-block;
+      margin-inline-end: 8px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      vertical-align: 1px;
+    }
+
+    .label-desc {
+      background-color: var(--desc-bg);
+      color: var(--desc-ink);
+    }
+
+    .label-change {
+      background-color: var(--change-bg);
+      color: var(--change-ink);
+    }
+
+    .label-next {
+      background-color: var(--next-bg);
+      color: var(--next-ink);
+    }
+
+    .change-date {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.85em;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .empty-state {
+      padding: 28px 20px;
+      text-align: center;
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--secondary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+
+    :where(a, button, input):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-group(*),
+      ::view-transition-old(*),
+      ::view-transition-new(*) {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="breadcrumb" aria-label="Site navigation"><a href="/">&larr; cwmoriarty.com</a></nav>
+
+    <header class="page-header">
+      <h1>Projects</h1>
+      <p class="subtitle">Public repositories, web apps, and tools sorted by most recent update.</p>
+      <div class="summary-bar">
+        <span><strong id="visibleCount">23</strong> / 23 projects</span>
+        <span><strong>12</strong> with live domains</span>
+        <span>Latest update: <time datetime="2027-01-02"><strong>2027-01-02</strong></time></span>
+      </div>
+      <div class="controls-bar">
+        <div class="search-field">
+          <label for="projectSearch" class="visually-hidden">Filter projects</label>
+          <input type="search" id="projectSearch" class="search-input" placeholder="Filter by project, domain, category, or keyword...">
+        </div>
+        <label class="filter-toggle">
+          <input type="checkbox" id="domainsOnly">
+          <span>Domains only</span>
+        </label>
+      </div>
+    </header>
+
+    <main>
+      <p id="sort-status" role="status" class="visually-hidden"></p>
+
+      <div tabindex="0" role="region" aria-labelledby="projects-table-caption" class="table-wrapper">
+        <table id="projects-table">
+          <caption id="projects-table-caption">Public projects overview (click column headers to sort; default sorted by update date, newest first)</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-type="text">
+                <button type="button" commandfor="projects-table" command="--sort" aria-description="Sortable">
+                  <span>Project</span>
+                  <span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" data-type="domain">
+                <button type="button" commandfor="projects-table" command="--sort" aria-description="Sortable">
+                  <span>Domains</span>
+                  <span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" data-type="text">
+                <button type="button" commandfor="projects-table" command="--sort" aria-description="Sortable">
+                  <span>Category</span>
+                  <span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" data-type="date" aria-sort="descending">
+                <button type="button" commandfor="projects-table" command="--sort" aria-description="Sortable">
+                  <span>Updated</span>
+                  <span class="sort-icon" aria-hidden="true"></span>
+                </button>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr data-project-id="boats" data-has-domain="true">
+            <th scope="row" data-value="boats"><a class="project-jump" href="#boats">boats</a></th>
+            <td data-value="boatrace.cwmoriarty.com"><div class="domain-list"><a class="domain-link" href="https://boatrace.cwmoriarty.com" rel="noopener noreferrer">boatrace.cwmoriarty.com</a><a class="domain-link" href="https://boatrace-charts.cwmoriarty.com" rel="noopener noreferrer">boatrace-charts.cwmoriarty.com</a></div></td>
+            <td data-value="embedded marine display &amp; pwa">Embedded Marine Display &amp; PWA</td>
+            <td class="col-date" data-value="2027-01-02"><time datetime="2027-01-02">2027-01-02</time></td>
+          </tr>
+          <tr data-project-id="homebrew-tap" data-has-domain="false">
+            <th scope="row" data-value="homebrew-tap"><a class="project-jump" href="#homebrew-tap">homebrew-tap</a></th>
+            <td data-value=""><span class="empty-val" aria-label="None">&mdash;</span></td>
+            <td data-value="package distribution (homebrew)">Package Distribution (Homebrew)</td>
+            <td class="col-date" data-value="2027-01-02"><time datetime="2027-01-02">2027-01-02</time></td>
+          </tr>
+          <tr data-project-id="montserrat" data-has-domain="true">
+            <th scope="row" data-value="montserrat"><a class="project-jump" href="#montserrat">montserrat</a></th>
+            <td data-value="monsterrat.app"><div class="domain-list"><a class="domain-link" href="https://monsterrat.app" rel="noopener noreferrer">monsterrat.app</a></div></td>
+            <td data-value="macos filesystem mounter">macOS Filesystem Mounter</td>
+            <td class="col-date" data-value="2027-01-02"><time datetime="2027-01-02">2027-01-02</time></td>
+          </tr>
+          <tr data-project-id="cwmoriarty" data-has-domain="true">
+            <th scope="row" data-value="cwmoriarty"><a class="project-jump" href="#cwmoriarty">cwmoriarty</a></th>
+            <td data-value="cpan.zip"><div class="domain-list"><a class="domain-link" href="https://cpan.zip" rel="noopener noreferrer">cpan.zip</a><a class="domain-link" href="https://dsm.cpan.zip" rel="noopener noreferrer">dsm.cpan.zip</a></div></td>
+            <td data-value="package repo &amp; archive hub">Package Repo &amp; Archive Hub</td>
+            <td class="col-date" data-value="2027-01-01"><time datetime="2027-01-01">2027-01-01</time></td>
+          </tr>
+          <tr data-project-id="sunblock" data-has-domain="true">
+            <th scope="row" data-value="sunblock"><a class="project-jump" href="#sunblock">sunblock</a></th>
+            <td data-value="sunblock.app"><div class="domain-list"><a class="domain-link" href="https://sunblock.app" rel="noopener noreferrer">sunblock.app</a><a class="domain-link" href="https://cwmoriarty.com/sunblock/" rel="noopener noreferrer">cwmoriarty.com/sunblock/</a><a class="domain-link" href="https://wickedtide.com" rel="noopener noreferrer">wickedtide.com</a></div></td>
+            <td data-value="weather &amp; tide calendar web app">Weather &amp; Tide Calendar Web App</td>
+            <td class="col-date" data-value="2026-12-30"><time datetime="2026-12-30">2026-12-30</time></td>
+          </tr>
+          <tr data-project-id="cwmoriarty-github-io" data-has-domain="true">
+            <th scope="row" data-value="cwmoriarty.github.io"><a class="project-jump" href="#cwmoriarty-github-io">cwmoriarty.github.io</a></th>
+            <td data-value="cwmoriarty.com"><div class="domain-list"><a class="domain-link" href="https://cwmoriarty.com" rel="noopener noreferrer">cwmoriarty.com</a></div></td>
+            <td data-value="personal website &amp; privacy guide">Personal Website &amp; Privacy Guide</td>
+            <td class="col-date" data-value="2026-12-29"><time datetime="2026-12-29">2026-12-29</time></td>
+          </tr>
+          <tr data-project-id="milkweed" data-has-domain="true">
+            <th scope="row" data-value="milkweed"><a class="project-jump" href="#milkweed">milkweed</a></th>
+            <td data-value="milkweed.app"><div class="domain-list"><a class="domain-link" href="https://milkweed.app" rel="noopener noreferrer">milkweed.app</a></div></td>
+            <td data-value="browser extension &amp; finance tool">Browser Extension &amp; Finance Tool</td>
+            <td class="col-date" data-value="2026-12-29"><time datetime="2026-12-29">2026-12-29</time></td>
+          </tr>
+          <tr data-project-id="speak-n-spell" data-has-domain="true">
+            <th scope="row" data-value="speak-n-spell"><a class="project-jump" href="#speak-n-spell">speak-n-spell</a></th>
+            <td data-value="speak-n-spell.app"><div class="domain-list"><a class="domain-link" href="https://speak-n-spell.app" rel="noopener noreferrer">speak-n-spell.app</a><a class="domain-link" href="https://speak-and-spell.app" rel="noopener noreferrer">speak-and-spell.app</a><a class="domain-link" href="https://speak-and-spell.com" rel="noopener noreferrer">speak-and-spell.com</a><a class="domain-link" href="https://speak-and-spell.org" rel="noopener noreferrer">speak-and-spell.org</a></div></td>
+            <td data-value="educational web app">Educational Web App</td>
+            <td class="col-date" data-value="2026-12-29"><time datetime="2026-12-29">2026-12-29</time></td>
+          </tr>
+          <tr data-project-id="syndirstat" data-has-domain="true">
+            <th scope="row" data-value="syndirstat"><a class="project-jump" href="#syndirstat">SynDirStat</a></th>
+            <td data-value="dirstat.app"><div class="domain-list"><a class="domain-link" href="https://dirstat.app" rel="noopener noreferrer">dirstat.app</a><a class="domain-link" href="https://cpan.zip" rel="noopener noreferrer">cpan.zip</a><a class="domain-link" href="https://dirstat.org" rel="noopener noreferrer">dirstat.org</a><a class="domain-link" href="https://lindirstat.com" rel="noopener noreferrer">lindirstat.com</a></div></td>
+            <td data-value="synology storage analyzer">Synology Storage Analyzer</td>
+            <td class="col-date" data-value="2026-12-29"><time datetime="2026-12-29">2026-12-29</time></td>
+          </tr>
+          <tr data-project-id="tcp-optimizer" data-has-domain="false">
+            <th scope="row" data-value="tcp-optimizer"><a class="project-jump" href="#tcp-optimizer">tcp-optimizer</a></th>
+            <td data-value=""><span class="empty-val" aria-label="None">&mdash;</span></td>
+            <td data-value="macos network diagnostics gui">macOS Network Diagnostics GUI</td>
+            <td class="col-date" data-value="2026-12-29"><time datetime="2026-12-29">2026-12-29</time></td>
+          </tr>
+          <tr data-project-id="testdisk-ng" data-has-domain="true">
+            <th scope="row" data-value="testdisk-ng"><a class="project-jump" href="#testdisk-ng">TestDisk-NG</a></th>
+            <td data-value="cwmoriarty.com/testdisk-ng/"><div class="domain-list"><a class="domain-link" href="https://cwmoriarty.com/TestDisk-NG/" rel="noopener noreferrer">cwmoriarty.com/TestDisk-NG/</a></div></td>
+            <td data-value="data recovery cli">Data Recovery CLI</td>
+            <td class="col-date" data-value="2026-12-29"><time datetime="2026-12-29">2026-12-29</time></td>
+          </tr>
+          <tr data-project-id="apple-explorer" data-has-domain="false">
+            <th scope="row" data-value="apple-explorer"><a class="project-jump" href="#apple-explorer">apple-explorer</a></th>
+            <td data-value=""><span class="empty-val" aria-label="None">&mdash;</span></td>
+            <td data-value="cross-platform filesystem tool">Cross-Platform Filesystem Tool</td>
+            <td class="col-date" data-value="2026-12-26"><time datetime="2026-12-26">2026-12-26</time></td>
+          </tr>
+          <tr data-project-id="silverfox" data-has-domain="true">
+            <th scope="row" data-value="silverfox"><a class="project-jump" href="#silverfox">silverfox</a></th>
+            <td data-value="silverfox.cwmoriarty.com"><div class="domain-list"><a class="domain-link" href="https://silverfox.cwmoriarty.com" rel="noopener noreferrer">silverfox.cwmoriarty.com</a></div></td>
+            <td data-value="firefox extension bridge">Firefox Extension Bridge</td>
+            <td class="col-date" data-value="2026-12-26"><time datetime="2026-12-26">2026-12-26</time></td>
+          </tr>
+          <tr data-project-id="legacyfs" data-has-domain="false">
+            <th scope="row" data-value="legacyfs"><a class="project-jump" href="#legacyfs">legacyfs</a></th>
+            <td data-value=""><span class="empty-val" aria-label="None">&mdash;</span></td>
+            <td data-value="user-space filesystem toolkit">User-Space Filesystem Toolkit</td>
+            <td class="col-date" data-value="2026-12-25"><time datetime="2026-12-25">2026-12-25</time></td>
+          </tr>
+          <tr data-project-id="pathfinder" data-has-domain="true">
+            <th scope="row" data-value="pathfinder"><a class="project-jump" href="#pathfinder">PathFinder</a></th>
+            <td data-value="cpan.zip/pathfinder.sh"><div class="domain-list"><a class="domain-link" href="https://cpan.zip/pathfinder.sh" rel="noopener noreferrer">cpan.zip/pathfinder.sh</a></div></td>
+            <td data-value="macos finder quick action">macOS Finder Quick Action</td>
+            <td class="col-date" data-value="2026-12-06"><time datetime="2026-12-06">2026-12-06</time></td>
+          </tr>
+          <tr data-project-id="csrgen" data-has-domain="true">
+            <th scope="row" data-value="csrgen"><a class="project-jump" href="#csrgen">csrgen</a></th>
+            <td data-value="cwmoriarty.com/csrgen/"><div class="domain-list"><a class="domain-link" href="https://cwmoriarty.com/csrgen/" rel="noopener noreferrer">cwmoriarty.com/csrgen/</a></div></td>
+            <td data-value="client-side pki web tool">Client-Side PKI Web Tool</td>
+            <td class="col-date" data-value="2026-12-02"><time datetime="2026-12-02">2026-12-02</time></td>
+          </tr>
+          <tr data-project-id="proxmoxve" data-has-domain="false">
+            <th scope="row" data-value="proxmoxve"><a class="project-jump" href="#proxmoxve">ProxmoxVE</a></th>
+            <td data-value=""><span class="empty-val" aria-label="None">&mdash;</span></td>
+            <td data-value="proxmox helper-scripts fork">Proxmox Helper-Scripts Fork</td>
+            <td class="col-date" data-value="2026-11-27"><time datetime="2026-11-27">2026-11-27</time></td>
+          </tr>
+          <tr data-project-id="devscripts" data-has-domain="false">
+            <th scope="row" data-value="devscripts"><a class="project-jump" href="#devscripts">DevScripts</a></th>
+            <td data-value=""><span class="empty-val" aria-label="None">&mdash;</span></td>
+            <td data-value="proxmox scripts staging fork">Proxmox Scripts Staging Fork</td>
+            <td class="col-date" data-value="2026-10-17"><time datetime="2026-10-17">2026-10-17</time></td>
+          </tr>
+          <tr data-project-id="cfxr-proxmox-gpu-passthrough" data-has-domain="false">
+            <th scope="row" data-value="cfxr-proxmox-gpu-passthrough"><a class="project-jump" href="#cfxr-proxmox-gpu-passthrough">cfxr-proxmox-gpu-passthrough</a></th>
+            <td data-value=""><span class="empty-val" aria-label="None">&mdash;</span></td>
+            <td data-value="proxmox hypervisor automation">Proxmox Hypervisor Automation</td>
+            <td class="col-date" data-value="2026-10-07"><time datetime="2026-10-07">2026-10-07</time></td>
+          </tr>
+          <tr data-project-id="opn-repo" data-has-domain="false">
+            <th scope="row" data-value="opn-repo"><a class="project-jump" href="#opn-repo">opn-repo</a></th>
+            <td data-value=""><span class="empty-val" aria-label="None">&mdash;</span></td>
+            <td data-value="opnsense plugin repository fork">OPNsense Plugin Repository Fork</td>
+            <td class="col-date" data-value="2026-08-25"><time datetime="2026-08-25">2026-08-25</time></td>
+          </tr>
+          <tr data-project-id="qlstephenswift" data-has-domain="false">
+            <th scope="row" data-value="qlstephenswift"><a class="project-jump" href="#qlstephenswift">QLStephenSwift</a></th>
+            <td data-value=""><span class="empty-val" aria-label="None">&mdash;</span></td>
+            <td data-value="macos quicklook extension fork">macOS QuickLook Extension Fork</td>
+            <td class="col-date" data-value="2026-08-24"><time datetime="2026-08-24">2026-08-24</time></td>
+          </tr>
+          <tr data-project-id="amazon-orders-mcp" data-has-domain="false">
+            <th scope="row" data-value="amazon-orders-mcp"><a class="project-jump" href="#amazon-orders-mcp">amazon-orders-mcp</a></th>
+            <td data-value=""><span class="empty-val" aria-label="None">&mdash;</span></td>
+            <td data-value="mcp server (python)">MCP Server (Python)</td>
+            <td class="col-date" data-value="2026-04-10"><time datetime="2026-04-10">2026-04-10</time></td>
+          </tr>
+          <tr data-project-id="mod-openvino-macos" data-has-domain="false">
+            <th scope="row" data-value="mod-openvino-macos"><a class="project-jump" href="#mod-openvino-macos">mod-openvino-macos</a></th>
+            <td data-value=""><span class="empty-val" aria-label="None">&mdash;</span></td>
+            <td data-value="audacity ai build scripts fork">Audacity AI Build Scripts Fork</td>
+            <td class="col-date" data-value="2025-06-19"><time datetime="2025-06-19">2025-06-19</time></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="details-heading">Project Details</div>
+      <div class="projects-list" id="projectsList">
+        <section class="project-card" id="boats" data-project-id="boats" data-has-domain="true">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2>boats</h2>
+              <span class="category-tag">Embedded Marine Display &amp; PWA</span>
+            </div>
+            <div class="card-meta">
+              <a class="meta-link domain-chip" href="https://boatrace.cwmoriarty.com" rel="noopener noreferrer">boatrace.cwmoriarty.com</a><a class="meta-link domain-chip" href="https://boatrace-charts.cwmoriarty.com" rel="noopener noreferrer">boatrace-charts.cwmoriarty.com</a><a class="meta-link repo-chip" href="https://github.com/cwmoriarty/boats" rel="noopener noreferrer">cwmoriarty/boats</a>
+              <time class="card-date" datetime="2027-01-02">2027-01-02</time>
+            </div>
+          </div>
+          <ul class="project-bullets">
+            <li class="bullet-desc"><span class="bullet-label label-desc">Overview</span>Standalone circular AIS and SailSight sailing race computer for the Waveshare ESP32-P4 800x800 round touchscreen with NMEA-0183 and RTL-SDR AIS decoding, NOAA/OpenSeaMap nautical charts, C race math, and an offline PWA cockpit UI.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2027-01-02">[2027-01-02]</time> Hardened sailsight-chart-proxy with production CORS gating, bounded room JSON, rate limits, and security headers.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-29">[2026-12-29]</time> Fixed PWA boot TDZ crash and added shared club rooms, live wind telemetry, GPS filtering, and parity tests.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-29">[2026-12-29]</time> Added 4-letter Durable Object regatta rooms, global OSM/OpenSeaMap charts, and a phone-first landing layout.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Bench-test compiled firmware on the physical Waveshare ESP32-P4 display with live RTL-SDR and NMEA TCP feeds.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Validate Durable Object club room sync and offline chart caching on mobile devices in low-signal conditions.</li>
+          </ul>
+        </section>
+        <section class="project-card" id="homebrew-tap" data-project-id="homebrew-tap" data-has-domain="false">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2>homebrew-tap</h2>
+              <span class="category-tag">Package Distribution (Homebrew)</span>
+            </div>
+            <div class="card-meta">
+              <a class="meta-link repo-chip" href="https://github.com/cwmoriarty/homebrew-tap" rel="noopener noreferrer">cwmoriarty/homebrew-tap</a>
+              <time class="card-date" datetime="2027-01-02">2027-01-02</time>
+            </div>
+          </div>
+          <ul class="project-bullets">
+            <li class="bullet-desc"><span class="bullet-label label-desc">Overview</span>Public Homebrew tap (cwmoriarty/tap) publishing installable macOS and Linux formulae and casks including montserrat, finderstat, sessionsync, apple-explorer, legacyfs, and testdisk-ng.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2027-01-02">[2027-01-02]</time> Updated montserrat formula to v2.2.0.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2027-01-02">[2027-01-02]</time> Updated sessionsync to v0.4.0.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2027-01-01">[2027-01-01]</time> Updated finderstat v4.0.0 DMG checksum following UI redesign and Reveal in Finder fix.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Keep apple-explorer, legacyfs, and testdisk-ng formulae synchronized via the GitHub Actions autobump workflow.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Expand CI matrix coverage to verify clean installs on both Apple Silicon macOS and Ubuntu Linux runners.</li>
+          </ul>
+        </section>
+        <section class="project-card" id="montserrat" data-project-id="montserrat" data-has-domain="true">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2>montserrat</h2>
+              <span class="category-tag">macOS Filesystem Mounter</span>
+            </div>
+            <div class="card-meta">
+              <a class="meta-link domain-chip" href="https://monsterrat.app" rel="noopener noreferrer">monsterrat.app</a><a class="meta-link repo-chip" href="https://github.com/cwmoriarty/montserrat" rel="noopener noreferrer">cwmoriarty/montserrat</a>
+              <time class="card-date" datetime="2027-01-02">2027-01-02</time>
+            </div>
+          </div>
+          <ul class="project-bullets">
+            <li class="bullet-desc"><span class="bullet-label label-desc">Overview</span>Kernel-extension-free macOS filesystem mounting toolchain (macOS 13+) for ext2/ext3/ext4, NTFS, XFS, Btrfs, LUKS2, LVM2, mdadm RAID, and Apple Time Machine sparsebundles via FUSE-T and FSKit.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2027-01-02">[2027-01-02]</time> Updated Homebrew formula and site metadata for the v2.2.0 release.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2027-01-02">[2027-01-02]</time> Released v2.2.0 fixing FSKit readdir deadlock, eliminating idle CPU wakeups, and adding an 8 MiB I/O cache, volume inspector, and drag-and-drop mounting.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-30">[2026-12-30]</time> Published v2.1.1 formula update and refreshed site timestamps.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Expand automated FSKit regression tests covering concurrent directory reads and large encrypted LUKS2 volumes.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Benchmark 8 MiB I/O cache hit rates across ext4, NTFS, and Btrfs workloads on Apple Silicon.</li>
+          </ul>
+        </section>
+        <section class="project-card" id="cwmoriarty" data-project-id="cwmoriarty" data-has-domain="true">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2>cwmoriarty</h2>
+              <span class="category-tag">Package Repo &amp; Archive Hub</span>
+            </div>
+            <div class="card-meta">
+              <a class="meta-link domain-chip" href="https://cpan.zip" rel="noopener noreferrer">cpan.zip</a><a class="meta-link domain-chip" href="https://dsm.cpan.zip" rel="noopener noreferrer">dsm.cpan.zip</a><a class="meta-link repo-chip" href="https://github.com/cwmoriarty/cwmoriarty" rel="noopener noreferrer">cwmoriarty/cwmoriarty</a>
+              <time class="card-date" datetime="2027-01-01">2027-01-01</time>
+            </div>
+          </div>
+          <ul class="project-bullets">
+            <li class="bullet-desc"><span class="bullet-label label-desc">Overview</span>Source repository for cpan.zip (Chris&#x27;s Project Archive Node), serving as a Synology DSM 7 Package Center community repository, direct SPK download portal, and installer script host.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2027-01-01">[2027-01-01]</time> Published SynDirStat v4.0.0 SPK packages featuring the redesigned desktop UI and right-click context menus.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2027-01-01">[2027-01-01]</time> Updated SynDirStat v4.0.0 packages from the hardened CI build pipeline.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-29">[2026-12-29]</time> Released SynDirStat v4.0.0-0001 SPK artifacts and refreshed the Synology Package Center index.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Automate SHA-256 verification and SPK metadata schema validation on every package catalog update.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Add GPG package signing for Synology Package Center community trust verification.</li>
+          </ul>
+        </section>
+        <section class="project-card" id="sunblock" data-project-id="sunblock" data-has-domain="true">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2>sunblock</h2>
+              <span class="category-tag">Weather &amp; Tide Calendar Web App</span>
+            </div>
+            <div class="card-meta">
+              <a class="meta-link domain-chip" href="https://sunblock.app" rel="noopener noreferrer">sunblock.app</a><a class="meta-link domain-chip" href="https://cwmoriarty.com/sunblock/" rel="noopener noreferrer">cwmoriarty.com/sunblock/</a><a class="meta-link domain-chip" href="https://wickedtide.com" rel="noopener noreferrer">wickedtide.com</a><a class="meta-link repo-chip" href="https://github.com/cwmoriarty/sunblock" rel="noopener noreferrer">cwmoriarty/sunblock</a>
+              <time class="card-date" datetime="2026-12-30">2026-12-30</time>
+            </div>
+          </div>
+          <ul class="project-bullets">
+            <li class="bullet-desc"><span class="bullet-label label-desc">Overview</span>Web application and edge service for Sunblock (sunblock.app), generating personalized RFC 5545 weather and tide Webcal calendar feeds with global KV caching and a live 3-day schedule preview.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-30">[2026-12-30]</time> Disabled cross_version_cache so deploys invalidate edge cache immediately and versioned sunblock.css.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-30">[2026-12-30]</time> Added HTML security headers on / and /legal and fixed Tides layout shift and mobile footer clearance.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-30">[2026-12-30]</time> Hardened Sunblock v0.7 for high traffic across edge caching, NOAA/NWS APIs, RFC 5545 compliance, SEO, and mobile accessibility.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Monitor Cloudflare Workers KV cache hit ratios and upstream NOAA/NWS fallback rates under live calendar polling.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Add automated RFC 5545 calendar validator checks in CI for both weather and tide endpoints.</li>
+          </ul>
+        </section>
+        <section class="project-card" id="cwmoriarty-github-io" data-project-id="cwmoriarty-github-io" data-has-domain="true">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2>cwmoriarty.github.io</h2>
+              <span class="category-tag">Personal Website &amp; Privacy Guide</span>
+            </div>
+            <div class="card-meta">
+              <a class="meta-link domain-chip" href="https://cwmoriarty.com" rel="noopener noreferrer">cwmoriarty.com</a><a class="meta-link repo-chip" href="https://github.com/cwmoriarty/cwmoriarty.github.io" rel="noopener noreferrer">cwmoriarty/cwmoriarty.github.io</a>
+              <time class="card-date" datetime="2026-12-29">2026-12-29</time>
+            </div>
+          </div>
+          <ul class="project-bullets">
+            <li class="bullet-desc"><span class="bullet-label label-desc">Overview</span>GitHub Pages repository powering cwmoriarty.com, hosting Christopher Moriarty&#x27;s profile, resume, interactive Consumer Data Broker Opt-Out Guide, DECENT 6-DOF web preview (/decent/), shared privacy policy (/privacy), X.509 PEM inspector, HourGlass timer, and this projects directory.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-29">[2026-12-29]</time> Hardened the opt-out guide with 2026 data, JSON import, fallbacks, SEO/OG metadata, print styling, and CI link alerts.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-27">[2026-12-27]</time> Fixed DECENT Sector 1 drop shaft Y-overlap in the /decent/ web preview.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-27">[2026-12-27]</time> Published the DECENT 6-DOF web preview, privacy policy, and support page at /decent/.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Link projects.html from the main cwmoriarty.com homepage navigation once reviewed.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Review weekly GitHub Actions link-checker alerts and refresh any relocated or blocked data broker removal links.</li>
+          </ul>
+        </section>
+        <section class="project-card" id="milkweed" data-project-id="milkweed" data-has-domain="true">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2>milkweed</h2>
+              <span class="category-tag">Browser Extension &amp; Finance Tool</span>
+            </div>
+            <div class="card-meta">
+              <a class="meta-link domain-chip" href="https://milkweed.app" rel="noopener noreferrer">milkweed.app</a><a class="meta-link repo-chip" href="https://github.com/cwmoriarty/milkweed" rel="noopener noreferrer">cwmoriarty/milkweed</a>
+              <time class="card-date" datetime="2026-12-29">2026-12-29</time>
+            </div>
+          </div>
+          <ul class="project-bullets">
+            <li class="bullet-desc"><span class="bullet-label label-desc">Overview</span>Cross-browser extension (Chrome, Firefox, Safari) that enriches vague Monarch Money retail transactions (Amazon, Target, Shop Pay, and more) with itemized order descriptions and receipt links.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-29">[2026-12-29]</time> Released v2.9.0 hardening onboarding, data safety, caching, retailer connectors, and accessibility for scale.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-27">[2026-12-27]</time> Released v2.8.0 consolidating the extension workspace directly inside Monarch Money.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-27">[2026-12-27]</time> Shipped v2.7.1 with audit fixes across CI, authentication, caching, connectors, exports, and accessibility.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Expand automated regression fixtures for retailer receipt parsers to catch storefront DOM changes early.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Keep Safari macOS .dmg and Firefox releases synced with Chrome Web Store builds via CI packaging.</li>
+          </ul>
+        </section>
+        <section class="project-card" id="speak-n-spell" data-project-id="speak-n-spell" data-has-domain="true">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2>speak-n-spell</h2>
+              <span class="category-tag">Educational Web App</span>
+            </div>
+            <div class="card-meta">
+              <a class="meta-link domain-chip" href="https://speak-n-spell.app" rel="noopener noreferrer">speak-n-spell.app</a><a class="meta-link domain-chip" href="https://speak-and-spell.app" rel="noopener noreferrer">speak-and-spell.app</a><a class="meta-link domain-chip" href="https://speak-and-spell.com" rel="noopener noreferrer">speak-and-spell.com</a><a class="meta-link domain-chip" href="https://speak-and-spell.org" rel="noopener noreferrer">speak-and-spell.org</a><a class="meta-link repo-chip" href="https://github.com/cwmoriarty/speak-n-spell" rel="noopener noreferrer">cwmoriarty/speak-n-spell</a>
+              <time class="card-date" datetime="2026-12-29">2026-12-29</time>
+            </div>
+          </div>
+          <ul class="project-bullets">
+            <li class="bullet-desc"><span class="bullet-label label-desc">Overview</span>Voice-controlled spelling tutor and printable picture flashcard web app for kids, featuring Science-of-Reading digraph phonics, browser TTS, lazy-loaded Whisper speech recognition, and 234 local SVGs.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-29">[2026-12-29]</time> Released v2.3 achieving 100/100 Lighthouse scores with iOS Safari speech fixes, Science-of-Reading phonics, 234 local SVGs, WCAG AA contrast, and SEO/PWA polish.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-28">[2026-12-28]</time> Released v2.2 fixing practice-mode word spoilers, TTS locale/resume handling, print list overflow, and WakeLock guards.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-27">[2026-12-27]</time> Released v2.1 hardening 390px mobile grid sizing and adding desktop and mobile headless browser E2E tests.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Add themed printable flashcard and coloring word sets with clean single-page print margins.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Expand headless E2E coverage for offline PWA mode and microphone permission fallback paths.</li>
+          </ul>
+        </section>
+        <section class="project-card" id="syndirstat" data-project-id="syndirstat" data-has-domain="true">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2>SynDirStat</h2>
+              <span class="category-tag">Synology Storage Analyzer</span>
+            </div>
+            <div class="card-meta">
+              <a class="meta-link domain-chip" href="https://dirstat.app" rel="noopener noreferrer">dirstat.app</a><a class="meta-link domain-chip" href="https://cpan.zip" rel="noopener noreferrer">cpan.zip</a><a class="meta-link domain-chip" href="https://dirstat.org" rel="noopener noreferrer">dirstat.org</a><a class="meta-link domain-chip" href="https://lindirstat.com" rel="noopener noreferrer">lindirstat.com</a><a class="meta-link repo-chip" href="https://github.com/cwmoriarty/syndirstat" rel="noopener noreferrer">cwmoriarty/syndirstat</a>
+              <time class="card-date" datetime="2026-12-29">2026-12-29</time>
+            </div>
+          </div>
+          <ul class="project-bullets">
+            <li class="bullet-desc"><span class="bullet-label label-desc">Overview</span>Native storage visualizer and duplicate finder for Synology DiskStation Manager (DSM 7), scanning volumes into interactive treemaps and snapshot diffs (releases here; unified source in cwmoriarty/dirstat).</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-29">[2026-12-29]</time> Updated documentation to point unified SynDirStat source and issue tracking to cwmoriarty/dirstat.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-27">[2026-12-27]</time> Fixed the dsm.cpan.zip Cloudflare Worker to redirect non-catalog paths to cpan.zip and avoid 522 errors.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-26">[2026-12-26]</time> Released v3.2.0 with scanning performance, sparse-file accuracy, safety, and UI polish.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Keep SynDirStat release notes and SPK checksums aligned with upstream cwmoriarty/dirstat v4.x builds.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Add automated DSM 7 package installation smoke checks for both x86_64 and arm64 architectures.</li>
+          </ul>
+        </section>
+        <section class="project-card" id="tcp-optimizer" data-project-id="tcp-optimizer" data-has-domain="false">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2>tcp-optimizer</h2>
+              <span class="category-tag">macOS Network Diagnostics GUI</span>
+            </div>
+            <div class="card-meta">
+              <a class="meta-link repo-chip" href="https://github.com/cwmoriarty/tcp-optimizer" rel="noopener noreferrer">cwmoriarty/tcp-optimizer</a>
+              <time class="card-date" datetime="2026-12-29">2026-12-29</time>
+            </div>
+          </div>
+          <ul class="project-bullets">
+            <li class="bullet-desc"><span class="bullet-label label-desc">Overview</span>Open-source macOS GUI for inspecting and tuning sysctl net.inet.tcp.* kernel parameters alongside network diagnostics, native Swift root helper, encrypted DoH profiles, SQM configs, and ISP health scorecards.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-29">[2026-12-29]</time> Released v2.5.0 with native app and engine hardening (WKDownload/NSSavePanel, dual-arch Python CI, LC_ALL=C, networkQuality JSON, single-instance guard, and crash logs).</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-29">[2026-12-29]</time> Added Chrome visual audit fixes, encrypted DoH .mobileconfig generator, vendor SQM configs, and standalone docs landing page.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-27">[2026-12-27]</time> Released v2.4.0 with 100x telemetry speedups, native Swift root helper, updated instrument UI, health scorecard PNG export, and ISP dossier.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Publish a Homebrew Cask for TCP Optimizer in cwmoriarty/homebrew-tap for one-command macOS installs.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Add automated verification tests for generated DoH .mobileconfig profiles and vendor SQM templates.</li>
+          </ul>
+        </section>
+        <section class="project-card" id="testdisk-ng" data-project-id="testdisk-ng" data-has-domain="true">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2>TestDisk-NG</h2>
+              <span class="category-tag">Data Recovery CLI</span>
+            </div>
+            <div class="card-meta">
+              <a class="meta-link domain-chip" href="https://cwmoriarty.com/TestDisk-NG/" rel="noopener noreferrer">cwmoriarty.com/TestDisk-NG/</a><a class="meta-link repo-chip" href="https://github.com/cwmoriarty/TestDisk-NG" rel="noopener noreferrer">cwmoriarty/TestDisk-NG</a>
+              <time class="card-date" datetime="2026-12-29">2026-12-29</time>
+            </div>
+          </div>
+          <ul class="project-bullets">
+            <li class="bullet-desc"><span class="bullet-label label-desc">Overview</span>Fork of TestDisk and PhotoRec (TestDisk-NG &amp; PhotoRec-NG) adding a compact native-color terminal UI, metadata-based file naming, timestamp restoration, dossier reporting, and HFS/HFS+/APFS and legacyfs browsing.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-29">[2026-12-29]</time> Synced Formula/testdisk-ng.rb to v7.13.0-ng for Homebrew distribution.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-29">[2026-12-29]</time> Released v7.13.0-ng with safety, file carving, recovery dossier, CLI, and portability improvements.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-29">[2026-12-29]</time> Published TestDisk-NG &amp; PhotoRec-NG v7.12.0-ng release build.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Expand CI carving regression tests with synthetic fragmented disk images across FAT, NTFS, ext4, and APFS.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Keep bundled apple-explorer and legacyfs modules synchronized with their latest upstream tags.</li>
+          </ul>
+        </section>
+        <section class="project-card" id="apple-explorer" data-project-id="apple-explorer" data-has-domain="false">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2>apple-explorer</h2>
+              <span class="category-tag">Cross-Platform Filesystem Tool</span>
+            </div>
+            <div class="card-meta">
+              <a class="meta-link repo-chip" href="https://github.com/cwmoriarty/apple-explorer" rel="noopener noreferrer">cwmoriarty/apple-explorer</a>
+              <time class="card-date" datetime="2026-12-26">2026-12-26</time>
+            </div>
+          </div>
+          <ul class="project-bullets">
+            <li class="bullet-desc"><span class="bullet-label label-desc">Overview</span>Standalone C11 utility and desktop explorer to open, browse, mount, and copy files from Apple APFS, HFS+, HFS, DMG, and sparsebundle drives and backups on Windows, Linux, and macOS without installers.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-26">[2026-12-26]</time> Released v0.4.4 adding cached APFS OMAP lookup, O(log N) extent seeks, streaming decmpfs decompression, and HFS+ alternate volume header recovery.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-25">[2026-12-25]</time> Released v0.4.3 adding APFS/HFS+ readlink and xattr bounds guards, a 256 KiB extraction buffer, and CI updates.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-13">[2026-12-13]</time> Released v0.4.2 fixing LZFSE bvx1/bvxn/LZVN decompression, hardening sparsebundle/UDIF/APFS guards, and reusing thread-local LZFSE workspaces.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Update the cwmoriarty/homebrew-tap apple-explorer formula to v0.4.4 with refreshed release checksums.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Expand fuzz testing over malformed APFS B-trees, compressed resource forks, and encrypted FileVault 2 headers.</li>
+          </ul>
+        </section>
+        <section class="project-card" id="silverfox" data-project-id="silverfox" data-has-domain="true">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2>silverfox</h2>
+              <span class="category-tag">Firefox Extension Bridge</span>
+            </div>
+            <div class="card-meta">
+              <a class="meta-link domain-chip" href="https://silverfox.cwmoriarty.com" rel="noopener noreferrer">silverfox.cwmoriarty.com</a><a class="meta-link repo-chip" href="https://github.com/cwmoriarty/silverfox" rel="noopener noreferrer">cwmoriarty/silverfox</a>
+              <time class="card-date" datetime="2026-12-26">2026-12-26</time>
+            </div>
+          </div>
+          <ul class="project-bullets">
+            <li class="bullet-desc"><span class="bullet-label label-desc">Overview</span>Chrome-to-Firefox extension bridge enabling users to inspect compatibility, translate Manifest V3 packages (CRX to XPI) with a zero-copy FastZip engine, and install Chrome Web Store extensions in Firefox, Zen, and Floorp.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-26">[2026-12-26]</time> Completed deep audit fixing stream timeout safety, FastZip edge cases, cache hydration, canary CI, and palette consistency.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-26">[2026-12-26]</time> Hardened reliability for scale and added legal/privacy docs, Zen and Floorp browser support, and a standalone CLI translator.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-26">[2026-12-26]</time> Implemented the zero-copy binary FastZip engine and single-pass scan for up to 398x faster CRX-to-XPI conversion.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Track canary CI results against top Chrome Web Store extensions to catch new Manifest V3 API divergences.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Expand CLI translator documentation and release binaries for automated offline XPI conversion.</li>
+          </ul>
+        </section>
+        <section class="project-card" id="legacyfs" data-project-id="legacyfs" data-has-domain="false">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2>legacyfs</h2>
+              <span class="category-tag">User-Space Filesystem Toolkit</span>
+            </div>
+            <div class="card-meta">
+              <a class="meta-link repo-chip" href="https://github.com/cwmoriarty/legacyfs" rel="noopener noreferrer">cwmoriarty/legacyfs</a>
+              <time class="card-date" datetime="2026-12-25">2026-12-25</time>
+            </div>
+          </div>
+          <ul class="project-bullets">
+            <li class="bullet-desc"><span class="bullet-label label-desc">Overview</span>User-space CLI and FUSE toolkit for safely inspecting, mounting, and copying files from 16 Linux, BSD, Unix, and archival filesystems (Btrfs, XFS, ZFS, bcachefs, SquashFS, UFS, JFS, UDF, and more) on macOS and Linux without kernel drivers.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-25">[2026-12-25]</time> Released v0.7.1 adding XFS, Btrfs, bcachefs, and SquashFS caching, Btrfs backup superblock and DIR_ITEM lookup, and readlink bounds checks.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-13">[2026-12-13]</time> Fixed Btrfs sector-padded Zstd/Zlib decode buffer sizing and CLI cat read errors.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-13">[2026-12-13]</time> Released v0.7.0 adding multi-device Btrfs RAID0/1/1C3/1C4/10/5/6, SquashFS Zstd support, and a real Linux filesystem image CI matrix.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Update the cwmoriarty/homebrew-tap legacyfs formula to v0.7.1 and verify builds on macOS and Linux.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Add snapshot listing and metadata integrity tests for OpenZFS and multi-device bcachefs volumes.</li>
+          </ul>
+        </section>
+        <section class="project-card" id="pathfinder" data-project-id="pathfinder" data-has-domain="true">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2>PathFinder</h2>
+              <span class="category-tag">macOS Finder Quick Action</span>
+            </div>
+            <div class="card-meta">
+              <a class="meta-link domain-chip" href="https://cpan.zip/pathfinder.sh" rel="noopener noreferrer">cpan.zip/pathfinder.sh</a><a class="meta-link repo-chip" href="https://github.com/cwmoriarty/PathFinder" rel="noopener noreferrer">cwmoriarty/PathFinder</a>
+              <time class="card-date" datetime="2026-12-06">2026-12-06</time>
+            </div>
+          </div>
+          <ul class="project-bullets">
+            <li class="bullet-desc"><span class="bullet-label label-desc">Overview</span>Lightweight macOS Finder Quick Action adding a native &#x27;Copy POSIX Path&#x27; option to right-click context menus, supporting multi-selection and terminal-friendly output without trailing newlines.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-06">[2026-12-06]</time> Added Homebrew Cask install instructions and fixed Pasteboard service presentation_modes.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-11-05">[2026-11-05]</time> Added Finder Quick Actions Customize enablement note and usage screenshot to README.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-11-02">[2026-11-02]</time> Streamlined README installation to a single curl-to-bash one-liner served from cpan.zip/pathfinder.sh.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Add an optional shell-escaped path action (quoting spaces and special characters) alongside raw POSIX paths.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Add a clean --uninstall flag to pathfinder.sh for removing installed Quick Action workflows.</li>
+          </ul>
+        </section>
+        <section class="project-card" id="csrgen" data-project-id="csrgen" data-has-domain="true">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2>csrgen</h2>
+              <span class="category-tag">Client-Side PKI Web Tool</span>
+            </div>
+            <div class="card-meta">
+              <a class="meta-link domain-chip" href="https://cwmoriarty.com/csrgen/" rel="noopener noreferrer">cwmoriarty.com/csrgen/</a><a class="meta-link repo-chip" href="https://github.com/cwmoriarty/csrgen" rel="noopener noreferrer">cwmoriarty/csrgen</a>
+              <time class="card-date" datetime="2026-12-02">2026-12-02</time>
+            </div>
+          </div>
+          <ul class="project-bullets">
+            <li class="bullet-desc"><span class="bullet-label label-desc">Overview</span>Single-file, zero-dependency client-side PKI web application that inspects existing X.509 certificates and generates matching CSRs, RSA/ECDSA/Ed25519 keys, OpenSSL configs, and PKCS#12 bundles via Web Crypto.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-12-02">[2026-12-02]</time> Rebuilt CSRGen with a zero-dependency WebCrypto engine and streamlined two-column workbench layout.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-11-23">[2026-11-23]</time> Added resolver trace status, deployable Cloudflare Worker snippet, SPKI public-key match check, and universal RSA/ECDSA/Ed25519 PKCS#12 export.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-11-23">[2026-11-23]</time> Removed deprecated browser export panel and tightened terminal OpenSSL export instructions.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Add automated browser tests verifying RSA, ECDSA, and Ed25519 CSR and PKCS#12 outputs against OpenSSL CLI.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Add optional SAN syntax validation hints for IP literals versus DNS wildcards prior to key generation.</li>
+          </ul>
+        </section>
+        <section class="project-card" id="proxmoxve" data-project-id="proxmoxve" data-has-domain="false">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2>ProxmoxVE</h2>
+              <span class="category-tag">Proxmox Helper-Scripts Fork</span>
+            </div>
+            <div class="card-meta">
+              <a class="meta-link repo-chip" href="https://github.com/cwmoriarty/ProxmoxVE" rel="noopener noreferrer">cwmoriarty/ProxmoxVE</a>
+              <time class="card-date" datetime="2026-11-27">2026-11-27</time>
+            </div>
+          </div>
+          <ul class="project-bullets">
+            <li class="bullet-desc"><span class="bullet-label label-desc">Overview</span>Public fork of community-scripts/ProxmoxVE used to develop, test, and contribute one-command LXC container and VM deployment scripts for Proxmox VE hypervisors.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-11-27">[2026-11-27]</time> Synced upstream CHANGELOG.md updates (#19125).</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-11-27">[2026-11-27]</time> Pulled upstream YOURLS container PHP 8.3 to 8.4 update (#19104).</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-11-27">[2026-11-27]</time> Synced upstream CHANGELOG.md entries (#19123).</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Keep fork synced with upstream community-scripts/ProxmoxVE main before opening new container PRs.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Run ShellCheck and container build verification across custom script contributions.</li>
+          </ul>
+        </section>
+        <section class="project-card" id="devscripts" data-project-id="devscripts" data-has-domain="false">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2>DevScripts</h2>
+              <span class="category-tag">Proxmox Scripts Staging Fork</span>
+            </div>
+            <div class="card-meta">
+              <a class="meta-link repo-chip" href="https://github.com/cwmoriarty/DevScripts" rel="noopener noreferrer">cwmoriarty/DevScripts</a>
+              <time class="card-date" datetime="2026-10-17">2026-10-17</time>
+            </div>
+          </div>
+          <ul class="project-bullets">
+            <li class="bullet-desc"><span class="bullet-label label-desc">Overview</span>Public fork of community-scripts/DevScripts used to prototype and validate new Proxmox VE LXC container and VM installation scripts before upstream promotion.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-10-17">[2026-10-17]</time> Synced removal of proxcenter container script after promotion to ProxmoxVE (#2446).</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-10-17">[2026-10-17]</time> Synced removal of listenarr container script after promotion to ProxmoxVE (#2445).</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-10-17">[2026-10-17]</time> Synced removal of youtarr container script after promotion to ProxmoxVE (#2444).</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Sync fork with upstream community-scripts/DevScripts main before drafting new container scripts.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Validate new JSON metadata entries and shell scripts against repository linting workflows.</li>
+          </ul>
+        </section>
+        <section class="project-card" id="cfxr-proxmox-gpu-passthrough" data-project-id="cfxr-proxmox-gpu-passthrough" data-has-domain="false">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2>cfxr-proxmox-gpu-passthrough</h2>
+              <span class="category-tag">Proxmox Hypervisor Automation</span>
+            </div>
+            <div class="card-meta">
+              <a class="meta-link repo-chip" href="https://github.com/cwmoriarty/cfxr-proxmox-gpu-passthrough" rel="noopener noreferrer">cwmoriarty/cfxr-proxmox-gpu-passthrough</a>
+              <time class="card-date" datetime="2026-10-07">2026-10-07</time>
+            </div>
+          </div>
+          <ul class="project-bullets">
+            <li class="bullet-desc"><span class="bullet-label label-desc">Overview</span>Public fork providing interactive Bash automation (setup_gpu_passthrough.sh) for Proxmox VE hosts to check VT-x/AMD-V and IOMMU, configure VFIO PCI bindings, extract AMD VBIOS ROMs, and verify GPU passthrough.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-10-07">[2026-10-07]</time> Merged PR #1 consolidating script safety improvements and documentation updates.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-10-07">[2026-10-07]</time> Added documentation warning covering VFIO PCI passthrough versus LXC container GPU sharing conflicts.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-10-07">[2026-10-07]</time> Refactored setup_gpu_passthrough.sh with IOMMU safety checks, bug fixes, and improved error handling.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Test systemd-boot and GRUB kernel parameter workflows on Proxmox VE 8.x and 9.x hosts.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Add a non-interactive dry-run mode to preview kernel and modprobe edits before applying host changes.</li>
+          </ul>
+        </section>
+        <section class="project-card" id="opn-repo" data-project-id="opn-repo" data-has-domain="false">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2>opn-repo</h2>
+              <span class="category-tag">OPNsense Plugin Repository Fork</span>
+            </div>
+            <div class="card-meta">
+              <a class="meta-link repo-chip" href="https://github.com/cwmoriarty/opn-repo" rel="noopener noreferrer">cwmoriarty/opn-repo</a>
+              <time class="card-date" datetime="2026-08-25">2026-08-25</time>
+            </div>
+          </div>
+          <ul class="project-bullets">
+            <li class="bullet-desc"><span class="bullet-label label-desc">Overview</span>Public fork of mimugmail&#x27;s community OPNsense plugin ports repository for maintaining and contributing plugin fixes and UniFi controller updates.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-08-25">[2026-08-25]</time> Added Unifi9to10 migration documentation and notes.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-08-10">[2026-08-10]</time> Uploaded plugin package maintenance updates.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-08-10">[2026-08-10]</time> Fixed speedtest-community script errors reported by OPNsense configd.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Sync fork with upstream mimugmail/opn-repo commits before pushing plugin changes.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Verify plugin port builds cleanly on current OPNsense FreeBSD release toolchains.</li>
+          </ul>
+        </section>
+        <section class="project-card" id="qlstephenswift" data-project-id="qlstephenswift" data-has-domain="false">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2>QLStephenSwift</h2>
+              <span class="category-tag">macOS QuickLook Extension Fork</span>
+            </div>
+            <div class="card-meta">
+              <a class="meta-link repo-chip" href="https://github.com/cwmoriarty/QLStephenSwift" rel="noopener noreferrer">cwmoriarty/QLStephenSwift</a>
+              <time class="card-date" datetime="2026-08-24">2026-08-24</time>
+            </div>
+          </div>
+          <ul class="project-bullets">
+            <li class="bullet-desc"><span class="bullet-label label-desc">Overview</span>Public fork of QLStephenSwift, a Swift rewrite of the classic macOS QuickLook extension for previewing extensionless plain-text files directly in Finder.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-08-24">[2026-08-24]</time> Fixed Homebrew Cask installation command syntax in README (#26).</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-03-20">[2026-03-20]</time> Promoted Homebrew Cask installation instructions to a dedicated README subsection (#25).</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-03-20">[2026-03-20]</time> Updated README documentation and usage details.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Push any tested Markdown preview toggle changes upstream as a clean pull request to MyCometG3/QLStephenSwift.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Verify QuickLook extension sandboxing and dark-mode styling on current macOS releases.</li>
+          </ul>
+        </section>
+        <section class="project-card" id="amazon-orders-mcp" data-project-id="amazon-orders-mcp" data-has-domain="false">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2>amazon-orders-mcp</h2>
+              <span class="category-tag">MCP Server (Python)</span>
+            </div>
+            <div class="card-meta">
+              <a class="meta-link repo-chip" href="https://github.com/cwmoriarty/amazon-orders-mcp" rel="noopener noreferrer">cwmoriarty/amazon-orders-mcp</a>
+              <time class="card-date" datetime="2026-04-10">2026-04-10</time>
+            </div>
+          </div>
+          <ul class="project-bullets">
+            <li class="bullet-desc"><span class="bullet-label label-desc">Overview</span>Public fork of amazon-orders-mcp, a Model Context Protocol (MCP) server exposing personal Amazon.com order history and payment transactions to MCP-compatible clients.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-04-10">[2026-04-10]</time> Added unit test suite covering serializer, server helper functions, and I/O logic.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-04-10">[2026-04-10]</time> Guarded transaction date-range helpers and cookie capture flow against invalid state.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2026-04-10">[2026-04-10]</time> Added Pydantic validation for match_transactions_by_amount query inputs.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Add mocked HTML regression fixtures for Amazon invoice and multi-shipment order layouts.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Verify compatibility with newer Python MCP SDK releases in CI.</li>
+          </ul>
+        </section>
+        <section class="project-card" id="mod-openvino-macos" data-project-id="mod-openvino-macos" data-has-domain="false">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2>mod-openvino-macos</h2>
+              <span class="category-tag">Audacity AI Build Scripts Fork</span>
+            </div>
+            <div class="card-meta">
+              <a class="meta-link repo-chip" href="https://github.com/cwmoriarty/mod-openvino-macos" rel="noopener noreferrer">cwmoriarty/mod-openvino-macos</a>
+              <time class="card-date" datetime="2025-06-19">2025-06-19</time>
+            </div>
+          </div>
+          <ul class="project-bullets">
+            <li class="bullet-desc"><span class="bullet-label label-desc">Overview</span>Public fork of audacity/mod-openvino-macos containing macOS build scripts and packaging tools for compiling local Intel OpenVINO AI audio plugins (Whisper, music generation, stem separation) for Audacity.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2025-06-19">[2025-06-19]</time> Fixed macOS installer package bundle identifier in distribution configuration.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2025-06-18">[2025-06-18]</time> Merged PR #3 fixing music generator model loading paths on macOS.</li>
+            <li class="bullet-change"><span class="bullet-label label-change">Change</span><time class="change-date" datetime="2025-06-18">[2025-06-18]</time> Corrected OpenVINO tokenizer shared-library load path resolution.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Sync fork with upstream audacity/mod-openvino-macos CI and Node 24 workflow updates.</li>
+            <li class="bullet-next"><span class="bullet-label label-next">Next step</span>Verify universal macOS arm64/x86_64 builds against current Audacity releases.</li>
+          </ul>
+        </section>
+      </div>
+      <p id="emptyState" class="empty-state" hidden>No projects match the current filter.</p>
+    </main>
+
+    <footer>
+      Updated <time datetime="2027-01-01">2027-01-01</time> &middot; <a href="/">cwmoriarty.com</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const table = document.getElementById("projects-table");
+      const tbody = table.tBodies[0];
+      const cardsContainer = document.getElementById("projectsList");
+      const status = document.getElementById("sort-status");
+      const searchInput = document.getElementById("projectSearch");
+      const domainsOnly = document.getElementById("domainsOnly");
+      const visibleCountEl = document.getElementById("visibleCount");
+      const emptyStateEl = document.getElementById("emptyState");
+
+      const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      const cardById = new Map();
+      const searchTextById = new Map();
+      for (const card of cardsContainer.querySelectorAll(".project-card")) {
+        const id = card.dataset.projectId;
+        cardById.set(id, card);
+        searchTextById.set(id, card.textContent.toLowerCase());
+      }
+
+      function reorder(container, orderedNodes) {
+        const move = Object.hasOwn(Element.prototype, "moveBefore")
+          ? (node) => container.moveBefore(node, null)
+          : (node) => container.append(node);
+        for (const node of orderedNodes) move(node);
+      }
+
+      function sortRows(rows, index, type, direction) {
+        const factor = direction === "ascending" ? 1 : -1;
+        const keyed = rows.map((row) => ({
+          row,
+          val: row.cells[index].dataset.value ?? row.cells[index].textContent.trim(),
+        }));
+
+        keyed.sort((a, b) => {
+          if (type === "domain") {
+            const aEmpty = a.val === "";
+            const bEmpty = b.val === "";
+            if (aEmpty && !bEmpty) return 1;
+            if (!aEmpty && bEmpty) return -1;
+            if (aEmpty && bEmpty) return 0;
+            return factor * collator.compare(a.val, b.val);
+          }
+          if (type === "date") {
+            const diff = Date.parse(a.val) - Date.parse(b.val);
+            return factor * diff;
+          }
+          return factor * collator.compare(a.val, b.val);
+        });
+
+        return keyed.map((entry) => entry.row);
+      }
+
+      function applySort(orderedRows) {
+        const orderedCards = orderedRows
+          .map((row) => cardById.get(row.dataset.projectId))
+          .filter(Boolean);
+
+        const updateTable = () => reorder(tbody, orderedRows);
+
+        if (reducedMotion.matches) {
+          updateTable();
+        } else if (table.startViewTransition) {
+          table.startViewTransition(updateTable);
+        } else if (document.startViewTransition) {
+          document.startViewTransition(updateTable);
+        } else {
+          updateTable();
+        }
+
+        reorder(cardsContainer, orderedCards);
+      }
+
+      function sortBy(button) {
+        const th = button.closest("th");
+        const current = th.getAttribute("aria-sort");
+        const defaultDir = th.dataset.type === "date" ? "descending" : "ascending";
+        const direction = current
+          ? (current === "ascending" ? "descending" : "ascending")
+          : defaultDir;
+
+        for (const header of table.tHead.rows[0].cells) {
+          header.removeAttribute("aria-sort");
+        }
+        th.setAttribute("aria-sort", direction);
+
+        const rows = sortRows([...tbody.rows], th.cellIndex, th.dataset.type, direction);
+        applySort(rows);
+
+        const visibleRows = rows.filter((row) => !row.hidden).length;
+        status.textContent = `Sorted by ${button.textContent.trim()}, ${direction}, ${visibleRows} projects shown`;
+      }
+
+      table.addEventListener("command", (event) => {
+        if (event.command === "--sort") sortBy(event.source);
+      });
+
+      if (!("commandForElement" in HTMLButtonElement.prototype)) {
+        for (const button of table.tHead.querySelectorAll('button[command="--sort"]')) {
+          button.addEventListener("click", () => sortBy(button));
+        }
+      }
+
+      function applyFilter() {
+        const query = searchInput.value.trim().toLowerCase();
+        const requireDomain = domainsOnly.checked;
+        let visible = 0;
+
+        for (const row of tbody.rows) {
+          const id = row.dataset.projectId;
+          const haystack = searchTextById.get(id) || "";
+          const matchesQuery = !query || haystack.includes(query);
+          const matchesDomain = !requireDomain || row.dataset.hasDomain === "true";
+          const show = matchesQuery && matchesDomain;
+          row.hidden = !show;
+
+          const card = cardById.get(id);
+          if (card) card.hidden = !show;
+          if (show) visible += 1;
+        }
+
+        visibleCountEl.textContent = String(visible);
+        emptyStateEl.hidden = visible > 0;
+        status.textContent = `Showing ${visible} of ${tbody.rows.length} projects`;
+      }
+
+      searchInput.addEventListener("input", applyFilter);
+      domainsOnly.addEventListener("change", applyFilter);
+    })();
+  </script>
+</body>
+</html>
